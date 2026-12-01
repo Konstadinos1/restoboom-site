@@ -1,7 +1,8 @@
 # RestoBoom — marketing site
 
-Next.js 15 (App Router, static export) + Tailwind v4, deployed to GitHub Pages.
-French at `/`, English mirror at `/en/`. Live: https://konstadinos1.github.io/restoboom-site/
+Next.js 15 (App Router, static export) + Tailwind v4. Production: **https://restoboom.com** (Vercel);
+a copy stays on GitHub Pages at https://konstadinos1.github.io/restoboom-site/ (canonical URLs point to restoboom.com).
+French at `/`, English mirror at `/en/`.
 
 Design language: **"Glace & braise"** — an igloo.inc-inspired, scroll-driven 3D world: a bistro
 built from ice blocks with a warm orange glow inside, a foggy snowfield, HUD chrome in IBM Plex Mono
@@ -51,8 +52,11 @@ the pricing pillars, the bistro, the vault. The live 3D only runs on the home pa
 - **CI** (`ci.yml`, every PR and push to `main`): `npm audit` (prod, high+), typecheck, unit tests with coverage,
   Edge Function check + tests (Deno), E2E + accessibility on desktop and mobile, link check, Lighthouse budgets.
   Reports uploaded as artifacts.
-- **Deploy** (`deploy.yml`, push to `main`): re-runs typecheck + unit tests, builds with repo *Variables*,
-  publishes `out/` to `gh-pages`. **Merging to `main` therefore updates the live site.**
+- **Production** (Vercel project `restoboom-site`, push to `main`): builds with `NEXT_PUBLIC_BASE_PATH=/` and serves
+  https://restoboom.com. `www.restoboom.com`, `restoboom.ca` and `www.restoboom.ca` redirect there (308).
+  **Merging to `main` therefore updates the live site.**
+- **GitHub Pages copy** (`deploy.yml`, push to `main`): re-runs typecheck + unit tests, builds with repo *Variables*,
+  publishes `out/` to `gh-pages`.
   `scripts/deploy-pages.sh` still works for a manual deploy.
 - **PR previews** (`preview.yml`, every pull request from this repo): builds the PR under its own path and
   publishes it to `https://konstadinos1.github.io/restoboom-site/preview/pr-<number>/` (the PR shows a
@@ -105,16 +109,18 @@ and main-thread cost of the 3D can only be judged on real devices with a GPU.
 ## Lead capture → Supabase
 
 1. Hosted Supabase project (Canada Central region recommended for the "data in Canada" claim).
-2. Run `supabase/schema.sql`, then `supabase/migrations/20261101000000_diagnostic_leads_v2.sql`.
-3. Deploy the Edge Function and set its secrets:
+   Production: project `lead-capture` (ca-central-1), shared with CyberSentinelPro (`public.leads`).
+2. Run `supabase/schema.sql`, then the files in `supabase/migrations/` in order (the last one closes the
+   direct-from-browser insert path, so the Edge Function is the only writer).
+3. Deploy the Edge Function. Its secrets are optional: origins default to restoboom.com + the GitHub Pages copy,
+   and the IP hash is keyed with the service-role key unless `IP_HASH_SALT` is set.
    ```bash
    supabase functions deploy diagnostic-lead --no-verify-jwt
-   supabase secrets set ALLOWED_ORIGINS=https://konstadinos1.github.io IP_HASH_SALT=$(openssl rand -hex 16)
-   # optional fan-out to your outreach pipeline / Slack / n8n:
-   supabase secrets set LEAD_WEBHOOK_URL=https://…
+   # optional: a dedicated salt, and a fan-out to your outreach pipeline / Slack / n8n
+   supabase secrets set IP_HASH_SALT=$(openssl rand -hex 16) LEAD_WEBHOOK_URL=https://…
    ```
-4. Set repo Variable `NEXT_PUBLIC_LEAD_ENDPOINT=https://<project>.supabase.co/functions/v1/diagnostic-lead`.
-5. Once live, drop the anon insert policy (see the migration's last comment) so the rate limit can't be bypassed.
+4. Set `NEXT_PUBLIC_LEAD_ENDPOINT=https://<project>.supabase.co/functions/v1/diagnostic-lead` in Vercel
+   (and as a repo Variable for the GitHub Pages copy).
 
 The form validates with the same Zod schema as the function (`supabase/functions/_shared/lead-schema.ts`):
 Quebec phone numbers normalised to E.164, location bucket, consent required, honeypot, first-touch UTM and
@@ -129,12 +135,14 @@ A/B variant attached. Without any endpoint configured, it shows a mailto fallbac
 - Hero headline A/B (`lib/experiments.ts`): assigned before first paint (no flicker, no CLS), sticky per
   browser, forced with `?ab_hero=a|b` (QA and campaign landing pages). Variant is attached to events and leads.
 
-## Moving to production
+## Production on restoboom.com
 
-- Custom domain (e.g. `restoboom.ca`): set `NEXT_PUBLIC_SITE_URL`, drop `basePath` in `next.config.mjs`
-  and `BASE_PATH` in `lib/site.ts`, add `public/CNAME`. `robots.txt` only takes effect at a domain root.
+- Vercel env (Production): `NEXT_PUBLIC_BASE_PATH=/`, `NEXT_PUBLIC_LEAD_ENDPOINT`; Preview adds `NEXT_PUBLIC_NOINDEX=1`.
+  `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL` default to restoboom.com values (`lib/site.ts`).
+- DNS (GoDaddy): `A @` → Vercel's IP on both domains, `www` → CNAME; keep the Zoho mail records on restoboom.com.
+- `npm run build` rebases `public/404.html` to the build's basePath (`scripts/copy-404.mjs`).
 
-## Placeholders to resolve before launch
+## Launch decisions to confirm
 
-See `docs/copy-deck.md` §Placeholders (legal entity, contact inbox, domain, SLA, cancellation policy,
-subprocessors, retention). Privacy/Terms are plain-language drafts **pending lawyer review**.
+`docs/copy-deck.md` §Placeholders lists the defaults now on the site (operator, contact inbox, SLA, cancellation,
+retention, subprocessors). Privacy/Terms are plain-language versions **pending lawyer review** (shown on the pages).
