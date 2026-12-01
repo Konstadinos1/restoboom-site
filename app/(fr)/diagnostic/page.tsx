@@ -27,7 +27,6 @@ export default function DiagnosticPage() {
           </p>
           <p className="mt-4 font-semibold text-ember">
             Gratuit. Sans engagement. On vous écrit sous 2 jours ouvrables.
-            <span className="text-muted"> [PLACEHOLDER — confirmer le délai]</span>
           </p>
           <div className="mt-12">
             <DiagnosticForm locale="fr" />

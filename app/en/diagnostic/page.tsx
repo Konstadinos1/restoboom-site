@@ -27,7 +27,6 @@ export default function EnDiagnosticPage() {
           </p>
           <p className="mt-4 font-semibold text-ember">
             Free. No commitment. We write back within 2 business days.
-            <span className="text-muted"> [PLACEHOLDER — confirm SLA]</span>
           </p>
           <div className="mt-12">
             <DiagnosticForm locale="en" />

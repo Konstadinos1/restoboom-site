@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import LegalDocument, { type LegalSection } from "@/components/LegalDocument";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   locale: "fr",
@@ -13,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 const SECTIONS: LegalSection[] = [
   {
     h: "1. Qui nous sommes",
-    body: "RestoBoom est exploitée par [PLACEHOLDER — entité légale], au Québec.",
+    body: "RestoBoom est une entreprise individuelle exploitée par Konstadinos Aivaliotis, à Laval (Québec).",
   },
   {
     h: "2. Données que nous recueillons",
@@ -25,15 +26,15 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "4. Où",
-    body: "Au Canada. Hébergement canadien ; les flux vers des tiers (ex. envoi de textos, traitement d'avis) sont listés dans notre document sous-traitants, disponible sur demande. [PLACEHOLDER — liste des sous-traitants]",
+    body: "Les demandes de diagnostic sont conservées au Canada (Supabase, région Canada-Centre). Le site est servi par Vercel (États-Unis), qui traite des données techniques de connexion, comme votre adresse IP, pour afficher les pages. Les fournisseurs qui font fonctionner le service (ex. envoi de textos, traitement d'avis) sont listés dans notre document sous-traitants, transmis sur demande.",
   },
   {
     h: "5. Combien de temps",
-    body: "Les demandes de diagnostic : [PLACEHOLDER — période, p. ex. 24 mois]. Les données du service : pendant votre abonnement, puis [PLACEHOLDER — période] pour vous permettre de les exporter ou de les supprimer.",
+    body: "Les demandes de diagnostic : 24 mois, puis on les supprime. Les données du service : pendant votre abonnement, puis 30 jours pour vous permettre de les exporter ou de les supprimer.",
   },
   {
     h: "6. Vos droits (Loi 25)",
-    body: "Accès, rectification, suppression, portabilité : écrivez à bonjour@restoboom.ca. On répond dans les 30 jours. Ces droits sont aussi des fonctions du produit.",
+    body: `Accès, rectification, suppression, portabilité : écrivez à ${CONTACT_EMAIL}. On répond dans les 30 jours. Ces droits sont aussi des fonctions du produit.`,
   },
   {
     h: "7. Textos et LCAP",
@@ -49,10 +50,10 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "10. Contact",
-    body: "[PLACEHOLDER — entité légale], [PLACEHOLDER — adresse], bonjour@restoboom.ca. Dernière mise à jour : [PLACEHOLDER — date].",
+    body: `Responsable de la protection des renseignements personnels : Konstadinos Aivaliotis, RestoBoom, Laval (Québec), Canada — ${CONTACT_EMAIL}. Dernière mise à jour : 01/12/2026.`,
   },
 ];
 
 export default function ConfidentialitePage() {
-  return <LegalDocument kicker="Confidentialité" title="Vos données restent vos données." titleId="privacy-h1" draftNote="[FAIRE VALIDER PAR UN JURISTE AVANT LANCEMENT — ébauche en langage clair.]" sections={SECTIONS} />;
+  return <LegalDocument kicker="Confidentialité" title="Vos données restent vos données." titleId="privacy-h1" draftNote="Version en langage clair, en attente de révision juridique." sections={SECTIONS} />;
 }

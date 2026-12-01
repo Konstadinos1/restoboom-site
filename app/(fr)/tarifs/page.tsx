@@ -30,12 +30,12 @@ const FAQ_ITEMS: FaqItem[] = [
     q: "Je peux arrêter quand ?",
     a: (
       <>
-        La facturation est mensuelle. Les conditions de résiliation sont dans les{" "}
+        La facturation est mensuelle, sans durée minimale : vous arrêtez quand vous voulez, effectif à la fin du mois
+        en cours. Les détails sont dans les{" "}
         <Link href="/conditions/" className="text-frost underline underline-offset-4">
           Conditions
         </Link>
-        .{" "}
-        <span className="text-muted">[PLACEHOLDER — politique de résiliation à confirmer]</span>
+        .
       </>
     ),
   },

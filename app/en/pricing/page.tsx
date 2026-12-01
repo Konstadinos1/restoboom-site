@@ -30,11 +30,12 @@ const FAQ_ITEMS: FaqItem[] = [
     q: "Can I stop anytime?",
     a: (
       <>
-        Billing is monthly. Cancellation terms are in the{" "}
+        Billing is monthly with no minimum term: stop whenever you want, effective at the end of the current month.
+        Details are in the{" "}
         <Link href="/en/terms/" className="text-frost underline underline-offset-4">
           Terms
         </Link>
-        . <span className="text-muted">[PLACEHOLDER — cancellation policy to confirm]</span>
+        .
       </>
     ),
   },
