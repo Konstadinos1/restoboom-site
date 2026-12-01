@@ -27,6 +27,22 @@ test("after a failed submit from the bottom of the page, the focused field AND t
   expect(summary!.y, "error summary visible, not scrolled away under the header").toBeGreaterThanOrEqual(headerBottom);
 });
 
+test("after sending from the bottom of the page, the confirmation is on screen below the header", async ({ page }) => {
+  await page.goto("diagnostic/");
+  await page.fill("#df-name", "Julie Tremblay");
+  await page.fill("#df-email", "julie@resto.ca");
+  await page.fill("#df-restaurant", "Resto du Coin");
+  await page.check("#df-consent");
+  // Like a phone user: the button sits low, and the shorter confirmation replaces the whole form.
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await page.getByTestId("lead-submit").click();
+  const panel = page.getByTestId("lead-success");
+  await expect(panel).toBeInViewport({ ratio: 1 });
+  const header = await page.locator("header").boundingBox();
+  const box = await panel.boundingBox();
+  expect(box!.y, "confirmation clear of the fixed header").toBeGreaterThanOrEqual(header!.y + header!.height);
+});
+
 test("invalid phone and URL get specific messages", async ({ page }) => {
   await page.goto("en/diagnostic/");
   await page.fill("#df-name", "Julie Tremblay");
