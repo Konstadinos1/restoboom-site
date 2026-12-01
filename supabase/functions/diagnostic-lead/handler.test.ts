@@ -95,6 +95,14 @@ Deno.test("diagnostic-lead handler", async (t) => {
       assertEquals(fake.webhooks.length, 1);
     });
 
+    await t.step("stores the payload the browser form sends, with null for empty optional fields", async () => {
+      const fromForm = { ...validLead, phone: null, website_url: null, locations: null, utm_source: null, utm_medium: null, utm_campaign: null, ab_variant: "a", source: "marketing-site" };
+      const res = await handleLeadRequest(post(fromForm, "192.0.2.90"));
+      assertEquals(res.status, 201, await res.clone().text());
+      assertEquals(fake.rows.at(-1)?.website_url, null);
+      fake.rows.pop();
+    });
+
     await t.step("rate-limits the 6th lead from the same IP within the hour", async () => {
       for (let i = 0; i < 4; i++) assertEquals((await handleLeadRequest(post(validLead))).status, 201);
       assertEquals((await handleLeadRequest(post(validLead))).status, 429);
