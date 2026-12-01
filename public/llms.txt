@@ -12,8 +12,8 @@
 - Pricing (CAD, monthly, GST/QST extra): Solo $149 (1 location, $499 setup), Multi $449 (up to 5 locations, $1,499 setup), Franchise $1,299 (network, $4,999 setup).
 
 ## Pages
-- [Accueil (FR)](https://konstadinos1.github.io/restoboom-site/): plateforme, conformité, exemples, FAQ
-- [Home (EN)](https://konstadinos1.github.io/restoboom-site/en/)
-- [Tarifs (FR)](https://konstadinos1.github.io/restoboom-site/tarifs/) · [Pricing (EN)](https://konstadinos1.github.io/restoboom-site/en/pricing/)
-- [Diagnostic gratuit (FR)](https://konstadinos1.github.io/restoboom-site/diagnostic/) · [Free diagnostic (EN)](https://konstadinos1.github.io/restoboom-site/en/diagnostic/)
-- [Confidentialité](https://konstadinos1.github.io/restoboom-site/confidentialite/) · [Privacy](https://konstadinos1.github.io/restoboom-site/en/privacy/)
+- [Accueil (FR)](https://restoboom.com/): plateforme, conformité, exemples, FAQ
+- [Home (EN)](https://restoboom.com/en/)
+- [Tarifs (FR)](https://restoboom.com/tarifs/) · [Pricing (EN)](https://restoboom.com/en/pricing/)
+- [Diagnostic gratuit (FR)](https://restoboom.com/diagnostic/) · [Free diagnostic (EN)](https://restoboom.com/en/diagnostic/)
+- [Confidentialité](https://restoboom.com/confidentialite/) · [Privacy](https://restoboom.com/en/privacy/)

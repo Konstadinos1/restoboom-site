@@ -4,9 +4,8 @@ import { absoluteUrl } from "@/lib/site";
 export const dynamic = "force-static";
 
 /**
- * Note: on a GitHub *project* page this file is served at /restoboom-site/robots.txt,
- * which crawlers ignore; it becomes effective once the site moves to its own domain.
- * The sitemap is also declared via <link> in Search Console for now.
+ * Effective at https://restoboom.com/robots.txt. The GitHub Pages copy serves it at
+ * /restoboom-site/robots.txt, which crawlers ignore; its pages canonicalize to restoboom.com.
  */
 export default function robots(): MetadataRoute.Robots {
   return {

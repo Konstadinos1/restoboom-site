@@ -33,8 +33,8 @@ test.describe("home page", () => {
 
   test("SEO head: canonical, hreflang, OG, valid JSON-LD", async ({ page }) => {
     await page.goto("en/");
-    await expect(page.locator('link[rel=canonical]')).toHaveAttribute("href", "https://konstadinos1.github.io/restoboom-site/en/");
-    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", "https://konstadinos1.github.io/restoboom-site/");
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute("href", "https://restoboom.com/en/");
+    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", "https://restoboom.com/");
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /og-en\.png$/);
     const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
     const types = blocks.flatMap((b) => [JSON.parse(b)].flat().map((x: { "@type": string }) => x["@type"]));

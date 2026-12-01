@@ -1,18 +1,19 @@
 /**
  * Single source of truth for site-wide constants. Everything that builds an
  * absolute URL (canonical, sitemap, JSON-LD, OG) must go through here so the
- * GitHub Pages basePath and a future custom domain only change in one place.
+ * domain and the basePath only change in one place.
  */
-import { isNoIndexBuild, PRODUCTION_BASE_PATH, resolveBasePath } from "./basePath.mjs";
+import { isNoIndexBuild, resolveBasePath } from "./basePath.mjs";
 
-export const SITE_ORIGIN = "https://konstadinos1.github.io";
-/** Where this build is served (a pull-request preview builds under a deeper path). */
+/** The production domain. The GitHub Pages copy and previews canonicalize here, so they never compete with it. */
+export const PRODUCTION_SITE_URL = "https://restoboom.com";
+/** Where this build is served: "" at restoboom.com, /restoboom-site on GitHub Pages, deeper for a preview. */
 export const BASE_PATH = resolveBasePath(process.env.NEXT_PUBLIC_BASE_PATH);
-/** Canonical, sitemap, JSON-LD and OG URLs always name production, so previews never compete with it. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || `${SITE_ORIGIN}${PRODUCTION_BASE_PATH}`).replace(/\/$/, "");
+/** Canonical, sitemap, JSON-LD and OG URLs always name production. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_SITE_URL).replace(/\/$/, "");
 /** Pull-request previews: every page gets robots noindex. */
 export const NOINDEX = isNoIndexBuild(process.env.NEXT_PUBLIC_NOINDEX);
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "bonjour@restoboom.ca";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "bonjour@restoboom.com";
 export const BRAND_NAME = "RestoBoom";
 
 export type RoutePair = { fr: string; en: string; priority: number };

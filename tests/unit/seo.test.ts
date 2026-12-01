@@ -4,7 +4,7 @@ import { PRICE_TIERS } from "@/lib/content";
 import sitemap from "@/app/sitemap";
 import { ROUTE_PAIRS } from "@/lib/site";
 
-const BASE = "https://konstadinos1.github.io/restoboom-site";
+const BASE = "https://restoboom.com";
 
 describe("pageAlternates", () => {
   it("emits canonical, fr-CA, en-CA and x-default (French) with the basePath", () => {

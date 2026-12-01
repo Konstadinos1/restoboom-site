@@ -24,7 +24,7 @@ jobs:
       - name: Every sitemap URL returns 200
         run: |
           set -euo pipefail
-          urls=$(curl -fsSL https://konstadinos1.github.io/restoboom-site/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//')
+          urls=$(curl -fsSL https://restoboom.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//')
           for u in $urls; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$u")
             echo "$code $u"

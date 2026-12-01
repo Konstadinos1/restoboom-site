@@ -1,6 +1,6 @@
 /** Same budgets as CI, measured against the deployed site (see .github/workflows/site-health.yml). */
 const base = require("./lighthouserc.cjs");
-const LIVE = "https://konstadinos1.github.io/restoboom-site";
+const LIVE = "https://restoboom.com";
 
 module.exports = {
   ci: {
