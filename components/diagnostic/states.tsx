@@ -1,10 +1,17 @@
+import { useEffect, useRef } from "react";
 import { CONTACT_EMAIL } from "@/lib/site";
 import type { FormCopy } from "./copy";
 import type { LeadStatus } from "./useLeadSubmission";
 
 export function SuccessPanel({ copy }: { copy: FormCopy }) {
+  const panel = useRef<HTMLDivElement>(null);
+  // The panel replaces the much taller form: on a phone the sender would otherwise be left looking
+  // at the footer. Centring keeps it clear of the fixed header, like the invalid-field focus does.
+  useEffect(() => {
+    panel.current?.scrollIntoView({ block: "center" });
+  }, []);
   return (
-    <div className="glass ticks p-8" role="status" aria-live="polite" data-testid="lead-success">
+    <div ref={panel} className="glass ticks p-8" role="status" aria-live="polite" data-testid="lead-success">
       <p className="kicker">OK</p>
       <p className="display-md mt-4">{copy.success.h}</p>
       <p className="mt-3 text-muted">{copy.success.p}</p>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import LegalDocument, { type LegalSection } from "@/components/LegalDocument";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   locale: "fr",
@@ -9,10 +11,10 @@ export const metadata: Metadata = pageMetadata({
     "Comment RestoBoom recueille, utilise et protège vos données. Loi 25.",
 });
 
-const SECTIONS: { h: string; body: React.ReactNode }[] = [
+const SECTIONS: LegalSection[] = [
   {
     h: "1. Qui nous sommes",
-    body: "RestoBoom est exploitée par [PLACEHOLDER — entité légale], au Québec.",
+    body: "RestoBoom est une entreprise individuelle exploitée par Konstadinos Aivaliotis, à Laval (Québec).",
   },
   {
     h: "2. Données que nous recueillons",
@@ -24,15 +26,15 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
   },
   {
     h: "4. Où",
-    body: "Au Canada. Hébergement canadien ; les flux vers des tiers (ex. envoi de textos, traitement d'avis) sont listés dans notre document sous-traitants, disponible sur demande. [PLACEHOLDER — liste des sous-traitants]",
+    body: "Les demandes de diagnostic sont conservées au Canada (Supabase, région Canada-Centre). Le site est servi par Vercel (États-Unis), qui traite des données techniques de connexion, comme votre adresse IP, pour afficher les pages. Les fournisseurs qui font fonctionner le service (ex. envoi de textos, traitement d'avis) sont listés dans notre document sous-traitants, transmis sur demande.",
   },
   {
     h: "5. Combien de temps",
-    body: "Les demandes de diagnostic : [PLACEHOLDER — période, p. ex. 24 mois]. Les données du service : pendant votre abonnement, puis [PLACEHOLDER — période] pour vous permettre de les exporter ou de les supprimer.",
+    body: "Les demandes de diagnostic : 24 mois, puis on les supprime. Les données du service : pendant votre abonnement, puis 30 jours pour vous permettre de les exporter ou de les supprimer.",
   },
   {
     h: "6. Vos droits (Loi 25)",
-    body: "Accès, rectification, suppression, portabilité : écrivez à bonjour@restoboom.ca. On répond dans les 30 jours. Ces droits sont aussi des fonctions du produit.",
+    body: `Accès, rectification, suppression, portabilité : écrivez à ${CONTACT_EMAIL}. On répond dans les 30 jours. Ces droits sont aussi des fonctions du produit.`,
   },
   {
     h: "7. Textos et LCAP",
@@ -48,28 +50,10 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
   },
   {
     h: "10. Contact",
-    body: "[PLACEHOLDER — entité légale], [PLACEHOLDER — adresse], bonjour@restoboom.ca. Dernière mise à jour : [PLACEHOLDER — date].",
+    body: `Responsable de la protection des renseignements personnels : Konstadinos Aivaliotis, RestoBoom, Laval (Québec), Canada — ${CONTACT_EMAIL}. Dernière mise à jour : 01/12/2026.`,
   },
 ];
 
 export default function ConfidentialitePage() {
-  return (
-    <section className="wrap max-w-3xl pb-20 pt-32 md:pb-28 md:pt-40" aria-labelledby="privacy-h1">
-      <p className="kicker">Confidentialité</p>
-      <h1 id="privacy-h1" className="display-lg mt-4">
-        Vos données restent vos données.
-      </h1>
-      <p className="glass mt-6 p-4 text-sm text-muted">
-        [FAIRE VALIDER PAR UN JURISTE AVANT LANCEMENT — ébauche en langage clair.]
-      </p>
-      <div className="mt-12 space-y-10">
-        {SECTIONS.map((s) => (
-          <div key={s.h}>
-            <h2 className="text-xl font-bold">{s.h}</h2>
-            <p className="mt-2 text-muted">{s.body}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
+  return <LegalDocument kicker="Confidentialité" title="Vos données restent vos données." titleId="privacy-h1" draftNote="Version en langage clair, en attente de révision juridique." sections={SECTIONS} />;
 }

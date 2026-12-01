@@ -95,6 +95,14 @@ Deno.test("diagnostic-lead handler", async (t) => {
       assertEquals(fake.webhooks.length, 1);
     });
 
+    await t.step("stores the payload the browser form sends, with null for empty optional fields", async () => {
+      const fromForm = { ...validLead, phone: null, website_url: null, locations: null, utm_source: null, utm_medium: null, utm_campaign: null, ab_variant: "a", source: "marketing-site" };
+      const res = await handleLeadRequest(post(fromForm, "192.0.2.90"));
+      assertEquals(res.status, 201, await res.clone().text());
+      assertEquals(fake.rows.at(-1)?.website_url, null);
+      fake.rows.pop();
+    });
+
     await t.step("rate-limits the 6th lead from the same IP within the hour", async () => {
       for (let i = 0; i < 4; i++) assertEquals((await handleLeadRequest(post(validLead))).status, 201);
       assertEquals((await handleLeadRequest(post(validLead))).status, 429);
@@ -105,6 +113,28 @@ Deno.test("diagnostic-lead handler", async (t) => {
       fake.failInsert = true;
       assertEquals((await handleLeadRequest(post(validLead, "192.0.2.44"))).status, 500);
       fake.failInsert = false;
+    });
+
+    await t.step("accepts the restoboom.com site with no ALLOWED_ORIGINS secret set", async () => {
+      Deno.env.delete("ALLOWED_ORIGINS");
+      try {
+        const res = await handleLeadRequest(post(validLead, "192.0.2.80", "https://restoboom.com"));
+        assertEquals(res.status, 201);
+        assertEquals(res.headers.get("access-control-allow-origin"), "https://restoboom.com");
+        assertEquals((await handleLeadRequest(post(validLead, "192.0.2.81", "https://evil.example"))).status, 403);
+      } finally {
+        Deno.env.set("ALLOWED_ORIGINS", ORIGIN);
+      }
+    });
+
+    await t.step("keys the IP hash with the service-role key when no IP_HASH_SALT is set", async () => {
+      Deno.env.delete("IP_HASH_SALT");
+      try {
+        // sha256("test-service-role:203.0.113.7"), computed with sha256sum: an unsalted hash of an IPv4 address is reversible.
+        assertEquals(await hashIp("203.0.113.7"), "7d8cd422cf9481c6cf5133a880c7a665e1de4958f855ff21285dc7f9e843fb3a");
+      } finally {
+        Deno.env.set("IP_HASH_SALT", "pepper");
+      }
     });
   } finally {
     await fake.close();

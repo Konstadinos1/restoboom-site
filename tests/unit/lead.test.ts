@@ -69,6 +69,15 @@ describe("leadSchema", () => {
     expect(leadSchema.safeParse({ ...valid, company_website: "spam.example" }).success).toBe(false);
   });
 
+  it("accepts its own output again, as the Edge Function re-validates what the form sends", () => {
+    const sent = leadSchema.parse({ name: "Julie", email: "julie@resto.ca", restaurant: "Resto", website_url: "", locale: "fr", consent: true });
+    expect(sent.website_url).toBeNull();
+    expect(sent.utm_source).toBeNull();
+    const received = leadSchema.safeParse(JSON.parse(JSON.stringify(sent)));
+    expect(received.success).toBe(true);
+    expect(received.data).toEqual(sent);
+  });
+
   it("enforces the maximum text length boundary", () => {
     expect(leadSchema.safeParse({ ...valid, name: "a".repeat(200) }).success).toBe(true);
     expect(leadSchema.safeParse({ ...valid, name: "a".repeat(201) }).success).toBe(false);

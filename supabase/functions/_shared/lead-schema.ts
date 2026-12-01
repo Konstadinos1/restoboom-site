@@ -28,12 +28,14 @@ export function formatNanpPhone(e164: string): string {
 }
 
 const trimmed = (max: number) => z.string().trim().min(1).max(max);
+// Optional fields take null as well as undefined: the form sends this schema's own output
+// (null for an empty field) and the Edge Function validates it again with the same schema.
 const optionalText = (max: number) =>
   z
     .string()
     .trim()
     .max(max)
-    .optional()
+    .nullish()
     .transform((v) => (v ? v : null));
 
 export const leadSchema = z.object({
@@ -44,14 +46,14 @@ export const leadSchema = z.object({
     .string()
     .trim()
     .max(MAX_URL_LENGTH)
-    .optional()
+    .nullish()
     .transform((v) => (v ? v : null))
     .refine((v) => v === null || /^https?:\/\/[^\s]+\.[^\s]+/i.test(v), { message: "invalid_url" }),
   phone: z
     .string()
     .trim()
     .max(40)
-    .optional()
+    .nullish()
     .transform((v, ctx) => {
       if (!v) return null;
       const e164 = normalizeNanpPhone(v);
@@ -61,7 +63,7 @@ export const leadSchema = z.object({
       }
       return e164;
     }),
-  locations: z.enum(LOCATION_BUCKETS).optional().transform((v) => v ?? null),
+  locations: z.enum(LOCATION_BUCKETS).nullish().transform((v) => v ?? null),
   locale: z.enum(["fr", "en"]),
   consent: z.literal(true),
   source: optionalText(60),

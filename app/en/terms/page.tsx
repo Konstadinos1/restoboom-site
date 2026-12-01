@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import LegalDocument, { type LegalSection } from "@/components/LegalDocument";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   locale: "en",
@@ -9,10 +11,10 @@ export const metadata: Metadata = pageMetadata({
     "Terms of use for the RestoBoom site and service.",
 });
 
-const SECTIONS: { h: string; body: string }[] = [
+const SECTIONS: LegalSection[] = [
   {
     h: "1. Purpose",
-    body: "These terms govern the use of the restoboom.ca website [PLACEHOLDER — domain to confirm] and the RestoBoom service: a growth platform for restaurants (front desk, reviews, follow-ups, regulars).",
+    body: "These terms govern the use of the restoboom.com website and the RestoBoom service: a growth platform for restaurants (front desk, reviews, follow-ups, regulars).",
   },
   {
     h: "2. The service",
@@ -24,7 +26,7 @@ const SECTIONS: { h: string; body: string }[] = [
   },
   {
     h: "4. Cancellation",
-    body: "[PLACEHOLDER — cancellation policy to confirm: notice, prorated refund or not.]",
+    body: `The subscription is monthly, with no minimum term. You can cancel anytime by writing to ${CONTACT_EMAIL}: cancellation takes effect at the end of the current billing month, and nothing is billed after that. A month already started is not prorated. Setup fees cover work already done and are not refundable. Before the account closes, you can export your data.`,
   },
   {
     h: "5. Consents",
@@ -40,36 +42,18 @@ const SECTIONS: { h: string; body: string }[] = [
   },
   {
     h: "8. Liability",
-    body: "The service is provided with diligence, with no guarantee of business results (orders, reviews, revenue). Nothing here limits what cannot be limited by law. [TO BE REVIEWED.]",
+    body: "The service is provided with diligence, with no guarantee of business results (orders, reviews, revenue). Nothing here limits what cannot be limited by law.",
   },
   {
     h: "9. Governing law",
-    body: "These terms are governed by the laws of Québec and Canada. Any dispute falls under the courts of the judicial district of Laval. [PLACEHOLDER — district to confirm]",
+    body: "These terms are governed by the laws of Québec and Canada. Any dispute falls under the courts of the judicial district of Laval.",
   },
   {
     h: "10. Contact",
-    body: "[PLACEHOLDER — legal entity], bonjour@restoboom.ca. Last updated: [PLACEHOLDER — date].",
+    body: `RestoBoom, a sole proprietorship of Konstadinos Aivaliotis, Laval, Québec, Canada — ${CONTACT_EMAIL}. Last updated: 01/12/2026.`,
   },
 ];
 
 export default function EnTermsPage() {
-  return (
-    <section className="wrap max-w-3xl pb-20 pt-32 md:pb-28 md:pt-40" aria-labelledby="terms-h1">
-      <p className="kicker">Terms</p>
-      <h1 id="terms-h1" className="display-lg mt-4">
-        Terms of use.
-      </h1>
-      <p className="glass mt-6 p-4 text-sm text-muted">
-        [TO BE REVIEWED BY A LAWYER BEFORE LAUNCH — plain-language draft.]
-      </p>
-      <div className="mt-12 space-y-10">
-        {SECTIONS.map((s) => (
-          <div key={s.h}>
-            <h2 className="text-xl font-bold">{s.h}</h2>
-            <p className="mt-2 text-muted">{s.body}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
+  return <LegalDocument kicker="Terms" title="Terms of use." titleId="terms-h1" draftNote="Plain-language version, pending legal review." sections={SECTIONS} />;
 }
