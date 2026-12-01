@@ -12,13 +12,14 @@ import { leadSchema } from "../_shared/lead-schema.ts";
 const RATE_LIMIT_WINDOW_MINUTES = 60;
 const RATE_LIMIT_MAX = 5;
 const MAX_BODY_BYTES = 8_192;
-const DEFAULT_ORIGIN = "https://konstadinos1.github.io";
+/** The site's domain and its GitHub Pages copy; the ALLOWED_ORIGINS secret (comma-separated) replaces this list. */
+const DEFAULT_ALLOWED_ORIGINS = "https://restoboom.com,https://konstadinos1.github.io";
 
 type Guard = { ok: true; body: unknown } | { ok: false; response: Response };
 
 /** Read per request (not at import) so secrets rotate without a redeploy and tests can set them. */
 function allowedOrigins(): string[] {
-  return (Deno.env.get("ALLOWED_ORIGINS") ?? DEFAULT_ORIGIN).split(",").map((o) => o.trim()).filter(Boolean);
+  return (Deno.env.get("ALLOWED_ORIGINS") ?? DEFAULT_ALLOWED_ORIGINS).split(",").map((o) => o.trim()).filter(Boolean);
 }
 
 function corsHeaders(origin: string | null): HeadersInit {
@@ -35,8 +36,16 @@ function json(status: number, body: unknown, origin: string | null): Response {
   return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders(origin), "content-type": "application/json" } });
 }
 
+/**
+ * IP_HASH_SALT when set, otherwise the service-role key: a secret the runtime already holds.
+ * Unsalted, the SHA-256 of an IPv4 address is reversed by hashing all 4 billion of them.
+ */
+function ipHashSalt(): string {
+  return Deno.env.get("IP_HASH_SALT") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+}
+
 export async function hashIp(ip: string): Promise<string> {
-  const salt = Deno.env.get("IP_HASH_SALT") ?? "";
+  const salt = ipHashSalt();
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${ip}`));
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
