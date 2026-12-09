@@ -5,9 +5,11 @@
  * - Honeypot + per-IP rate limit (hashed IP, never stored raw — Law 25 minimisation)
  * - Inserts with the service-role key (function secret, never shipped to the browser)
  * - Optional fan-out to LEAD_WEBHOOK_URL (outreach pipeline / Slack / n8n)
+ * - Optional email alert to the owner (alert.ts: RESEND_API_KEY + LEAD_ALERT_TO)
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { leadSchema } from "../_shared/lead-schema.ts";
+import { sendLeadAlert } from "./alert.ts";
 
 const RATE_LIMIT_WINDOW_MINUTES = 60;
 const RATE_LIMIT_MAX = 5;
@@ -100,7 +102,8 @@ export async function handleLeadRequest(req: Request): Promise<Response> {
     const row = { ...lead, source: lead.source ?? "marketing-site", ip_hash: ipHash, consent_at: new Date().toISOString() };
     const { error } = await supabase.from("diagnostic_leads").insert(row);
     if (error) throw error;
-    await notifyWebhook({ ...lead, created_at: row.consent_at });
+    // Both swallow their own errors; run together so the visitor waits for the slower one only.
+    await Promise.all([notifyWebhook({ ...lead, created_at: row.consent_at }), sendLeadAlert({ ...lead, created_at: row.consent_at })]);
     return json(201, { ok: true }, origin);
   } catch (err) {
     console.error("diagnostic-lead failed", err);

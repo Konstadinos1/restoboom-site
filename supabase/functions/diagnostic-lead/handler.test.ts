@@ -8,13 +8,17 @@ import { handleLeadRequest, hashIp } from "./handler.ts";
 
 const ORIGIN = "https://konstadinos1.github.io";
 type Row = Record<string, unknown>;
-type Fake = { rows: Row[]; webhooks: unknown[]; failInsert: boolean; url: string; close: () => Promise<void> };
+type Fake = { rows: Row[]; webhooks: unknown[]; emails: { auth: string | null; body: Row }[]; emailStatus: number; failInsert: boolean; url: string; close: () => Promise<void> };
 
 /** Minimal PostgREST: HEAD count (Content-Range) + POST insert, plus a webhook sink. */
 function startFakeSupabase(): Fake {
-  const fake = { rows: [] as Row[], webhooks: [] as unknown[], failInsert: false } as Fake;
+  const fake = { rows: [] as Row[], webhooks: [] as unknown[], emails: [], emailStatus: 200, failInsert: false } as unknown as Fake;
   const server = Deno.serve({ port: 0, onListen: () => {} }, async (req) => {
     const url = new URL(req.url);
+    if (url.pathname === "/emails") {
+      fake.emails.push({ auth: req.headers.get("authorization"), body: await req.json() });
+      return Response.json({ id: "email_1" }, { status: fake.emailStatus });
+    }
     if (url.pathname === "/webhook") {
       fake.webhooks.push(await req.json());
       return new Response(null, { status: 204 });
@@ -124,6 +128,56 @@ Deno.test("diagnostic-lead handler", async (t) => {
         assertEquals((await handleLeadRequest(post(validLead, "192.0.2.81", "https://evil.example"))).status, 403);
       } finally {
         Deno.env.set("ALLOWED_ORIGINS", ORIGIN);
+      }
+    });
+
+    await t.step("emails the owner a French alert for each new lead, reply-to the lead", async () => {
+      Deno.env.set("RESEND_API_KEY", "re_test_key");
+      Deno.env.set("LEAD_ALERT_TO", "owner@example.com");
+      Deno.env.set("RESEND_API_URL", `${fake.url}/emails`);
+      try {
+        const before = fake.emails.length;
+        const res = await handleLeadRequest(post({ ...validLead, restaurant: "Chez <Paul>", locations: "2-5" }, "192.0.2.150"));
+        assertEquals(res.status, 201);
+        assertEquals(fake.emails.length, before + 1);
+        const { auth, body } = fake.emails.at(-1)!;
+        assertEquals(auth, "Bearer re_test_key");
+        assertEquals([body.to, body.reply_to, body.from], [["owner@example.com"], "julie@resto.ca", "RestoBoom <onboarding@resend.dev>"]);
+        assertEquals(body.subject, "Nouveau diagnostic : Chez <Paul>");
+        assert(String(body.text).includes("Adresses : 2 à 5 adresses") && String(body.text).includes("https://restoboom.com/admin/"));
+        assert(/Reçue le : \d{2}\/\d{2}\/\d{4} \d{2}:\d{2}/.test(String(body.text)), "DD/MM/YYYY date");
+        assert(String(body.html).includes("Chez &lt;Paul&gt;") && !String(body.html).includes("<Paul>"), "HTML escaped");
+      } finally {
+        for (const k of ["RESEND_API_KEY", "LEAD_ALERT_TO", "RESEND_API_URL"]) Deno.env.delete(k);
+      }
+    });
+
+    await t.step("a refused or unreachable alert still saves the lead (201)", async () => {
+      Deno.env.set("RESEND_API_KEY", "re_test_key");
+      Deno.env.set("LEAD_ALERT_TO", "owner@example.com");
+      try {
+        fake.emailStatus = 500;
+        Deno.env.set("RESEND_API_URL", `${fake.url}/emails`);
+        const rows = fake.rows.length;
+        assertEquals((await handleLeadRequest(post(validLead, "192.0.2.151"))).status, 201);
+        Deno.env.set("RESEND_API_URL", "http://127.0.0.1:9/emails");
+        assertEquals((await handleLeadRequest(post(validLead, "192.0.2.152"))).status, 201);
+        assertEquals(fake.rows.length, rows + 2);
+      } finally {
+        fake.emailStatus = 200;
+        for (const k of ["RESEND_API_KEY", "LEAD_ALERT_TO", "RESEND_API_URL"]) Deno.env.delete(k);
+      }
+    });
+
+    await t.step("sends no alert until both secrets are set", async () => {
+      const before = fake.emails.length;
+      Deno.env.set("RESEND_API_URL", `${fake.url}/emails`);
+      Deno.env.set("RESEND_API_KEY", "re_test_key");
+      try {
+        assertEquals((await handleLeadRequest(post(validLead, "192.0.2.153"))).status, 201);
+        assertEquals(fake.emails.length, before);
+      } finally {
+        for (const k of ["RESEND_API_KEY", "RESEND_API_URL"]) Deno.env.delete(k);
       }
     });
 
