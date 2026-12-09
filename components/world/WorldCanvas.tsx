@@ -92,10 +92,22 @@ function mountWhenIdle(canvasRef: RefObject<HTMLCanvasElement | null>, tier: Exc
   };
 }
 
+/**
+ * <html data-world-tier>: without live 3D (static) there is no camera to watch between sections, so
+ * the page drops the scroll room it keeps for the camera (see .station and .world-gap in globals.css).
+ */
+function publishWorldTier(tier: Tier | "pending"): () => void {
+  document.documentElement.dataset.worldTier = tier;
+  return () => {
+    delete document.documentElement.dataset.worldTier;
+  };
+}
+
 /** Picks the tier, mounts the world when the browser is idle and tears it down on unmount. */
 function useWorld(canvasRef: RefObject<HTMLCanvasElement | null>): { tier: Tier | "pending"; ready: boolean } {
   const [tier, setTier] = useState<Tier | "pending">("pending");
   const [ready, setReady] = useState(false);
+  useEffect(() => publishWorldTier(tier), [tier]);
   useEffect(() => {
     const chosen = chooseTier(readTierSignals());
     setTier(chosen);

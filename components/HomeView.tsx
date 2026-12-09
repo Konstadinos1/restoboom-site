@@ -87,11 +87,11 @@ function Scene({ locale }: { locale: Locale }) {
             <li key={step.t} className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-0.5">
               <span className="hud-label tabular-nums">{step.t}</span>
               <span className="font-medium text-slate">{step.label}</span>
-              <span className="col-start-2 text-sm text-muted">{step.detail}</span>
+              <span className="card-copy col-start-2">{step.detail}</span>
             </li>
           ))}
         </ol>
-        <p className="mt-5 text-[0.66rem] uppercase tracking-[0.14em] text-muted">{t.note}</p>
+        <p className="fine-label mt-5">{t.note}</p>
       </div>
     </Station>
   );
@@ -110,7 +110,7 @@ function Pains({ locale }: { locale: Locale }) {
               <span className="hud-label hud-label--accent mt-0.5 h-fit">{`0${i + 1}`}</span>
               <div>
                 <h3 className="font-medium text-slate">{pain.h}</h3>
-                <p className="mt-1 text-sm text-muted">{pain.p}</p>
+                <p className="card-copy mt-1">{pain.p}</p>
               </div>
             </li>
           ))}
@@ -129,7 +129,7 @@ function Platform({ locale }: { locale: Locale }) {
         <h2 id="platform-h2" className="display-lg mt-4">{t.h}</h2>
         <p className="lede mt-4">{t.p}</p>
       </div>
-      <div className="mt-[40svh] grid gap-4 md:grid-cols-2 md:gap-5">
+      <div className="world-gap world-gap--40 grid gap-4 md:grid-cols-2 md:gap-5">
         {t.modules.map((m, i) => (
           <article key={m.id} id={m.id} className="module-card glass ticks p-6 md:p-7" data-reveal data-explore-index={i} style={delay(i * 80)} aria-labelledby={`mod-${m.id}`}>
             <p className="flex flex-wrap items-center gap-1.5">
@@ -137,10 +137,10 @@ function Platform({ locale }: { locale: Locale }) {
               <span className="hud-label hud-label--light">{m.tag}</span>
             </p>
             <h3 id={`mod-${m.id}`} className="display-md mt-4">{m.h}</h3>
-            <p className="mt-3 text-sm text-muted">{m.p}</p>
+            <p className="card-copy mt-3">{m.p}</p>
             <ul className="mt-4 flex flex-wrap gap-1.5">
               {m.specs.map((spec) => (
-                <li key={spec} className="border border-line-strong bg-white/60 px-2 py-1 text-[0.7rem] text-frost">{spec}</li>
+                <li key={spec} className="spec-chip">{spec}</li>
               ))}
             </ul>
           </article>
@@ -160,9 +160,9 @@ function Steps({ locale }: { locale: Locale }) {
         <ol className="mt-6 space-y-5">
           {t.items.map((step, i) => (
             <li key={step.h} className="border-l-2 border-accent pl-4">
-              <p className="text-[0.68rem] font-medium uppercase tracking-[0.14em] text-accent">{`${locale === "fr" ? "Étape" : "Step"} 0${i + 1}`}</p>
+              <p className="fine-label fine-label--accent">{`${locale === "fr" ? "Étape" : "Step"} 0${i + 1}`}</p>
               <h3 className="display-md mt-1">{step.h}</h3>
-              <p className="mt-1 text-sm text-muted">{step.p}</p>
+              <p className="card-copy mt-1">{step.p}</p>
             </li>
           ))}
         </ol>
@@ -183,7 +183,7 @@ function Compliance({ locale }: { locale: Locale }) {
           {t.items.map((row) => (
             <li key={row.t} className="flex flex-wrap items-baseline gap-x-3 border-t border-line pt-3">
               <span className="hud-label">{row.t}</span>
-              <span className="text-sm text-muted">{row.d}</span>
+              <span className="card-copy">{row.d}</span>
             </li>
           ))}
         </ul>
@@ -200,18 +200,18 @@ function Samples({ locale }: { locale: Locale }) {
         <p className="kicker">{t.kicker}</p>
         <h2 id="samples-h2" className="display-lg mt-4">{t.h}</h2>
       </div>
-      <div className="mt-[30svh] grid gap-4 md:grid-cols-3">
+      <div className="world-gap grid gap-4 md:grid-cols-3">
         {t.items.map((s, i) => (
           <figure key={s.label} className="glass flex flex-col p-5" data-reveal style={delay(i * 100)}>
-            <figcaption className="flex flex-wrap items-center justify-between gap-2 text-[0.66rem] uppercase tracking-[0.12em] text-muted">
+            <figcaption className="fine-label flex flex-wrap items-center justify-between gap-2">
               <span>{s.label}</span>
               <span className="hud-label">{s.channel}</span>
             </figcaption>
-            <blockquote className="bubble mt-4 bg-white p-4 text-sm text-ink">{s.body}</blockquote>
+            <blockquote className="bubble card-copy mt-4 bg-white p-4 text-ink">{s.body}</blockquote>
           </figure>
         ))}
       </div>
-      <p className="mt-6 text-sm text-muted">{t.note}</p>
+      <p className="card-copy mt-6">{t.note}</p>
     </Station>
   );
 }
@@ -225,7 +225,7 @@ function Pricing({ locale }: { locale: Locale }) {
         <h2 id="pricing-h2" className="display-lg mt-4">{t.h}</h2>
         <p className="lede mt-4">{t.p}</p>
       </div>
-      <div className="mt-[30svh]">
+      <div className="world-gap">
         <PricingTable locale={locale} variant="compact" />
         <Link href={ROUTES[locale].pricing} className="hud-label hud-label--light mt-5 inline-block px-3 py-2 text-[0.72rem] hover:bg-slate hover:text-white">
           {t.link} →
