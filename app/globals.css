@@ -2,7 +2,7 @@
 
 /*
  * Direction A, "Casse-croûte": the counter of a Québec snack bar. White room, navy ink,
- * ketchup for the one thing to press, mustard for the closing call. Bricolage Grotesque
+ * ketchup red for the one thing to press and the calls to act. Bricolage Grotesque
  * shouts the headlines; Instrument Sans says the rest.
  */
 @theme {
@@ -16,7 +16,6 @@
   --color-surface: #f5f6f8;
   --color-ketchup: #d3261a;
   --color-ketchup-deep: #a91d13;
-  --color-mustard: #f4b400;
   /* Aliases kept for the form and consent components: accent = ketchup, ember = error text, frost = link. */
   --color-accent: #d3261a;
   --color-ember: #b3201a;
@@ -43,14 +42,19 @@ body {
 }
 
 ::selection {
-  background: var(--color-mustard);
-  color: var(--color-navy);
+  background: var(--color-ketchup);
+  color: #fff;
 }
 
 :focus-visible {
   outline: 3px solid var(--color-ketchup);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* The ketchup focus ring would vanish on a ketchup band, so it turns white there. */
+.bg-ketchup :focus-visible {
+  outline-color: #fff;
 }
 
 a {

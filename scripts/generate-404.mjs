@@ -10,7 +10,7 @@ import { PRODUCTION_BASE_PATH } from "../lib/basePath.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const at = (path) => `${PRODUCTION_BASE_PATH}${path}`;
 
-const NOT_FOUND_COLORS = { navy: "#15213b", inkSoft: "#33405c", ketchup: "#d3261a", ketchupDeep: "#a91d13", mustard: "#f4b400" };
+const NOT_FOUND_COLORS = { navy: "#15213b", inkSoft: "#33405c", ketchup: "#d3261a", ketchupDeep: "#a91d13" };
 const C = NOT_FOUND_COLORS;
 
 const css = `
@@ -30,7 +30,7 @@ h1{margin:1.5rem 0 0;max-width:13em;font:800 clamp(2.2rem,1.5rem + 2.9vw,3.5rem)
 .primary{background:${C.ketchup};color:#fff}.primary:hover{background:${C.ketchupDeep}}
 .outline{border:2px solid ${C.navy};color:${C.navy};font-weight:600}.outline:hover{background:${C.navy};color:#fff}
 :focus-visible{outline:3px solid ${C.ketchup};outline-offset:3px;border-radius:6px}
-::selection{background:${C.mustard};color:${C.navy}}
+::selection{background:${C.ketchup};color:#fff}
 @media (max-width:767px){.wrap{padding:0 1.25rem}main .wrap{padding-top:2rem}}`;
 
 const html = `<!doctype html>

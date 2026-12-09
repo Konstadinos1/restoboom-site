@@ -21,7 +21,7 @@ export default function EnDiagnosticPage() {
           Fill in the form. We look at your Google profile, your online menu and your reviews. Then we call
           you back: three concrete findings, 30 minutes, no slide deck.
         </p>
-        <p className="mt-6 inline-block rounded-2xl bg-mustard px-4 py-3 font-semibold">
+        <p className="mt-6 inline-block rounded-2xl bg-ketchup px-4 py-3 font-semibold text-white">
           Free. No commitment. We write back within 2 business days.
         </p>
       </div>

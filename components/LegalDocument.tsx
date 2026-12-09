@@ -18,7 +18,7 @@ export default function LegalDocument({ title, titleId, draftNote, sections }: L
         <h1 id={titleId} className="display-xl">
           {title}
         </h1>
-        <p className="mt-8 rounded-2xl bg-mustard px-4 py-3 font-semibold">{draftNote}</p>
+        <p className="mt-8 rounded-2xl bg-ketchup px-4 py-3 font-semibold text-white">{draftNote}</p>
         <div className="mt-12 space-y-10">
           {sections.map((s) => (
             <div key={s.h}>

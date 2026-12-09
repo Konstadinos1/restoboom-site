@@ -61,7 +61,7 @@ export default function TarifsPage() {
         </h2>
         <Faq items={FAQ_ITEMS} />
       </section>
-      <section className="bg-mustard" aria-labelledby="pricing-human-h2">
+      <section className="bg-ketchup text-white" aria-labelledby="pricing-human-h2">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-16 gap-y-8 py-16 md:py-20">
           <h2 id="pricing-human-h2" className="display-lg">
             Pas sûr ? Parlez à un humain.

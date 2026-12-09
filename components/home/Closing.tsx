@@ -35,11 +35,11 @@ export function FaqSection({ locale }: { locale: Locale }) {
   );
 }
 
-/** The mustard band: the last thing on the page is the one thing to do. */
+/** The closing red band: the last thing on the page is the one thing to do. */
 export function Closer({ locale }: { locale: Locale }) {
   const t = HOME[locale].closer;
   return (
-    <section aria-labelledby="closer-h2" className="bg-mustard">
+    <section aria-labelledby="closer-h2" className="bg-ketchup text-white">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-16 gap-y-8 py-20 md:py-24">
         <div className="min-w-0 flex-[1_1_32rem]">
           <h2 id="closer-h2" className="display-lg max-w-[14em] md:text-[4rem] md:leading-none">{t.h}</h2>

@@ -11,7 +11,7 @@ export function SuccessPanel({ copy }: { copy: FormCopy }) {
     panel.current?.scrollIntoView({ block: "center" });
   }, []);
   return (
-    <div ref={panel} className="rounded-[28px] bg-mustard p-8 md:p-10" role="status" aria-live="polite" data-testid="lead-success">
+    <div ref={panel} className="rounded-[28px] bg-ketchup p-8 text-white md:p-10" role="status" aria-live="polite" data-testid="lead-success">
       <p className="display-lg">{copy.success.h}</p>
       <p className="mt-4 text-[1.0625rem]">{copy.success.p}</p>
     </div>

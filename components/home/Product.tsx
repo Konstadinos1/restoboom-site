@@ -52,7 +52,7 @@ export function Steps({ locale }: { locale: Locale }) {
       <ol className="mt-12 grid gap-6 md:grid-cols-3 md:gap-8">
         {t.items.map((s, i) => (
           <li key={s.h} className="rounded-[28px] bg-surface p-8">
-            <p aria-hidden="true" className="font-display grid size-14 place-items-center rounded-full bg-mustard text-[1.75rem] font-extrabold">
+            <p aria-hidden="true" className="font-display grid size-14 place-items-center rounded-full bg-ketchup text-[1.75rem] text-white font-extrabold">
               {i + 1}
             </p>
             <h3 className="display-md mt-6">{s.h}</h3>
@@ -95,7 +95,7 @@ export function Compliance({ locale }: { locale: Locale }) {
         <p className="mt-6 max-w-[38em] text-lg leading-relaxed text-on-navy">{t.p}</p>
         <dl className="mt-12 grid gap-8 md:grid-cols-3">
           {t.items.map((row) => (
-            <div key={row.t} className="border-t-[6px] border-mustard pt-5">
+            <div key={row.t} className="border-t-[6px] border-ketchup pt-5">
               <dt className="display-md">{row.t}</dt>
               <dd className="mt-2 text-on-navy">{row.d}</dd>
             </div>

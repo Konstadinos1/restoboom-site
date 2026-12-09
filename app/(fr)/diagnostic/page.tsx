@@ -21,7 +21,7 @@ export default function DiagnosticPage() {
           Remplissez le formulaire. On regarde votre fiche Google, votre menu en ligne et vos avis. Puis on
           vous rappelle : trois constats concrets, 30 minutes, pas de diapositives.
         </p>
-        <p className="mt-6 inline-block rounded-2xl bg-mustard px-4 py-3 font-semibold">
+        <p className="mt-6 inline-block rounded-2xl bg-ketchup px-4 py-3 font-semibold text-white">
           Gratuit. Sans engagement. On vous écrit sous 2 jours ouvrables.
         </p>
       </div>

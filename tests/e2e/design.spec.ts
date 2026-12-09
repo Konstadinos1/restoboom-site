@@ -62,3 +62,27 @@ test("the one dark price card is Multi, the plan for groups", async ({ page }) =
     ["franchise", "rgba(0, 0, 0, 0)"],
   ]);
 });
+
+test("no yellow left anywhere: every former yellow surface is ketchup red", async ({ page }) => {
+  const YELLOW = "rgb(244, 180, 0)";
+  for (const path of ["./", "tarifs/", "diagnostic/", "confidentialite/", "en/"]) {
+    await page.goto(path);
+    const yellow = await page.evaluate((y) => [...document.querySelectorAll("*")].filter((el) => {
+      const s = getComputedStyle(el);
+      return [s.backgroundColor, s.borderTopColor, s.color].includes(y);
+    }).map((el) => el.tagName), YELLOW);
+    expect(yellow, path).toEqual([]);
+  }
+  await page.goto("./");
+  await expect(page.locator("section[aria-labelledby=closer-h2]")).toHaveCSS("background-color", "rgb(211, 38, 26)");
+});
+
+test("on a red band the keyboard focus ring turns white so it stays visible @desktop-only", async ({ page }) => {
+  await page.goto("tarifs/");
+  const cta = page.locator("section[aria-labelledby=pricing-human-h2] a");
+  await cta.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(cta).toBeFocused();
+  await expect(cta).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+});
