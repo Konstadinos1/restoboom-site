@@ -100,7 +100,7 @@ test.describe("server responses", () => {
 
 test.describe("server error", () => {
   test.use({ leadStatus: { code: 500 } });
-  test("5xx keeps the form filled and shows the fallback", async ({ page, captured }) => {
+  test("5xx twice: one automatic retry, then the form stays filled and shows the fallback", async ({ page, captured }) => {
     await page.goto("en/diagnostic/");
     await page.fill("#df-name", "Julie");
     await page.fill("#df-email", "julie@resto.ca");
@@ -109,7 +109,24 @@ test.describe("server error", () => {
     await page.getByTestId("lead-submit").click();
     await expect(page.getByTestId("lead-status")).toContainText("Something went wrong");
     await expect(page.locator("#df-name")).toHaveValue("Julie");
-    expect(captured.leads).toHaveLength(1);
+    expect(captured.leads).toHaveLength(2);
+  });
+});
+
+test.describe("transient server error", () => {
+  test.use({ leadStatus: { code: 201, sequence: [500] } });
+  test("a single 5xx (cold Edge Function) is retried and the visitor only sees the confirmation", async ({ page, captured }) => {
+    await page.goto("diagnostic/");
+    await page.fill("#df-name", "Julie");
+    await page.fill("#df-email", "julie@resto.ca");
+    await page.fill("#df-restaurant", "Resto");
+    await page.check("#df-consent");
+    await page.getByTestId("lead-submit").click();
+    await expect(page.getByTestId("lead-submit")).toContainText("Envoi");
+    await expect(page.getByTestId("lead-success")).toContainText("Merci, c'est reçu.");
+    await expect(page.getByTestId("lead-status")).toHaveCount(0);
+    expect(captured.leads).toHaveLength(2);
+    expect(captured.leads[1]).toEqual(captured.leads[0]);
   });
 });
 

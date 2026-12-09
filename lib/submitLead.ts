@@ -8,11 +8,18 @@ export type SubmitConfig = {
   supabaseAnonKey?: string;
 };
 
-export type SubmitResult = { ok: true; via: "endpoint" | "supabase" } | { ok: false; reason: "not_configured" | "rate_limited" | "invalid" | "network" | "server" };
+export type SubmitResult =
+  | { ok: true; via: "endpoint" | "supabase" }
+  | { ok: false; reason: "not_configured" | "rate_limited" | "invalid" | "network" | "server" | "timeout" };
+export type FailureReason = Extract<SubmitResult, { ok: false }>["reason"];
 
 const RATE_LIMITED_STATUS = 429;
 const INVALID_STATUS = 422;
-const LEAD_TIMEOUT_MS = 12_000;
+export const LEAD_TIMEOUT_MS = 12_000;
+/** Long enough for a cold Edge Function to finish booting, short enough that the visitor is still watching. */
+export const LEAD_RETRY_DELAY_MS = 1_500;
+/** Failures a second attempt can fix. A timeout isn't one: the visitor already waited 12 s and the request may have landed. */
+const TRANSIENT_REASONS: ReadonlySet<FailureReason> = new Set(["network", "server"]);
 
 export function submitMode(config: SubmitConfig): "endpoint" | "supabase" | "none" {
   if (config.endpoint?.startsWith("https://")) return "endpoint";
@@ -35,7 +42,7 @@ async function postToEndpoint(endpoint: string, lead: Lead, fetchImpl: typeof fe
     if (res.status === INVALID_STATUS) return { ok: false, reason: "invalid" };
     return { ok: false, reason: "server" };
   } catch {
-    return { ok: false, reason: "network" };
+    return { ok: false, reason: controller.signal.aborted ? "timeout" : "network" };
   } finally {
     clearTimeout(timer);
   }
@@ -65,4 +72,31 @@ export async function submitLead(lead: Lead, config: SubmitConfig, fetchImpl: ty
   if (mode === "endpoint") return postToEndpoint(config.endpoint as string, lead, fetchImpl);
   if (mode === "supabase") return insertViaSupabase({ supabaseUrl: config.supabaseUrl as string, supabaseAnonKey: config.supabaseAnonKey as string }, lead);
   return { ok: false, reason: "not_configured" };
+}
+
+export type RetryOptions = {
+  fetchImpl?: typeof fetch;
+  retryDelayMs?: number;
+  sleep?: (ms: number) => Promise<void>;
+  /** Called before the second attempt, e.g. to record how often the first one fails. */
+  onRetry?: (reason: FailureReason) => void;
+};
+
+const sleepFor = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+export function isTransientFailure(reason: FailureReason): boolean {
+  return TRANSIENT_REASONS.has(reason);
+}
+
+/**
+ * submitLead with one automatic retry on a transient failure (cold Edge Function, dropped mobile
+ * connection). A rare duplicate row is cheaper than a restaurant owner who gives up after one error.
+ */
+export async function submitLeadWithRetry(lead: Lead, config: SubmitConfig, options: RetryOptions = {}): Promise<SubmitResult> {
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const first = await submitLead(lead, config, fetchImpl);
+  if (first.ok || !isTransientFailure(first.reason)) return first;
+  options.onRetry?.(first.reason);
+  await (options.sleep ?? sleepFor)(options.retryDelayMs ?? LEAD_RETRY_DELAY_MS);
+  return submitLead(lead, config, fetchImpl);
 }

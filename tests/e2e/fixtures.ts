@@ -6,12 +6,16 @@ export const ANALYTICS_ENDPOINT = "https://stats.e2e.invalid/api/event";
 
 type Captured = { leads: Record<string, unknown>[]; events: Record<string, unknown>[]; errors: string[] };
 
-export const test = base.extend<{ captured: Captured; leadStatus: { code: number } }>({
+/** `sequence` answers the first POSTs in order (copied per test), then `code` answers the rest. */
+type LeadStatus = { code: number; sequence?: readonly number[] };
+
+export const test = base.extend<{ captured: Captured; leadStatus: LeadStatus }>({
   leadStatus: async ({}, use) => use({ code: 201 }),
   // auto: the network mock must be installed for EVERY test, even ones that don't read `captured`,
   // otherwise requests escape to the real network and failure-path tests pass for the wrong reason.
   captured: [async ({ page, leadStatus }, use) => {
     const captured: Captured = { leads: [], events: [], errors: [] };
+    const sequence = [...(leadStatus.sequence ?? [])];
     page.on("pageerror", (e) => captured.errors.push(e.message));
     page.on("console", (m) => m.type() === "error" && captured.errors.push(m.text()));
     // Mirrors the Edge Function: CORS preflight answered separately from the POST.
@@ -19,7 +23,7 @@ export const test = base.extend<{ captured: Captured; leadStatus: { code: number
     await page.route(LEAD_ENDPOINT, async (route) => {
       if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
       captured.leads.push(route.request().postDataJSON());
-      await route.fulfill({ status: leadStatus.code, contentType: "application/json", body: "{}", headers: cors });
+      await route.fulfill({ status: sequence.shift() ?? leadStatus.code, contentType: "application/json", body: "{}", headers: cors });
     });
     await page.route(ANALYTICS_ENDPOINT, async (route) => {
       captured.events.push(JSON.parse(route.request().postData() || "{}"));
