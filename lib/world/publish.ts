@@ -15,7 +15,7 @@ export function publishStation(index: number): void {
   if (id === current) return;
   current = id;
   document.documentElement.dataset.activeStation = id;
-  window.dispatchEvent(new CustomEvent<StationId>(STATION_EVENT, { detail: id }));
+  window.dispatchEvent(new CustomEvent<StationId | null>(STATION_EVENT, { detail: id }));
 }
 
 export function publishProgress(cursor: number): void {
@@ -50,10 +50,14 @@ export function readStationProgress(stations: readonly HTMLElement[]): number[] 
   });
 }
 
-/** Leaving the home page: forget the station so other pages show their own label. */
+/**
+ * Leaving the home page: forget the station so other pages show their own label. The header survives
+ * client-side navigation, so it has to be told (null) rather than left showing the last section.
+ */
 export function resetStation(): void {
   current = null;
   motion = 0;
   delete document.documentElement.dataset.activeStation;
   document.documentElement.style.removeProperty("--world-progress");
+  window.dispatchEvent(new CustomEvent<StationId | null>(STATION_EVENT, { detail: null }));
 }

@@ -65,3 +65,13 @@ test("FAQ items expand and collapse", async ({ page }) => {
   await q.click();
   await expect(page.getByText("Non. Votre numéro reste le même.")).toBeHidden();
 });
+
+test("the header label follows a click from the home page to the diagnostic page", async ({ page }) => {
+  await page.goto("./");
+  const label = page.getByTestId("station-label");
+  await expect(label).toContainText("01 — Accueil");
+  await page.getByRole("link", { name: /Obtenir mon diagnostic gratuit/ }).first().click();
+  await expect(page).toHaveURL(/\/diagnostic\/$/);
+  await expect(label).toHaveText("////// Diagnostic");
+  await expect(page.locator("html")).not.toHaveAttribute("data-active-station", /.+/);
+});

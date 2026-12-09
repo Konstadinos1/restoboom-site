@@ -28,7 +28,11 @@ function useMotionFollow(engine: SoundEngine | null): void {
 function useStationChimes(engine: SoundEngine | null): void {
   useEffect(() => {
     if (!engine) return;
-    const onStation = (e: Event) => engine.chime(STATION_IDS.indexOf((e as CustomEvent<StationId>).detail));
+    // null = left the home page: no section to chime for.
+    const onStation = (e: Event) => {
+      const id = (e as CustomEvent<StationId | null>).detail;
+      if (id) engine.chime(STATION_IDS.indexOf(id));
+    };
     window.addEventListener(STATION_EVENT, onStation);
     return () => window.removeEventListener(STATION_EVENT, onStation);
   }, [engine]);
