@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Thread } from "@/lib/content";
 
-/** Share of the phone that must be on screen before the conversation starts. */
+/** Share of the phone that must be on screen before the conversation starts (at load or later). */
 const START_VISIBLE_RATIO = 0.35;
-/** A phone whose top is above this share of the viewport at load is already being looked at. */
-const IN_VIEW_AT_LOAD = 0.85;
+
+function visibleRatio(el: HTMLElement): number {
+  const r = el.getBoundingClientRect();
+  return r.height > 0 ? Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) / r.height : 0;
+}
 
 /**
  * On a phone the illustration sits below the fold, so the conversation would finish before anyone
@@ -19,7 +22,7 @@ function useStartWhenSeen() {
   useEffect(() => {
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * IN_VIEW_AT_LOAD) return;
+    if (visibleRatio(el) >= START_VISIBLE_RATIO) return;
     setWaiting(true);
     const io = new IntersectionObserver(
       ([entry]) => {
