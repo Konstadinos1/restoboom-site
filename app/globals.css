@@ -109,11 +109,46 @@ body::after {
   color: var(--color-accent);
 }
 
+/* Running text inside panels and cards. Restaurant owners read this on a phone between services:
+   15 px rather than the 14 px default. */
+.card-copy {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.bubble.card-copy {
+  color: var(--color-ink);
+}
+
+/* Small uppercase notes (scenario disclaimers, sample captions, step numbers): smallest readable size. */
+.fine-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.fine-label--accent {
+  color: var(--color-accent);
+}
+
+/* Product specs under each module: real information, so body-legible rather than label-sized. */
+.spec-chip {
+  border: 1px solid var(--color-line-strong);
+  background: rgb(255 255 255 / 0.6);
+  padding: 0.3rem 0.55rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-frost);
+}
+
 /* ---------- HUD primitives ---------- */
 .hud-label {
   display: inline-block;
   padding: 0.2rem 0.45rem;
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.08em;
@@ -344,6 +379,15 @@ body::after {
   overflow-x: clip;
 }
 
+/* Room above a section's cards where the camera shows that section's 3D object. */
+.world-gap {
+  margin-top: 30svh;
+}
+
+.world-gap--40 {
+  margin-top: 40svh;
+}
+
 /* A patch of brighter fog behind the hero copy keeps it calm to read while ice flies past. */
 .hero-copy {
   position: relative;
@@ -410,6 +454,14 @@ body::after {
   inset: 0 0 auto 0;
   z-index: 40;
   background: linear-gradient(180deg, rgb(228 233 239 / 0.96) 0%, rgb(228 233 239 / 0.82) 55%, rgb(228 233 239 / 0) 100%);
+}
+
+/* Phones: the HUD wraps to two rows of chips, and text scrolling between them read as a struck-through
+   ghost. A denser fog keeps the chips on a clean band. */
+@media (max-width: 767px) {
+  .hud-top {
+    background: linear-gradient(180deg, rgb(228 233 239 / 0.98) 0%, rgb(228 233 239 / 0.96) 62%, rgb(228 233 239 / 0) 100%);
+  }
 }
 
 /* Short sticky panels fade as they leave the top so they never collide with the HUD (progressive
