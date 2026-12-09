@@ -41,6 +41,7 @@
     "node_modules",
     "out",
     ".ghp",
-    "supabase/functions/diagnostic-lead"
+    "supabase/functions/diagnostic-lead",
+    "supabase/functions/restoboom-admin"
   ]
 }
