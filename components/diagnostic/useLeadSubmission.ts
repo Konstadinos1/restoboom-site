@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { captureUtm, leadFieldErrors, leadSchema, type LeadInput } from "@/lib/lead";
-import { submitLead, type SubmitResult } from "@/lib/submitLead";
+import { submitLeadWithRetry, type FailureReason } from "@/lib/submitLead";
 import { track } from "@/lib/analytics";
 import { HERO_EXPERIMENT, readVariant } from "@/lib/experiments";
 import { FORM_COPY } from "./copy";
@@ -15,7 +15,7 @@ const SUBMIT_CONFIG = {
 };
 
 export type FieldName = "name" | "email" | "restaurant" | "phone" | "locations" | "website_url" | "consent";
-export type FailureReason = Exclude<SubmitResult, { ok: true }>["reason"];
+export type { FailureReason };
 export type LeadStatus = { kind: "idle" | "sending" | "success" } | { kind: "failed"; reason: FailureReason };
 export type FieldErrors = Partial<Record<FieldName, string>>;
 /** What the browser actually holds before validation: consent may still be unchecked. */
@@ -93,7 +93,7 @@ export function useLeadSubmission(locale: Locale) {
     setErrors({});
     setStatus({ kind: "sending" });
     track("lead_submit", { locations: parsed.data.locations ?? "unknown" });
-    const result = await submitLead(parsed.data, SUBMIT_CONFIG);
+    const result = await submitLeadWithRetry(parsed.data, SUBMIT_CONFIG, { onRetry: (reason) => track("lead_retry", { reason }) });
     track(result.ok ? "lead_success" : "lead_error", result.ok ? { via: result.via } : { reason: result.reason });
     if (result.ok) form.reset();
     setStatus(result.ok ? { kind: "success" } : { kind: "failed", reason: result.reason });
