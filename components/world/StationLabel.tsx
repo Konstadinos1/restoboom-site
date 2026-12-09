@@ -15,7 +15,7 @@ export default function StationLabel({ locale, fallback }: { locale: Locale; fal
   useEffect(() => {
     const current = document.documentElement.dataset.activeStation as StationId | undefined;
     if (current && STATION_IDS.includes(current)) setId(current);
-    const onStation = (e: Event) => setId((e as CustomEvent<StationId>).detail);
+    const onStation = (e: Event) => setId((e as CustomEvent<StationId | null>).detail);
     window.addEventListener(STATION_EVENT, onStation);
     return () => window.removeEventListener(STATION_EVENT, onStation);
   }, []);
