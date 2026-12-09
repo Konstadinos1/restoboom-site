@@ -388,6 +388,29 @@ body::after {
   margin-top: 40svh;
 }
 
+/* No live 3D (reduced motion, Save-Data, no GPU): the still never changes, so the camera's scroll
+   room is just empty screens. Sections take their content's height and the gaps close up. */
+html[data-world-tier="static"] .station {
+  min-height: 0;
+}
+
+html[data-world-tier="static"] .world-gap {
+  margin-top: 2.5rem;
+}
+
+/* Sticky panels only stay put so the camera can move behind them; without it they just flow. The hero
+   keeps its full first screen. */
+html[data-world-tier="static"] .station-inner--sticky:not(.station-inner--hero) {
+  position: relative;
+  min-height: 0;
+}
+
+/* The exit fade exists so a sticky panel never collides with the HUD. A panel that flows would start
+   fading while its lower half is still being read, so it simply scrolls under the HUD's fog instead. */
+html[data-world-tier="static"] .station-fade:not(.hero-copy) {
+  animation: none;
+}
+
 /* A patch of brighter fog behind the hero copy keeps it calm to read while ice flies past. */
 .hero-copy {
   position: relative;
