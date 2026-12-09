@@ -55,5 +55,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function ConfidentialitePage() {
-  return <LegalDocument kicker="Confidentialité" title="Vos données restent vos données." titleId="privacy-h1" draftNote="Version en langage clair, en attente de révision juridique." sections={SECTIONS} />;
+  return <LegalDocument title="Vos données restent vos données." titleId="privacy-h1" draftNote="Version en langage clair, en attente de révision juridique." sections={SECTIONS} />;
 }

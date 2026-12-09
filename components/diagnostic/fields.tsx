@@ -3,8 +3,6 @@ import { LOCATION_BUCKETS } from "@/lib/lead";
 import type { FieldErrors, FieldName } from "./useLeadSubmission";
 import type { FormCopy } from "./copy";
 
-// Square HUD-style fields; focus keeps the site-wide accent outline (see :focus-visible in globals.css).
-const INPUT_BASE = "mt-2 w-full border bg-white/70 px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-frost";
 
 /** id/name/aria wiring shared by every control, so errors are announced with their field. */
 export function controlProps(field: FieldName, errors: FieldErrors, hintId?: string) {
@@ -13,14 +11,15 @@ export function controlProps(field: FieldName, errors: FieldErrors, hintId?: str
     name: field,
     "aria-invalid": errors[field] ? true : undefined,
     "aria-describedby": errors[field] ? `df-${field}-err` : hintId,
-    className: `${INPUT_BASE} ${errors[field] ? "border-accent" : "border-line-strong"}`,
+    // .field styles the error state from aria-invalid, so there is one source of truth for it.
+    className: "field placeholder:text-muted",
   };
 }
 
 export function FieldError({ field, errors }: { field: FieldName; errors: FieldErrors }) {
   if (!errors[field]) return null;
   return (
-    <p id={`df-${field}-err`} className="mt-1.5 text-sm text-ember">
+    <p id={`df-${field}-err`} className="mt-1.5 text-[0.9375rem] font-semibold text-ember">
       {errors[field]}
     </p>
   );
@@ -28,8 +27,8 @@ export function FieldError({ field, errors }: { field: FieldName; errors: FieldE
 
 export function FieldLabel({ field, label, required }: { field: FieldName; label: string; required: boolean }) {
   return (
-    <label htmlFor={`df-${field}`} className="block text-sm font-semibold">
-      {label} {required && <span aria-hidden="true" className="text-accent">*</span>}
+    <label htmlFor={`df-${field}`} className="block font-semibold">
+      {label} {required && <span aria-hidden="true" className="text-ketchup">*</span>}
     </label>
   );
 }
@@ -48,7 +47,7 @@ export function TextField({ field, copy, errors, required = false, hint, ...inpu
     <div>
       <FieldLabel field={field} label={copy.fields[field].label} required={required} />
       <input {...controlProps(field, errors, hintId)} {...input} required={required} placeholder={copy.fields[field].ph} />
-      {errors[field] ? <FieldError field={field} errors={errors} /> : hint && <p id={hintId} className="mt-1.5 text-xs text-muted">{hint}</p>}
+      {errors[field] ? <FieldError field={field} errors={errors} /> : hint && <p id={hintId} className="mt-1.5 text-[0.875rem] text-muted">{hint}</p>}
     </div>
   );
 }
@@ -79,11 +78,11 @@ export function ConsentField({ label, errors }: { label: ReactNode; errors: Fiel
         required
         aria-invalid={errors.consent ? true : undefined}
         aria-describedby={errors.consent ? "df-consent-err" : undefined}
-        className="mt-1 size-5 shrink-0 accent-[var(--color-accent)]"
+        className="mt-1 size-5 shrink-0 accent-[var(--color-navy)]"
       />
       <div>
-        <label htmlFor="df-consent" className="text-sm text-muted">
-          {label} <span aria-hidden="true" className="text-accent">*</span>
+        <label htmlFor="df-consent" className="text-[0.9375rem] text-ink-soft">
+          {label} <span aria-hidden="true" className="text-ketchup">*</span>
         </label>
         <FieldError field="consent" errors={errors} />
       </div>

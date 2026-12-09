@@ -14,7 +14,7 @@ export const FORM_COPY = {
     consent: (
       <>
         J&apos;accepte d&apos;être contacté au sujet de ma demande. Désabonnement en tout temps.{" "}
-        <Link href="/confidentialite/" className="text-frost underline underline-offset-4">Confidentialité</Link>.
+        <Link href="/confidentialite/" className="link">Confidentialité</Link>.
       </>
     ),
     errors: {
@@ -49,7 +49,7 @@ export const FORM_COPY = {
     consent: (
       <>
         I agree to be contacted about my request. Unsubscribe anytime.{" "}
-        <Link href="/en/privacy/" className="text-frost underline underline-offset-4">Privacy</Link>.
+        <Link href="/en/privacy/" className="link">Privacy</Link>.
       </>
     ),
     errors: {
