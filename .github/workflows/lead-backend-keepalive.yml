@@ -1,0 +1,37 @@
+name: Lead backend keep-alive
+
+# Supabase's free plan pauses a project after about a week without activity, and a paused project
+# makes the diagnostic form fail. This job touches the database every day and fails (GitHub emails
+# the repo owner) if the form's backend stops answering or the leads table becomes readable.
+on:
+  schedule:
+    - cron: "41 13 * * *" # daily, 08:41 America/Toronto (EST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://dhfycblwqhaivrajtziw.supabase.co
+      # Publishable key: public by design (Supabase ships it to browsers). The table's revoked grants
+      # and RLS are what protect the leads; the second step checks they still do.
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_zQC_rAojZtNAQQ1mCqEd3w_UXACyhDi
+    steps:
+      - name: The form's Edge Function answers and validates (expects 422 for an empty request)
+        run: |
+          code=$(curl -s --retry 2 --retry-all-errors -o body.json -w '%{http_code}' -X POST \
+            "$SUPABASE_URL/functions/v1/diagnostic-lead" \
+            -H 'Origin: https://restoboom.com' -H 'content-type: application/json' -d '{}')
+          echo "HTTP $code $(cat body.json)"
+          [ "$code" = "422" ]
+      - name: Database query keeps the project awake; the leads table stays closed to the public key
+        run: |
+          code=$(curl -s --retry 2 --retry-all-errors -o body.json -w '%{http_code}' \
+            "$SUPABASE_URL/rest/v1/diagnostic_leads?select=id&limit=1" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY")
+          echo "HTTP $code $(cat body.json)"
+          [ "$code" = "401" ] && grep -q '"42501"' body.json
