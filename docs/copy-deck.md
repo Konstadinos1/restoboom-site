@@ -1,3 +1,34 @@
+# RestoBoom Marketing Site — Copy Deck v3.0
+
+Date: 2026-12-10 · Decision: owner approved the pizzeria strategy + video copy map (Claude Doc "restoboom.com copy map: pizzeria marketing and video", approved with the recommended option on every open decision).
+Source of truth for the offer: 2027 Business & Strategic Plan, December 2026 review draft.
+Offer: French-first marketing strategy and short-form video for independent pizzerias in Laval and Greater Montréal. RestoBoom plans, films on site and edits. Two packages from launch: Strategy + Shoot (one time) and Monthly Strategy + Content, plus a custom quote. No public prices.
+The text lives in lib/content.ts, components/PricingTable.tsx, components/SiteHeader.tsx, components/SiteFooter.tsx, components/diagnostic/copy.tsx and the tarifs / pricing / diagnostic page files.
+
+## Claim register (v3.0)
+
+| Claim on the site | Basis |
+|---|---|
+| RestoBoom plans, films on location and edits | 2027 plan §1–2 |
+| Strategy + Shoot: brief, hooks and shot list, shoot, captioned vertical clips, release plan | 2027 plan §2 |
+| Monthly: recurring shoots and edits, content calendar, monthly results review shaping the next shoot | 2027 plan §2 |
+| Clip count, filming time, revisions, footage rights and turnaround agreed in writing | 2027 plan §2 |
+| Posting, community management, paid media and ad spend not included unless scoped separately | 2027 plan §2 |
+| Owner approves before release; talent and music permissions confirmed before filming | 2027 plan §5 |
+| Reporting keeps reach, intent (menu clicks, confirmed calls) and matched orders separate; matched ≠ incremental | 2027 plan §2 scorecard |
+| Quote-based pricing, in CAD, taxes extra; ad budget separate from the fee | 2027 plan §2, header ("CAD before applicable taxes") |
+| No guarantee of virality, reach, sales or payback | 2027 plan §1 |
+| Laval and Greater Montréal; Québec French first | 2027 plan §1 |
+| Form requests stored in Canada | Supabase project in ca-central-1 |
+
+Not on the public site until the owner approves: prices, deposits, clip counts, shoot length, turnaround, posting promises, the voice / missed-call pilot, the drive-through pilot, any POS integration, the campaign-tracker product, review management, customer profiles and automated follow-ups. The hero A/B test no longer varies the headline (both buckets see the same one); the experiment framework and its analytics tag are dormant.
+
+Still describing the retired texting platform, to rewrite separately: /conditions/, /en/terms/, and the texting section of /confidentialite/ and /en/privacy/.
+
+---
+
+> Everything below is copy deck v2.0 (texting platform, Oct 2026), kept for history. It no longer describes the live site.
+
 # RestoBoom Marketing Site — Copy Deck v2.0
 
 Date: 2026-10-31 · Decision: **Option B** — platform deck (Oct 18) is authoritative.

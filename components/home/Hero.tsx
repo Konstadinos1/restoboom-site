@@ -10,8 +10,7 @@ export default function Hero({ locale }: { locale: Locale }) {
     <section aria-labelledby="hero-h1" className="wrap grid items-center gap-x-14 gap-y-14 pb-20 pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:pb-24 md:pt-14">
       <div className="min-w-0">
         <h1 id="hero-h1" className="display-xl max-w-[12em]">
-          <span data-ab-variant="a">{t.h1A}</span>
-          <span data-ab-variant="b">{t.h1B}</span>
+          {t.h1}
         </h1>
         <p className="lede mt-7 max-w-[30em]">{t.sub}</p>
         <div className="mt-9 flex flex-wrap items-center gap-3.5">

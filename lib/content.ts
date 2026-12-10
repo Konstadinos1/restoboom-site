@@ -1,9 +1,9 @@
 /**
- * Home-page copy, FR master / EN mirror. Every factual claim here must map to
- * a row of the claim register in docs/copy-deck.md — no stats, no testimonials.
+ * Site copy, FR master / EN mirror. Offer and claims follow the 2027 plan (Dec 2026 review draft) and the
+ * approved copy map; every claim maps to the register in docs/copy-deck.md. No prices, counts, turnaround,
+ * guarantees or testimonials until the owner approves them.
  */
 import type { Locale } from "./i18n";
-import type { PriceTier } from "./seo";
 
 export type Block = { h: string; p: string };
 export type Module = { id: string; tag: string; p: string; specs: readonly string[] };
@@ -11,14 +11,14 @@ export type Sample = { label: string; channel: string; body: string };
 export type Faq = { q: string; a: string };
 export type ComplianceItem = { t: string; d: string };
 
-/** The illustrative text thread in the hero phone, in the order it plays. */
+/** The illustrative clip-approval exchange in the hero phone, in the order it plays. */
 export type Thread = {
-  restaurant: string;
-  missed: string;
-  autoText: string;
+  title: string;
+  chip: string;
+  message: string;
   linkLabel: string;
-  optOut: string;
-  sentAfter: string;
+  note: string;
+  status: string;
   reply: string;
   confirm: string;
   caption: string;
@@ -27,7 +27,7 @@ export type Thread = {
 
 export type HomeContent = {
   meta: { title: string; description: string };
-  hero: { h1A: string; h1B: string; sub: string; ctaPrimary: string; ctaSecondary: string; proof: readonly string[]; thread: Thread };
+  hero: { h1: string; sub: string; ctaPrimary: string; ctaSecondary: string; proof: readonly string[]; thread: Thread };
   scene: { h: string; p: string; resolve: string };
   platform: { h: string; modules: readonly Module[] };
   steps: { h: string; items: readonly Block[] };
@@ -40,245 +40,273 @@ export type HomeContent = {
 
 const fr: HomeContent = {
   meta: {
-    title: "RestoBoom — Plus aucun appel manqué ne part chez le voisin",
+    title: "RestoBoom — Vidéos courtes et stratégie pour pizzerias indépendantes",
     description:
-      "Appel manqué ? Texto en 15 secondes. Avis, relances et habitués pour restaurants du Québec — en français d'abord, données au Canada, conforme LCAP et Loi 25, en CAD.",
+      "Stratégie marketing, tournage sur place et montage de vidéos courtes pour les pizzerias indépendantes de Laval et du Grand Montréal. En français québécois d'abord.",
   },
   hero: {
-    h1A: "Le resto qui répond à tout.",
-    h1B: "Appel manqué ? Texto en 15 secondes.",
-    sub: "Pendant le rush, RestoBoom répond à chaque client par texto, en français d'abord. Votre numéro reste le même, et c'est vous qui approuvez.",
-    ctaPrimary: "Obtenir mon diagnostic gratuit",
-    ctaSecondary: "Voir les tarifs",
-    proof: ["Hébergé au Canada", "LCAP et Loi 25 par conception", "Facturé en CAD"],
+    h1: "Du contenu qui donne envie de commander.",
+    sub: "Stratégie marketing, tournage sur place et montage de vidéos courtes pour les pizzerias indépendantes.",
+    ctaPrimary: "Parlons de votre pizzeria",
+    ctaSecondary: "Voir les forfaits",
+    proof: ["Pizzerias de Laval et du Grand Montréal", "On filme chez vous, on monte pour vous", "Français québécois d'abord"],
     thread: {
-      restaurant: "Resto du Coin",
-      missed: "Appel manqué à 12 h 15",
-      autoText: "Bonjour ! Désolé d'avoir manqué votre appel. Le menu et la commande en ligne sont ici :",
-      linkLabel: "Commander en ligne",
-      optOut: "Répondez ARRET pour ne plus recevoir de messages.",
-      sentAfter: "Envoyé 15 secondes après l'appel",
-      reply: "Parfait, 2 trios pour emporter à 12 h 45 svp !",
-      confirm: "C'est noté. On vous attend à 12 h 45.",
-      caption: "Exemple illustratif",
-      label: "Exemple de conversation par texto après un appel manqué",
+      title: "Votre pizzeria",
+      chip: "Tournage terminé à 15 h 40",
+      message: "Votre clip est monté : la pizza signature qui sort du four, sous-titrée.",
+      linkLabel: "Voir le clip",
+      note: "Rien ne sort sans votre OK.",
+      status: "Envoyé pour approbation",
+      reply: "Parfait, on l'approuve !",
+      confirm: "Noté. Il est au plan de sortie pour jeudi.",
+      caption: "Exemple illustratif, pas un client réel",
+      label: "Exemple d'échange pour approuver un clip",
     },
   },
   scene: {
-    h: "12 h 15.",
-    p: "Le téléphone sonne en plein rush. Personne ne peut décrocher. À 12 h 16, le client commande chez le voisin.",
-    resolve: "Avec RestoBoom, il reçoit un texto en 15 secondes, avec le lien pour commander.",
+    h: "18 h 02.",
+    p: "Votre pizza signature sort du four, dans un clip de quelques secondes. Quelqu'un le regarde chez lui.",
+    resolve: "À 18 h 03, il touche « Voir le menu ». Exemple illustratif : notre travail, c'est de rendre ce moment plus probable, pas de le garantir.",
   },
   platform: {
-    h: "Tout ce qui répond, dans une seule boîte.",
+    h: "Du plan au rapport, on s'occupe de vos vidéos.",
     modules: [
       {
         id: "reception",
-        tag: "Réception",
-        p: "Texto en 15 secondes après un appel manqué. Textos, Messenger, Instagram, clavardage et courriel dans une seule boîte, par adresse.",
-        specs: ["Se présente comme automatisée", "« ARRET » respecté à la lettre"],
+        tag: "Stratégie",
+        p: "On définit votre public, vos plats vedettes et l'objectif, puis les accroches et la liste de plans.",
+        specs: ["Un brief écrit avant chaque tournage", "Des idées tirées de chez vous : le four, la pâte, le proprio"],
       },
       {
         id: "avis",
-        tag: "Avis",
-        p: "Chaque client reçoit le lien Google, peu importe la note. Un avis serré ? Le gérant est alerté. Les réponses sont rédigées, vous approuvez.",
-        specs: ["Aucun filtrage d'avis", "Réponses suggérées"],
+        tag: "Tournage sur place",
+        p: "On vient filmer chez vous, à l'heure qui dérange le moins le service. On montre ce que vos clients ne voient pas d'habitude.",
+        specs: ["Personnes filmées et musique confirmées avant", "Plage de tournage convenue d'avance"],
       },
       {
         id: "relances",
-        tag: "Relances",
-        p: "Anniversaires, soupers d'équipe, habitués absents depuis 60 jours : les messages partent seuls, jamais entre 21 h et 9 h.",
-        specs: ["Consentement vérifié avant chaque envoi", "Désabonnement immédiat"],
+        tag: "Montage",
+        p: "Des clips verticaux sous-titrés, en français québécois d'abord, prêts pour les formats courts.",
+        specs: ["Vous approuvez avant la sortie", "Révisions convenues par écrit"],
       },
       {
         id: "habitues",
-        tag: "Habitués",
-        p: "Une fiche par client, alimentée par votre caisse. Retrouvez vos VIP partis depuis 30 jours en une recherche.",
-        specs: ["Importation CSV dès le premier jour", "Listes intelligentes"],
+        tag: "Résultats",
+        p: "Trois couches, jamais mélangées : la portée locale et les partages ; les clics vers le menu et les appels ; les commandes associées, quand un lien ou un code permet de les relier.",
+        specs: ["Une commande associée n'est pas forcément une vente de plus", "Ce qu'on ne peut pas mesurer, on le dit"],
       },
     ],
   },
   steps: {
-    h: "Trois étapes. Puis le service continue.",
+    h: "Trois étapes. Puis le prochain tournage.",
     items: [
-      { h: "On branche.", p: "Votre numéro reste le même. On connecte vos canaux et on importe vos clients dès le premier jour." },
-      { h: "RestoBoom répond.", p: "Appel manqué pendant le rush ? Texto en 15 secondes, jour et nuit, dans la langue du client." },
-      { h: "Vous approuvez.", p: "Réponses aux avis et relances restent des ébauches jusqu'à votre OK." },
+      { h: "On s'entend sur la direction.", p: "Un appel pour comprendre votre pizzeria et ce que vous voulez montrer. Vous choisissez : une fois, ou chaque mois." },
+      { h: "On filme et on monte.", p: "Tournage sur place, montage vertical sous-titré. Rien ne sort sans votre OK." },
+      { h: "On lit les résultats.", p: "Portée, clics et appels, commandes associées : on garde ce qui marche pour le prochain tournage." },
     ],
   },
   samples: {
-    h: "Ce que RestoBoom écrit pour vous.",
+    h: "Ce qui bloque, d'habitude.",
     items: [
       {
-        label: "Après un appel manqué",
-        channel: "Texto",
-        body: "Bonsoir ! Désolé d'avoir manqué votre appel. Le menu et la commande en ligne sont ici : [lien]. Répondez ARRET pour ne plus recevoir de messages.",
+        label: "Pas le temps de planifier",
+        channel: "Le proprio",
+        body: "Le four roule de 11 h à 23 h. Le calendrier de publications, lui, attend depuis trois semaines.",
       },
       {
-        label: "Réponse à un avis 2 étoiles",
-        channel: "Google, ébauche",
-        body: "Merci d'avoir pris le temps de nous écrire, et désolé que ce soir-là n'ait pas été à la hauteur. Ce n'est pas notre standard. Passez au resto ou écrivez-moi directement. — [Prénom], gérant",
+        label: "Des images qui ne vous ressemblent pas",
+        channel: "Filmé entre deux commandes",
+        body: "Une vidéo sombre au téléphone, une photo du menu sous les néons : rien ne montre la croûte qui gonfle ni ce qui rend votre pizza différente.",
       },
       {
-        label: "Client absent depuis 60 jours",
-        channel: "Texto, relance",
-        body: "Bonsoir [Prénom] ! Ça fait un bout. Votre table vous attend : ce samedi, le trio est de retour. [lien]",
+        label: "Des vues sans suite",
+        channel: "Pas de prochain pas",
+        body: "Le clip tourne, mais personne ne sait où commander : pas de lien vers le menu, pas de numéro, pas d'offre.",
       },
     ],
-    note: "Exemples illustratifs, aucun message réel. Les ébauches partent seulement après votre approbation.",
+    note: "Situations typiques, pas des clients réels.",
   },
   compliance: {
-    h: "Conforme par conception. Pas en petits caractères.",
-    p: "Vos données et celles de vos clients restent au Canada. Aucun envoi sans consentement, et STOP ou ARRET arrête tout, tout de suite. Les droits de la Loi 25 sont des fonctions du produit.",
+    h: "Rien ne sort sans votre OK.",
+    p: "Chaque montage vous est soumis avant sa sortie. Avant de filmer, on confirme par écrit qui apparaît à l'écran, la musique et l'usage des images. La publication, la gestion de communauté et la publicité payante ne sont pas incluses, sauf entente distincte.",
     items: [
-      { t: "Données au Canada", d: "Hébergement canadien, flux tiers listés." },
-      { t: "LCAP", d: "Consentement tracé avant chaque envoi." },
-      { t: "Loi 25", d: "Accès, correction, suppression : intégrés." },
+      { t: "Votre approbation", d: "Chaque montage, avant sa sortie." },
+      { t: "Droits réglés", d: "Personnes filmées, musique, usage des images : par écrit." },
+      { t: "Données minimales", d: "On ne recueille que ce qu'il faut pour le rapport." },
     ],
   },
   pricing: {
-    h: "Trois tarifs. En dollars canadiens.",
-    p: "Le prix suit vos adresses, pas vos fonctionnalités. Tout est inclus partout.",
-    link: "Tous les détails des tarifs",
+    h: "Deux forfaits. Une soumission pour votre pizzeria.",
+    p: "Une fois ou chaque mois. Le prix dépend du tournage, du montage et des déplacements : on vous fait une soumission après l'appel.",
+    link: "Tous les détails des forfaits",
   },
   faq: {
     h: "Les questions qu'on nous pose.",
     items: [
-      { q: "Mon numéro de téléphone change-t-il ?", a: "Non. Votre numéro reste le même. On connecte vos canaux autour." },
-      { q: "L'automatisation se cache-t-elle ?", a: "Non. La réception automatisée se présente comme automatisée, d'entrée de jeu." },
-      { q: "Où sont hébergées mes données ?", a: "Au Canada. Hébergement canadien, flux tiers listés." },
-      { q: "Et le consentement pour les textos ?", a: "Aucun envoi sans consentement vérifié. STOP ou ARRET, et c'est immédiat. Heures de paix : 21 h à 9 h." },
-      { q: "Filtrez-vous les avis Google ?", a: "Non. Chaque client reçoit le lien Google, peu importe la note." },
-      { q: "Qui approuve ce qui part ?", a: "Vous. Les réponses aux avis et les relances restent des ébauches jusqu'à votre approbation." },
-      { q: "Et si mon client écrit en anglais ?", a: "Le texto après appel manqué part dans la langue du client. Français d'abord, anglais quand il le faut." },
+      { q: "Qui filme et qui monte ?", a: "RestoBoom. On vient filmer chez vous et on fait le montage. Vous n'avez rien à tourner vous-même." },
+      {
+        q: "Publiez-vous pour moi ?",
+        a: "Pas par défaut. Vous recevez les clips montés et un plan de sortie. La publication, la gestion de communauté et la publicité payante se discutent à part.",
+      },
+      { q: "Comment j'approuve le contenu ?", a: "Chaque montage vous est soumis avant sa sortie. Le nombre de révisions est écrit dans l'entente avant de commencer." },
+      {
+        q: "Quelle différence entre les deux forfaits ?",
+        a: "Stratégie + tournage : un brief, un tournage, des clips montés et un plan de sortie, une seule fois. Stratégie + contenu mensuel : des tournages et des montages chaque mois, un calendrier de contenu et un bilan qui guide le prochain tournage.",
+      },
+      {
+        q: "Combien ça coûte ?",
+        a: "On vous fait une soumission après l'appel, selon le tournage, le montage et les déplacements. Votre budget publicitaire, s'il y en a un, reste séparé de nos honoraires.",
+      },
+      {
+        q: "Que contient le rapport ?",
+        a: "Trois couches, séparées : la portée locale et les partages ; les clics vers le menu et les appels confirmés ; les commandes associées à un lien ou à un code. Une commande associée n'est pas forcément une vente de plus, et quand on ne peut pas mesurer, on vous le dit.",
+      },
+      {
+        q: "Garantissez-vous des vues ou des ventes ?",
+        a: "Non. Personne ne peut garantir qu'un clip devienne viral ni qu'il fasse vendre. On s'engage sur la stratégie, le tournage, le montage et un rapport honnête.",
+      },
     ],
   },
   closer: {
-    h: "Votre prochain appel manqué devient une conversation.",
-    p: "Diagnostic gratuit de votre fiche Google, de votre menu en ligne et de vos avis. Sans engagement. On vous écrit sous 2 jours ouvrables.",
-    cta: "Obtenir mon diagnostic gratuit",
+    h: "Montrons ce qui rend votre pizza différente.",
+    p: "Un premier appel pour parler de votre pizzeria, de ce que vous voulez montrer et du forfait qui vous convient. Sans engagement. On vous écrit sous 2 jours ouvrables.",
+    cta: "Parlons de votre pizzeria",
   },
 };
 
 const en: HomeContent = {
   meta: {
-    title: "RestoBoom — No missed call goes to the place next door",
+    title: "RestoBoom — Short-form video and strategy for independent pizzerias",
     description:
-      "Missed call? Texted back in 15 seconds. Reviews, follow-ups and regulars for Québec restaurants — French first, data in Canada, CASL and Law 25 compliant, priced in CAD.",
+      "Marketing strategy, on-site filming and short-form video editing for independent pizzerias in Laval and Greater Montréal. Québec French first.",
   },
   hero: {
-    h1A: "The restaurant that answers everything.",
-    h1B: "Missed call? Texted back in 15 seconds.",
-    sub: "During the rush, RestoBoom texts every guest back, French first. Your number stays the same, and you approve what goes out.",
-    ctaPrimary: "Get my free diagnostic",
-    ctaSecondary: "See pricing",
-    proof: ["Hosted in Canada", "CASL and Law 25 by design", "Priced in CAD"],
+    h1: "Content that makes people want to order.",
+    sub: "Marketing strategy and short-form videos for independent pizzerias. We plan, film on site, and edit.",
+    ctaPrimary: "Let's talk about your pizzeria",
+    ctaSecondary: "See the packages",
+    proof: ["Pizzerias in Laval and Greater Montréal", "We film at your shop and edit for you", "Québec French first"],
     thread: {
-      restaurant: "Resto du Coin",
-      missed: "Missed call at 12:15",
-      autoText: "Hi! Sorry we missed your call. The menu and online ordering are here:",
-      linkLabel: "Order online",
-      optOut: "Reply STOP to stop receiving messages.",
-      sentAfter: "Sent 15 seconds after the call",
-      reply: "Perfect, 2 combos for pickup at 12:45 please!",
-      confirm: "Got it. See you at 12:45.",
-      caption: "Illustrative example",
-      label: "Example of a text conversation after a missed call",
+      title: "Your pizzeria",
+      chip: "Shoot wrapped at 3:40 pm",
+      message: "Your clip is edited: the signature pie coming out of the oven, captioned.",
+      linkLabel: "See the clip",
+      note: "Nothing goes out without your OK.",
+      status: "Sent for approval",
+      reply: "Looks great, approved!",
+      confirm: "Noted. It's in the release plan for Thursday.",
+      caption: "Illustrative example, not a real client",
+      label: "Example of a clip approval exchange",
     },
   },
   scene: {
-    h: "12:15.",
-    p: "The phone rings mid-rush. Nobody can pick up. At 12:16, the guest orders from the place next door.",
-    resolve: "With RestoBoom, they get a text in 15 seconds, with the link to order.",
+    h: "6:02 pm.",
+    p: "Your signature pie comes out of the oven in a short clip. Someone watches it at home.",
+    resolve: "At 6:03 pm, they tap “See the menu”. Illustrative example: our job is to make that moment more likely, not to guarantee it.",
   },
   platform: {
-    h: "Everything that answers, in one inbox.",
+    h: "From plan to report, we handle your videos.",
     modules: [
       {
         id: "front-desk",
-        tag: "Front desk",
-        p: "A text 15 seconds after a missed call. SMS, Messenger, Instagram, web chat and email in one inbox per location.",
-        specs: ["Says it's automated", "“STOP” respected to the letter"],
+        tag: "Strategy",
+        p: "We define your audience, your signature items and the goal, then the hooks and the shot list.",
+        specs: ["A written brief before every shoot", "Ideas from your shop: the oven, the dough, the owner"],
       },
       {
         id: "reviews",
-        tag: "Reviews",
-        p: "Every guest gets the Google link, whatever the rating. A tough review? The manager is alerted. Replies are drafted, you approve.",
-        specs: ["No review gating", "Suggested replies"],
+        tag: "On-site filming",
+        p: "We film at your shop, at the time that least disrupts service. We show what customers don't usually see.",
+        specs: ["Who's on camera and the music cleared first", "Shoot window agreed in advance"],
       },
       {
         id: "follow-ups",
-        tag: "Follow-ups",
-        p: "Birthdays, team dinners, regulars gone 60 days: messages send themselves, never between 9 pm and 9 am.",
-        specs: ["Consent checked before every send", "Instant unsubscribe"],
+        tag: "Editing",
+        p: "Captioned vertical clips, Québec French first, ready for short-form formats.",
+        specs: ["You approve before release", "Revisions agreed in writing"],
       },
       {
         id: "regulars",
-        tag: "Regulars",
-        p: "One profile per guest, fed by your POS. Find the VIPs gone for 30 days in one search.",
-        specs: ["CSV import from day one", "Smart lists"],
+        tag: "Results",
+        p: "Three layers, never blended: local reach and shares; menu clicks and calls; matched orders, where a link or code lets us connect them.",
+        specs: ["A matched order isn't necessarily an extra sale", "What we can't measure, we say so"],
       },
     ],
   },
   steps: {
-    h: "Three steps. Then service goes on.",
+    h: "Three steps. Then the next shoot.",
     items: [
-      { h: "We plug in.", p: "Your number stays the same. We connect your channels and import your guests from day one." },
-      { h: "RestoBoom answers.", p: "Missed call mid-rush? A text in 15 seconds, day and night, in the guest's language." },
-      { h: "You approve.", p: "Review replies and follow-ups stay drafts until you say OK." },
+      { h: "We agree on direction.", p: "A call to understand your pizzeria and what you want to show. You pick: one time, or every month." },
+      { h: "We film and edit.", p: "An on-site shoot, a captioned vertical edit. Nothing goes out without your OK." },
+      { h: "We read the results.", p: "Reach, clicks and calls, matched orders: we keep what works for the next shoot." },
     ],
   },
   samples: {
-    h: "What RestoBoom writes for you.",
+    h: "What usually gets in the way.",
     items: [
       {
-        label: "After a missed call",
-        channel: "SMS",
-        body: "Good evening! Sorry we missed your call. The menu and online ordering are here: [link]. Reply STOP to stop receiving messages.",
+        label: "No time to plan",
+        channel: "The owner",
+        body: "The oven runs from 11 am to 11 pm. The posting calendar has been waiting for three weeks.",
       },
       {
-        label: "Reply to a 2-star review",
-        channel: "Google, draft",
-        body: "Thanks for taking the time to write, and sorry that night fell short. That's not our standard. Drop by or write to me directly. — [First name], manager",
+        label: "Footage that doesn't look like you",
+        channel: "Shot between two orders",
+        body: "A dark phone video, a menu photo under fluorescent light: nothing shows the crust rising or what makes your pizza different.",
       },
       {
-        label: "Guest gone 60 days",
-        channel: "SMS, follow-up",
-        body: "Hi [First name]! It's been a while. Your table's waiting: this Saturday, the combo is back. [link]",
+        label: "Views that go nowhere",
+        channel: "No next step",
+        body: "The clip gets views, but nobody knows where to order: no menu link, no number, no offer.",
       },
     ],
-    note: "Illustrative examples, no real messages. Drafts only go out after you approve them.",
+    note: "Typical situations, not real clients.",
   },
   compliance: {
-    h: "Compliant by design. Not in the fine print.",
-    p: "Your data and your guests' data stay in Canada. Nothing sends without consent, and STOP or ARRET stops everything, right away. Law 25 rights are product features.",
+    h: "Nothing goes out without your OK.",
+    p: "Every edit is sent to you before release. Before we film, we confirm in writing who appears on camera, the music and how the footage can be used. Posting, community management and paid ads aren't included unless agreed separately.",
     items: [
-      { t: "Data in Canada", d: "Canadian hosting, third-party flows listed." },
-      { t: "CASL", d: "Consent logged before every send." },
-      { t: "Law 25", d: "Access, correction, deletion: built in." },
+      { t: "Your approval", d: "Every edit, before release." },
+      { t: "Rights cleared", d: "People on camera, music, footage use: in writing." },
+      { t: "Minimal data", d: "We only collect what the report needs." },
     ],
   },
   pricing: {
-    h: "Three plans. In Canadian dollars.",
-    p: "The price follows your locations, not your features. Everything is included everywhere.",
-    link: "Full pricing details",
+    h: "Two packages. A quote for your pizzeria.",
+    p: "One time or every month. The price depends on filming, editing and travel: we quote after the call.",
+    link: "All package details",
   },
   faq: {
     h: "The questions we get asked.",
     items: [
-      { q: "Does my phone number change?", a: "No. Your number stays the same. We connect your channels around it." },
-      { q: "Does the automation hide?", a: "No. The automated front desk says it's automated, first thing." },
-      { q: "Where is my data hosted?", a: "In Canada. Canadian hosting, third-party flows listed." },
-      { q: "What about consent for texts?", a: "Nothing sends without verified consent. STOP or ARRET, and it's immediate. Quiet hours: 9 pm to 9 am." },
-      { q: "Do you filter Google reviews?", a: "No. Every guest gets the Google link, whatever the rating." },
-      { q: "Who approves what goes out?", a: "You do. Review replies and follow-ups stay drafts until you approve them." },
-      { q: "What if my guest writes in French?", a: "The missed-call text goes out in the guest's language. French first, English when needed." },
+      { q: "Who films and edits?", a: "RestoBoom. We film at your shop and do the editing. You don't have to shoot anything yourself." },
+      {
+        q: "Do you post for me?",
+        a: "Not by default. You get the edited clips and a release plan. Posting, community management and paid ads are discussed separately.",
+      },
+      { q: "How do I approve the content?", a: "Every edit is sent to you before release. The number of revisions is written into the agreement before we start." },
+      {
+        q: "What's the difference between the two packages?",
+        a: "Strategy + Shoot: a brief, a shoot, edited clips and a release plan, one time. Monthly Strategy + Content: shoots and edits every month, a content calendar and a review that guides the next shoot.",
+      },
+      {
+        q: "How much does it cost?",
+        a: "We send a quote after the call, based on filming, editing and travel. Your ad budget, if any, stays separate from our fee.",
+      },
+      {
+        q: "What's in the report?",
+        a: "Three separate layers: local reach and shares; menu clicks and confirmed calls; orders matched to a link or a code. A matched order isn't necessarily an extra sale, and when we can't measure something, we tell you.",
+      },
+      {
+        q: "Do you guarantee views or sales?",
+        a: "No. Nobody can guarantee a clip goes viral or sells. We commit to the strategy, the shoot, the edit and an honest report.",
+      },
     ],
   },
   closer: {
-    h: "Your next missed call becomes a conversation.",
-    p: "A free diagnostic of your Google profile, your online menu and your reviews. No commitment. We write back within 2 business days.",
-    cta: "Get my free diagnostic",
+    h: "Let's show what makes your pizza different.",
+    p: "A first call about your pizzeria, what you want to show and which package fits. No commitment. We write back within 2 business days.",
+    cta: "Let's talk about your pizzeria",
   },
 };
 
@@ -303,17 +331,45 @@ function deepMapStrings<T>(value: T, fn: (s: string) => string): T {
 
 export const HOME: Record<Locale, HomeContent> = { fr: deepMapStrings(fr, frenchNonBreakingSpaces), en };
 
-export const PRICE_TIERS: readonly (PriceTier & { id: string; scope: Record<Locale, string> })[] = [
-  { id: "solo", name: "Solo", monthlyCad: 149, setupCad: 499, description: "One location", scope: { fr: "Une adresse", en: "One location" } },
-  { id: "multi", name: "Multi", monthlyCad: 449, setupCad: 1499, description: "Up to 5 locations", scope: { fr: "Jusqu'à 5 adresses", en: "Up to 5 locations" } },
-  { id: "franchise", name: "Franchise", monthlyCad: 1299, setupCad: 4999, description: "Your network, your brand", scope: { fr: "Votre réseau, votre marque", en: "Your network, your brand" } },
+export type PackageId = "one-time" | "monthly" | "custom";
+type Localized = Record<Locale, string>;
+export type Package = { id: PackageId; name: Localized; scope: Localized; cadence: Localized; featured: boolean };
+
+const RAW_PACKAGES: readonly Package[] = [
+  {
+    id: "one-time",
+    name: { fr: "Stratégie + tournage", en: "Strategy + Shoot" },
+    scope: { fr: "Une fois : un brief, un tournage, des clips montés et un plan de sortie.", en: "One time: a brief, a shoot, edited clips and a release plan." },
+    cadence: { fr: "Un tournage", en: "One shoot" },
+    featured: false,
+  },
+  {
+    id: "monthly",
+    name: { fr: "Stratégie + contenu mensuel", en: "Monthly Strategy + Content" },
+    scope: {
+      fr: "Chaque mois : tournages et montages récurrents, calendrier de contenu, bilan des résultats pour guider le prochain tournage.",
+      en: "Every month: recurring shoots and edits, a content calendar, a results review that guides the next shoot.",
+    },
+    cadence: { fr: "Chaque mois", en: "Every month" },
+    featured: true,
+  },
+  {
+    id: "custom",
+    name: { fr: "Sur mesure", en: "Custom" },
+    scope: { fr: "Plusieurs adresses, une campagne précise ou un besoin particulier.", en: "Several locations, one specific campaign or a special need." },
+    cadence: { fr: "Portée à définir", en: "Scope to define" },
+    featured: false,
+  },
 ];
 
-/** Quebec FR: "1 299 $" (narrow no-break space thousands, $ after). EN-CA: "$1,299". */
-export function formatCad(amount: number, locale: Locale): string {
-  return new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA", {
-    style: "currency",
-    currency: "CAD",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
+const frenchOnly = (text: Localized): Localized => ({ fr: frenchNonBreakingSpaces(text.fr), en: text.en });
+
+/** The two launch packages plus a custom quote. Quote-based: no public price until the owner approves one. */
+export const PACKAGES: readonly Package[] = RAW_PACKAGES.map((pkg) => ({
+  ...pkg,
+  name: frenchOnly(pkg.name),
+  scope: frenchOnly(pkg.scope),
+  cadence: frenchOnly(pkg.cadence),
+}));
+
+export const QUOTE_LABEL: Localized = { fr: "Sur soumission", en: "On quote" };

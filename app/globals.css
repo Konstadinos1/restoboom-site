@@ -207,6 +207,8 @@ a {
 .btn-white {
   background: #fff;
   color: var(--color-ketchup);
+  /* Same box as .btn-outline, so a white button and an outlined one line up side by side. */
+  border: 2px solid transparent;
 }
 
 @media (hover: hover) {
@@ -282,7 +284,7 @@ a {
 }
 
 /*
- * The conversation plays once on load, in the order it happens: missed call, text, reply.
+ * The exchange plays once on load, in the order it happens: shoot wrapped, clip sent, approval.
  * Transform and opacity only, never on the headline, so it can't delay the largest paint.
  */
 .thread-step {
@@ -302,20 +304,6 @@ a {
     opacity: 0;
     transform: translateY(10px) scale(0.98);
   }
-}
-
-/* ---------- A/B hero: variant chosen pre-paint on <html data-ab-hero>; default (no JS) = a ---------- */
-
-[data-ab-variant="b"] {
-  display: none;
-}
-
-html[data-ab-hero="b"] [data-ab-variant="a"] {
-  display: none;
-}
-
-html[data-ab-hero="b"] [data-ab-variant="b"] {
-  display: inline;
 }
 
 @layer components {

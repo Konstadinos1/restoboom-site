@@ -7,37 +7,16 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   locale: "en",
   path: "/en/pricing/",
-  title: "Pricing",
+  title: "Packages",
   description:
-    "Three plans for Québec restaurants: Solo $149, Multi $449, Franchise $1,299 a month, in CAD. GST and QST extra.",
+    "Two packages for independent pizzerias: Strategy + Shoot, or Monthly Strategy + Content. Quoted in Canadian dollars.",
 });
 
 const FAQ_ITEMS: FaqItem[] = [
-  {
-    q: "What are setup fees?",
-    a: "Connecting your channels, importing your guests and configuring your scenarios, done with you. One-time.",
-  },
-  {
-    q: "What's a \"location\"?",
-    a: "A premises with its own number and inbox. One resto, one location.",
-  },
-  {
-    q: "How many texts are included?",
-    a: "SMS is included by tier, overage billed per segment. We look at your real volume together before you pick.",
-  },
-  {
-    q: "Can I stop anytime?",
-    a: (
-      <>
-        Billing is monthly with no minimum term: stop whenever you want, effective at the end of the current month.
-        Details are in the{" "}
-        <Link href="/en/terms/" className="link">
-          Terms
-        </Link>
-        .
-      </>
-    ),
-  },
+  { q: "Why no listed price?", a: "Every pizzeria is different: travel, filming hours, number of clips, revisions. We estimate the work, then send you a written quote." },
+  { q: "One time or monthly: which one?", a: "One time, to launch a dish, an offer or a season. Monthly, to post regularly and adjust shoot to shoot with the review." },
+  { q: "Are posting and ads included?", a: "No. You get the edited clips and a release plan. Posting, community management and paid ads are discussed separately, and the ad budget stays separate from our fee." },
+  { q: "Can I stop anytime?", a: "The monthly package's term and cancellation are written into your agreement before the first shoot." },
 ];
 
 export default function EnPricingPage() {
@@ -45,11 +24,10 @@ export default function EnPricingPage() {
     <>
       <section className="wrap pb-20 pt-8 md:pb-24 md:pt-14" aria-labelledby="pricing-h1">
         <h1 id="pricing-h1" className="display-xl max-w-[11em]">
-          Three plans. In Canadian dollars.
+          Two packages, quoted for you.
         </h1>
         <p className="lede mt-7 max-w-[34em]">
-          The plan follows your locations, not your feature list. Every function (front desk, reviews,
-          follow-ups, regulars) is included everywhere.
+          Once to launch a campaign, or monthly to keep the rhythm. Either way, we plan, film at your shop and edit.
         </p>
         <div className="mt-14">
           <PricingTable locale="en" variant="full" headingLevel="h2" />
@@ -57,7 +35,7 @@ export default function EnPricingPage() {
       </section>
       <section className="wrap grid gap-x-16 gap-y-8 pb-20 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:pb-24" aria-labelledby="pricing-faq-h2">
         <h2 id="pricing-faq-h2" className="display-lg">
-          Pricing questions.
+          Package questions.
         </h2>
         <Faq items={FAQ_ITEMS} />
       </section>
@@ -67,7 +45,7 @@ export default function EnPricingPage() {
             Not sure? Talk to a human.
           </h2>
           <Link href="/en/diagnostic/" className="btn btn-white btn-lg" data-track="cta_click" data-track-label="pricing_bottom">
-            Free diagnostic
+            Let&apos;s talk
           </Link>
         </div>
       </section>

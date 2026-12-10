@@ -54,7 +54,7 @@ const html = `<!doctype html>
         <p class="lede">La page que vous cherchez n'existe pas (ou plus). <span lang="en">This page doesn't exist (anymore).</span></p>
         <div class="row">
           <a class="btn primary" href="${at("/")}">Retour à l'accueil</a>
-          <a class="btn outline" href="${at("/diagnostic/")}">Diagnostic gratuit</a>
+          <a class="btn outline" href="${at("/diagnostic/")}">Parlons de votre pizzeria</a>
           <a class="btn outline" href="${at("/en/")}" lang="en">English</a>
         </div>
       </div>

@@ -14,18 +14,18 @@ const FONT_CSS = `
 
 const OG = {
   fr: {
-    h: "Appel manqué&nbsp;? Texto en 15&nbsp;secondes.",
-    sub: "Pour les restaurants du Québec. En français d'abord.",
-    band: "Hébergé au Canada. LCAP et Loi 25. Facturé en CAD.",
-    reply: "Parfait, 2&nbsp;trios pour emporter&nbsp;!",
-    text: "Désolé d'avoir manqué votre appel. Le menu est ici&nbsp;:",
+    h: "Du contenu qui donne envie de commander.",
+    sub: "Stratégie et vidéos courtes pour pizzerias indépendantes.",
+    band: "Laval et Grand Montréal. Français québécois d'abord.",
+    reply: "Parfait, on l'approuve&nbsp;!",
+    text: "Votre clip est monté&nbsp;: la pizza signature qui sort du four.",
   },
   en: {
-    h: "Missed call? Texted back in 15&nbsp;seconds.",
-    sub: "For Québec restaurants. French first.",
-    band: "Hosted in Canada. CASL and Law 25. Priced in CAD.",
-    reply: "Perfect, 2 combos for pickup!",
-    text: "Sorry we missed your call. The menu is here:",
+    h: "Content that makes people want to order.",
+    sub: "Strategy and short-form video for independent pizzerias.",
+    band: "Laval and Greater Montréal. Québec French first.",
+    reply: "Looks great, approved!",
+    text: "Your clip is edited: the signature pie coming out of the oven.",
   },
 };
 

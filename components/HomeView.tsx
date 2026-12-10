@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
-import { HOME, PRICE_TIERS } from "@/lib/content";
-import { faqJsonLd, softwareJsonLd } from "@/lib/seo";
+import { HOME } from "@/lib/content";
+import { faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import JsonLd from "./JsonLd";
 import Hero from "./home/Hero";
 import { Compliance, Platform, SceneBand, Samples, Steps } from "./home/Product";
@@ -10,7 +10,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
   const c = HOME[locale];
   return (
     <>
-      <JsonLd data={[softwareJsonLd(locale, c.meta.description, PRICE_TIERS), faqJsonLd(c.faq.items)]} />
+      <JsonLd data={[serviceJsonLd(locale, c.meta.title, c.meta.description), faqJsonLd(c.faq.items)]} />
       <Hero locale={locale} />
       <SceneBand locale={locale} />
       <Platform locale={locale} />

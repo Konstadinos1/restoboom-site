@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { faqJsonLd, pageAlternates, pageMetadata, serializeJsonLd, softwareJsonLd } from "@/lib/seo";
-import { PRICE_TIERS } from "@/lib/content";
+import { faqJsonLd, pageAlternates, pageMetadata, serializeJsonLd, serviceJsonLd } from "@/lib/seo";
 import sitemap from "@/app/sitemap";
 import { ROUTE_PAIRS } from "@/lib/site";
 
@@ -29,10 +28,12 @@ describe("pageMetadata", () => {
 });
 
 describe("JSON-LD", () => {
-  it("prices offers in CAD, tax excluded (GST/QST extra)", () => {
-    const ld = softwareJsonLd("fr", "desc", PRICE_TIERS) as { offers: { price: number; priceCurrency: string; priceSpecification: { valueAddedTaxIncluded: boolean } }[] };
-    expect(ld.offers.map((o) => o.price)).toEqual([149, 449, 1299]);
-    expect(ld.offers.every((o) => o.priceCurrency === "CAD" && o.priceSpecification.valueAddedTaxIncluded === false)).toBe(true);
+  it("describes the pizzeria service with no price or offer, served in Laval and Montréal", () => {
+    const ld = serviceJsonLd("fr", "Nom", "desc") as Record<string, unknown> & { areaServed: { name: string }[] };
+    expect(ld["@type"]).toBe("Service");
+    expect(ld).not.toHaveProperty("offers");
+    expect(JSON.stringify(ld)).not.toMatch(/price/i);
+    expect(ld.areaServed.map((a) => a.name)).toEqual(["Laval", "Montréal"]);
   });
 
   it("escapes < so a payload can never close the script tag", () => {

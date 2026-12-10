@@ -7,37 +7,16 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   locale: "fr",
   path: "/tarifs/",
-  title: "Tarifs",
+  title: "Forfaits",
   description:
-    "Trois tarifs pour restaurants du Québec : Solo 149 $, Multi 449 $, Franchise 1 299 $ par mois, en CAD. TPS et TVQ en sus.",
+    "Deux forfaits pour pizzerias indépendantes : stratégie + tournage, ou stratégie + contenu mensuel. Sur soumission, en dollars canadiens.",
 });
 
 const FAQ_ITEMS: FaqItem[] = [
-  {
-    q: "Les frais d'installation, c'est quoi ?",
-    a: "Le branchement de vos canaux, l'importation de vos clients et la configuration de vos scénarios, faits avec vous. Ponctuels.",
-  },
-  {
-    q: "Qu'est-ce qu'une « adresse » ?",
-    a: "Un établissement avec son numéro et sa boîte. Un resto, une adresse.",
-  },
-  {
-    q: "Combien de textos sont inclus ?",
-    a: "Les textos sont inclus par palier, les surplus facturés au segment. On regarde votre volume réel ensemble avant de choisir.",
-  },
-  {
-    q: "Je peux arrêter quand ?",
-    a: (
-      <>
-        La facturation est mensuelle, sans durée minimale : vous arrêtez quand vous voulez, effectif à la fin du mois
-        en cours. Les détails sont dans les{" "}
-        <Link href="/conditions/" className="link">
-          Conditions
-        </Link>
-        .
-      </>
-    ),
-  },
+  { q: "Pourquoi aucun prix affiché ?", a: "Chaque pizzeria est différente : déplacements, heures de tournage, nombre de clips, révisions. On estime le travail, puis on vous envoie une soumission écrite." },
+  { q: "Une fois ou chaque mois : lequel choisir ?", a: "Une fois, pour lancer un plat, une offre ou une saison. Chaque mois, pour publier régulièrement et ajuster d'un tournage à l'autre grâce au bilan." },
+  { q: "La publication et la pub sont-elles incluses ?", a: "Non. Vous recevez les clips montés et un plan de sortie. La publication, la gestion de communauté et la publicité payante se discutent à part, et le budget publicitaire reste séparé de nos honoraires." },
+  { q: "Je peux arrêter quand ?", a: "La durée et la résiliation du forfait mensuel sont écrites dans votre entente, avant le premier tournage." },
 ];
 
 export default function TarifsPage() {
@@ -45,11 +24,10 @@ export default function TarifsPage() {
     <>
       <section className="wrap pb-20 pt-8 md:pb-24 md:pt-14" aria-labelledby="tarifs-h1">
         <h1 id="tarifs-h1" className="display-xl max-w-[11em]">
-          Trois tarifs. En dollars canadiens.
+          Deux forfaits, sur soumission.
         </h1>
         <p className="lede mt-7 max-w-[34em]">
-          Le prix du plan suit vos adresses, pas vos fonctionnalités. Toutes les fonctions (réception, avis,
-          relances, habitués) sont incluses partout.
+          Une fois pour lancer une campagne, ou chaque mois pour garder le rythme. Dans les deux cas, on planifie, on filme chez vous et on monte.
         </p>
         <div className="mt-14">
           <PricingTable locale="fr" variant="full" headingLevel="h2" />
@@ -57,7 +35,7 @@ export default function TarifsPage() {
       </section>
       <section className="wrap grid gap-x-16 gap-y-8 pb-20 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:pb-24" aria-labelledby="pricing-faq-h2">
         <h2 id="pricing-faq-h2" className="display-lg">
-          Les questions qu&apos;on nous pose sur les tarifs.
+          Les questions qu&apos;on nous pose sur les forfaits.
         </h2>
         <Faq items={FAQ_ITEMS} />
       </section>
@@ -67,7 +45,7 @@ export default function TarifsPage() {
             Pas sûr ? Parlez à un humain.
           </h2>
           <Link href="/diagnostic/" className="btn btn-white btn-lg" data-track="cta_click" data-track-label="pricing_bottom">
-            Diagnostic gratuit
+            Parlons-en
           </Link>
         </div>
       </section>
