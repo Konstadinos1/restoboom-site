@@ -30,9 +30,9 @@ export default function AdminApp() {
   }, []);
 
   if (!ADMIN_ENDPOINT) {
-    return <main className="p-10 text-[16px] text-[#15213B]">L'administration n'est pas configurée pour cette version du site.</main>;
+    return <main className="p-10 text-[16px] text-[#1F1411]">L'administration n'est pas configurée pour cette version du site.</main>;
   }
-  if (view.kind === "checking") return <main className="min-h-screen bg-[#F5F6F8]" aria-busy="true" />;
+  if (view.kind === "checking") return <main className="min-h-screen bg-[#FAF4F1]" aria-busy="true" />;
   if (view.kind === "login") return <AdminLogin endpoint={ADMIN_ENDPOINT} notice={view.notice} onSuccess={onLogin} />;
   return <LeadsDashboard endpoint={ADMIN_ENDPOINT} token={view.session.token} onExpired={onExpired} onLogout={onLogout} />;
 }

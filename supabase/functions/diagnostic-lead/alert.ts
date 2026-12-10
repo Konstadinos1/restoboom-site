@@ -60,7 +60,7 @@ function alertLines(lead: AlertLead): [string, string][] {
 export function buildAlertEmail(lead: AlertLead, to: string, from: string): Record<string, unknown> {
   const lines = alertLines(lead);
   const text = ["Nouvelle demande de diagnostic sur restoboom.com", "", ...lines.map(([k, v]) => `${k} : ${v}`), "", `Toutes les demandes : ${ADMIN_URL}`].join("\n");
-  const rows = lines.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#4A5672">${escapeHtml(k)}</td><td style="padding:4px 0">${escapeHtml(v)}</td></tr>`).join("");
+  const rows = lines.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6E5E59">${escapeHtml(k)}</td><td style="padding:4px 0">${escapeHtml(v)}</td></tr>`).join("");
   const html = `<p>Nouvelle demande de diagnostic sur restoboom.com</p><table>${rows}</table><p><a href="${ADMIN_URL}">Toutes les demandes</a></p>`;
   return { from, to: [to], reply_to: lead.email, subject: `Nouveau diagnostic : ${lead.restaurant}`.slice(0, 200), text, html };
 }

@@ -147,3 +147,23 @@ test("login and dashboard pass axe WCAG 2.2 AA", async ({ page }) => {
   await logIn(page);
   expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([]);
 });
+
+test("no blue in the admin either: login and dashboard use only red and warm neutrals", async ({ page }) => {
+  await mockAdmin(page);
+  const blueColours = () =>
+    page.evaluate(() => {
+      const found = new Set<string>();
+      for (const el of document.querySelectorAll("body *")) {
+        const s = getComputedStyle(el);
+        for (const value of [s.color, s.backgroundColor, s.borderTopColor]) {
+          const m = value.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/);
+          if (m && m[4] !== "0" && Number(m[3]) > Number(m[1]) + 8) found.add(`${el.tagName} ${value}`);
+        }
+      }
+      return [...found];
+    });
+  await page.goto("admin/");
+  expect(await blueColours()).toEqual([]);
+  await logIn(page);
+  expect(await blueColours()).toEqual([]);
+});

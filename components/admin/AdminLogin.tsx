@@ -24,14 +24,14 @@ export default function AdminLogin({ endpoint, notice, onSuccess }: Props) {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F5F6F8] px-5 py-12">
-      <form onSubmit={submit} noValidate className="w-full max-w-sm rounded-[24px] border-2 border-[#15213B] bg-white p-8" aria-labelledby="admin-login-title">
-        <p className="text-[22px] font-extrabold tracking-tight text-[#15213B]">RestoBoom</p>
-        <h1 id="admin-login-title" className="mt-1 text-[17px] font-semibold text-[#33405C]">
+    <main className="flex min-h-screen items-center justify-center bg-[#FAF4F1] px-5 py-12">
+      <form onSubmit={submit} noValidate className="w-full max-w-sm rounded-[24px] border-2 border-[#1F1411] bg-white p-8" aria-labelledby="admin-login-title">
+        <p className="text-[22px] font-extrabold tracking-tight text-[#1F1411]">RestoBoom</p>
+        <h1 id="admin-login-title" className="mt-1 text-[17px] font-semibold text-[#4D3E3A]">
           Administration
         </h1>
-        {notice && <p className="mt-5 rounded-xl bg-[#FFF4D6] px-4 py-3 text-[15px] text-[#15213B]">{notice}</p>}
-        <label htmlFor="admin-password" className="mt-6 block text-[15px] font-semibold text-[#15213B]">
+        {notice && <p className="mt-5 rounded-xl bg-[#FBE4DF] px-4 py-3 text-[15px] text-[#1F1411]">{notice}</p>}
+        <label htmlFor="admin-password" className="mt-6 block text-[15px] font-semibold text-[#1F1411]">
           Mot de passe
         </label>
         <input
@@ -43,7 +43,7 @@ export default function AdminLogin({ endpoint, notice, onSuccess }: Props) {
           onChange={(e) => setPassword(e.target.value)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "admin-login-error" : undefined}
-          className="mt-2 w-full rounded-xl border-2 border-[#C9D1E3] px-4 py-3 text-[16px] text-[#15213B] outline-none focus:border-[#15213B]"
+          className="mt-2 w-full rounded-xl border-2 border-[#D9CBC6] px-4 py-3 text-[16px] text-[#1F1411] outline-none focus:border-[#1F1411]"
         />
         {error && (
           <p id="admin-login-error" role="alert" data-testid="admin-login-error" className="mt-3 text-[15px] font-medium text-[#B3201A]">
