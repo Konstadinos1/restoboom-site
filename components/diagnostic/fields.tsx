@@ -78,7 +78,7 @@ export function ConsentField({ label, errors }: { label: ReactNode; errors: Fiel
         required
         aria-invalid={errors.consent ? true : undefined}
         aria-describedby={errors.consent ? "df-consent-err" : undefined}
-        className="mt-1 size-5 shrink-0 accent-[var(--color-navy)]"
+        className="mt-1 size-5 shrink-0 accent-[var(--color-ketchup)]"
       />
       <div>
         <label htmlFor="df-consent" className="text-[0.9375rem] text-ink-soft">

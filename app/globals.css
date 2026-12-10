@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 /*
- * Direction A, "Casse-croûte": the counter of a Québec snack bar. White room, navy ink,
+ * Direction A, "Casse-croûte": the counter of a Québec snack bar. White room, warm black ink,
  * ketchup red for the one thing to press and the calls to act. Bricolage Grotesque
  * shouts the headlines; Instrument Sans says the rest.
  */
 @theme {
-  --color-navy: #15213b;
-  --color-navy-deep: #0b1224;
-  --color-ink: #15213b;
-  --color-ink-soft: #33405c;
-  --color-muted: #4a5672;
-  --color-on-navy: #c9d1e3;
-  --color-line: #dde1e8;
-  --color-surface: #f5f6f8;
+  /* Warm neutrals only: the one colour on this site is the ketchup red. No blue anywhere. */
+  --color-ink: #1f1411;
+  --color-ink-hover: #3d2b26;
+  --color-ink-soft: #4d3e3a;
+  --color-muted: #6e5e59;
+  --color-line: #ebe1dd;
+  --color-surface: #faf4f1;
   --color-ketchup: #d3261a;
   --color-ketchup-deep: #a91d13;
+  --color-ketchup-wash: #fbe4df;
   /* Aliases kept for the form and consent components: accent = ketchup, ember = error text, frost = link. */
   --color-accent: #d3261a;
   --color-ember: #b3201a;
-  --color-frost: #15213b;
+  --color-frost: #1f1411;
   --font-sans: var(--font-instrument), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-bricolage), var(--font-instrument), system-ui, sans-serif;
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -179,41 +179,40 @@ a {
   }
 }
 
-.btn-navy {
-  background: var(--color-navy);
+.btn-ink {
+  background: var(--color-ink);
   color: #fff;
 }
 
 @media (hover: hover) {
-  .btn-navy:hover {
-    background: var(--color-navy-deep);
+  .btn-ink:hover {
+    background: var(--color-ink-hover);
     color: #fff;
   }
 }
 
 .btn-outline {
-  border: 2px solid var(--color-navy);
-  color: var(--color-navy);
+  border: 2px solid var(--color-ink);
+  color: var(--color-ink);
   font-weight: 600;
 }
 
 @media (hover: hover) {
   .btn-outline:hover {
-    background: var(--color-navy);
+    background: var(--color-ink);
     color: #fff;
   }
 }
 
-.btn-on-navy {
-  border: 2px solid #fff;
-  color: #fff;
-  font-weight: 600;
+.btn-white {
+  background: #fff;
+  color: var(--color-ketchup);
 }
 
 @media (hover: hover) {
-  .btn-on-navy:hover {
-    background: #fff;
-    color: var(--color-navy);
+  .btn-white:hover {
+    background: var(--color-ketchup-wash);
+    color: var(--color-ketchup-deep);
   }
 }
 
@@ -246,7 +245,7 @@ a {
 .phone {
   width: min(340px, 100%);
   border-radius: 44px;
-  background: var(--color-navy);
+  background: var(--color-ink);
   padding: 14px;
   transform: rotate(2deg);
 }
@@ -354,8 +353,8 @@ details[open] .faq-icon {
 
 .field:focus-visible {
   outline: none;
-  border-color: var(--color-navy);
-  box-shadow: 0 0 0 3px rgb(21 33 59 / 0.18);
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgb(211 38 26 / 0.2);
 }
 
 .field[aria-invalid="true"] {
@@ -368,7 +367,7 @@ details[open] .faq-icon {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--color-navy);
+  background: var(--color-ink);
   color: #fff;
   padding: 0.6rem 1rem;
   font-weight: 600;

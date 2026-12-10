@@ -4,7 +4,7 @@ export type FaqItem = { q: string; a: ReactNode };
 
 export default function Faq({ items }: { items: readonly FaqItem[] }) {
   return (
-    <div className="border-t-2 border-navy">
+    <div className="border-t-2 border-ink">
       {items.map((item) => (
         <details key={item.q} className="group border-b border-line">
           <summary className="flex cursor-pointer list-none items-center gap-5 py-5 text-lg font-semibold">

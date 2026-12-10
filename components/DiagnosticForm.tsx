@@ -13,7 +13,7 @@ export default function DiagnosticForm({ locale }: { locale: Locale }) {
   const common = { copy, errors };
 
   return (
-    <div className="rounded-[28px] border-2 border-navy p-6 md:p-10">
+    <div className="rounded-[28px] border-2 border-ink p-6 md:p-10">
       <form onSubmit={onSubmit} noValidate aria-describedby="df-legend">
         {Object.keys(errors).length > 0 && (
           <p className="mb-6 rounded-2xl border-2 border-ember px-4 py-3 font-semibold text-ember" role="alert">

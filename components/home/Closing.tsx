@@ -45,7 +45,7 @@ export function Closer({ locale }: { locale: Locale }) {
           <h2 id="closer-h2" className="display-lg max-w-[14em] md:text-[4rem] md:leading-none">{t.h}</h2>
           <p className="mt-5 max-w-[32em] text-[1.1875rem]">{t.p}</p>
         </div>
-        <Link href={ROUTES[locale].diagnostic} className="btn btn-navy btn-lg" data-track="cta_click" data-track-label="closer_primary">
+        <Link href={ROUTES[locale].diagnostic} className="btn btn-white btn-lg" data-track="cta_click" data-track-label="closer_primary">
           {t.cta}
         </Link>
       </div>

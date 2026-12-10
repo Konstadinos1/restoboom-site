@@ -25,7 +25,7 @@ export function Platform({ locale }: { locale: Locale }) {
       <h2 id="platform-h2" className="display-lg max-w-[14em]">{t.h}</h2>
       <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {t.modules.map((m) => (
-          <article key={m.id} id={m.id} aria-labelledby={`mod-${m.id}`} className="border-t-[6px] border-navy pt-5">
+          <article key={m.id} id={m.id} aria-labelledby={`mod-${m.id}`} className="border-t-[6px] border-ink pt-5">
             <h3 id={`mod-${m.id}`} className="display-md">{m.tag}</h3>
             <p className="copy mt-2.5">{m.p}</p>
             <ul className="mt-4 space-y-1.5 text-[0.9375rem] font-semibold">
@@ -85,19 +85,19 @@ export function Samples({ locale }: { locale: Locale }) {
   );
 }
 
-/** The navy band: the part a Québec owner gets asked about by the accountant. */
+/** The pale band: the part a Québec owner gets asked about by the accountant. */
 export function Compliance({ locale }: { locale: Locale }) {
   const t = HOME[locale].compliance;
   return (
-    <section id="conformite" aria-labelledby="compliance-h2" className="bg-navy text-white">
+    <section id="conformite" aria-labelledby="compliance-h2" className="bg-surface">
       <div className="wrap py-20 md:py-24">
         <h2 id="compliance-h2" className="display-lg max-w-[15em]">{t.h}</h2>
-        <p className="mt-6 max-w-[38em] text-lg leading-relaxed text-on-navy">{t.p}</p>
+        <p className="mt-6 max-w-[38em] text-lg leading-relaxed text-ink-soft">{t.p}</p>
         <dl className="mt-12 grid gap-8 md:grid-cols-3">
           {t.items.map((row) => (
             <div key={row.t} className="border-t-[6px] border-ketchup pt-5">
               <dt className="display-md">{row.t}</dt>
-              <dd className="mt-2 text-on-navy">{row.d}</dd>
+              <dd className="mt-2 text-ink-soft">{row.d}</dd>
             </div>
           ))}
         </dl>

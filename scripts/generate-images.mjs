@@ -30,15 +30,15 @@ const OG = {
 };
 
 const ogHtml = (t) => `<!doctype html><html><head><style>${FONT_CSS}
-*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#fff;color:#15213b;font-family:I;position:relative;overflow:hidden}
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#fff;color:#1f1411;font-family:I;position:relative;overflow:hidden}
 .logo{position:absolute;left:72px;top:56px;font:800 40px/1 B;letter-spacing:-.02em}
 .c{position:absolute;left:72px;top:140px;width:690px}
 h1{font:800 76px/.98 B;letter-spacing:-.035em}
-p{margin-top:26px;font-size:28px;color:#33405c}
+p{margin-top:26px;font-size:28px;color:#4d3e3a}
 .band{position:absolute;left:0;right:0;bottom:0;height:92px;background:#d3261a;color:#fff;font-size:26px;font-weight:600;display:flex;align-items:center;padding:0 72px}
-.phone{position:absolute;right:84px;top:58px;width:300px;height:520px;border-radius:40px;background:#15213b;padding:12px;transform:rotate(3deg)}
-.screen{height:100%;border-radius:30px;background:#f5f6f8;padding:26px 16px;display:flex;flex-direction:column;gap:12px}
-.b{max-width:86%;padding:12px 14px;font-size:19px;line-height:1.35;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid #dde1e8}
+.phone{position:absolute;right:84px;top:58px;width:300px;height:520px;border-radius:40px;background:#1f1411;padding:12px;transform:rotate(3deg)}
+.screen{height:100%;border-radius:30px;background:#faf4f1;padding:26px 16px;display:flex;flex-direction:column;gap:12px}
+.b{max-width:86%;padding:12px 14px;font-size:19px;line-height:1.35;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid #ebe1dd}
 .o{align-self:flex-end;border:0;border-radius:18px 18px 6px 18px;background:#d3261a;color:#fff}
 </style></head><body><div class="logo">RestoBoom</div>
 <div class="c"><h1>${t.h}</h1><p>${t.sub}</p></div>

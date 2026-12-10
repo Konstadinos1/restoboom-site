@@ -66,7 +66,7 @@ export default function EnPricingPage() {
           <h2 id="pricing-human-h2" className="display-lg">
             Not sure? Talk to a human.
           </h2>
-          <Link href="/en/diagnostic/" className="btn btn-navy btn-lg" data-track="cta_click" data-track-label="pricing_bottom">
+          <Link href="/en/diagnostic/" className="btn btn-white btn-lg" data-track="cta_click" data-track-label="pricing_bottom">
             Free diagnostic
           </Link>
         </div>

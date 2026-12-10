@@ -64,7 +64,7 @@ export default function ConsentBanner({ locale }: { locale: Locale }) {
   if (!open) return null;
   return (
     <div role="dialog" aria-modal="false" aria-labelledby="consent-title" className="fixed inset-x-3 bottom-3 z-50 md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md">
-      <div className="rounded-3xl border-2 border-navy bg-white p-5 shadow-[0_18px_50px_-20px_rgb(21_33_59/0.45)]">
+      <div className="rounded-3xl border-2 border-ink bg-white p-5 shadow-[0_18px_50px_-20px_rgb(31_20_17/0.45)]">
         <p id="consent-title" className="font-semibold">{t.title}</p>
         <p className="mt-2 text-[0.9375rem] text-ink-soft">
           {t.body}{" "}
@@ -73,10 +73,10 @@ export default function ConsentBanner({ locale }: { locale: Locale }) {
           </Link>
         </p>
         <div className="mt-4 flex gap-3">
-          <button type="button" onClick={() => decide("granted")} className="btn btn-navy min-h-11 px-5 py-2 text-base">
+          <button type="button" onClick={() => decide("granted")} className="btn btn-ink min-h-11 px-5 py-2 text-base">
             {t.accept}
           </button>
-          <button type="button" onClick={() => decide("denied")} className="btn btn-navy min-h-11 px-5 py-2 text-base">
+          <button type="button" onClick={() => decide("denied")} className="btn btn-ink min-h-11 px-5 py-2 text-base">
             {t.decline}
           </button>
         </div>

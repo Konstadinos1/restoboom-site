@@ -66,7 +66,7 @@ export default function TarifsPage() {
           <h2 id="pricing-human-h2" className="display-lg">
             Pas sûr ? Parlez à un humain.
           </h2>
-          <Link href="/diagnostic/" className="btn btn-navy btn-lg" data-track="cta_click" data-track-label="pricing_bottom">
+          <Link href="/diagnostic/" className="btn btn-white btn-lg" data-track="cta_click" data-track-label="pricing_bottom">
             Diagnostic gratuit
           </Link>
         </div>

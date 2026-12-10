@@ -10,17 +10,17 @@ import { PRODUCTION_BASE_PATH } from "../lib/basePath.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const at = (path) => `${PRODUCTION_BASE_PATH}${path}`;
 
-const NOT_FOUND_COLORS = { navy: "#15213b", inkSoft: "#33405c", ketchup: "#d3261a", ketchupDeep: "#a91d13" };
+const NOT_FOUND_COLORS = { ink: "#1f1411", inkSoft: "#4d3e3a", ketchup: "#d3261a", ketchupDeep: "#a91d13" };
 const C = NOT_FOUND_COLORS;
 
 const css = `
 @font-face{font-family:Bricolage;src:url(${at("/fonts/bricolage-grotesque-latin-opsz-wght.woff2")}) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Instrument;src:url(${at("/fonts/instrument-sans-latin-wght.woff2")}) format("woff2");font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}html,body{margin:0}
-body{min-height:100vh;background:#fff;color:${C.navy};font:17px/1.55 Instrument,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:#fff;color:${C.ink};font:17px/1.55 Instrument,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1200px;margin:0 auto;padding:0 2.5rem}
 header .wrap{display:flex;align-items:center;min-height:5.5rem}
-.logo{font:800 1.75rem/1 Bricolage,system-ui,sans-serif;letter-spacing:-.02em;color:${C.navy};text-decoration:none}
+.logo{font:800 1.75rem/1 Bricolage,system-ui,sans-serif;letter-spacing:-.02em;color:${C.ink};text-decoration:none}
 main .wrap{padding-top:3.5rem;padding-bottom:6rem}
 .digits{margin:0;font:800 clamp(6rem,4rem + 10vw,11rem)/.85 Bricolage,system-ui,sans-serif;letter-spacing:-.05em;color:${C.ketchup}}
 h1{margin:1.5rem 0 0;max-width:13em;font:800 clamp(2.2rem,1.5rem + 2.9vw,3.5rem)/1.02 Bricolage,system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
@@ -28,7 +28,7 @@ h1{margin:1.5rem 0 0;max-width:13em;font:800 clamp(2.2rem,1.5rem + 2.9vw,3.5rem)
 .row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.25rem}
 .btn{display:inline-flex;align-items:center;min-height:3rem;padding:.85rem 1.6rem;border-radius:999px;font-weight:700;text-decoration:none;transition:background-color .15s,color .15s}
 .primary{background:${C.ketchup};color:#fff}.primary:hover{background:${C.ketchupDeep}}
-.outline{border:2px solid ${C.navy};color:${C.navy};font-weight:600}.outline:hover{background:${C.navy};color:#fff}
+.outline{border:2px solid ${C.ink};color:${C.ink};font-weight:600}.outline:hover{background:${C.ink};color:#fff}
 :focus-visible{outline:3px solid ${C.ketchup};outline-offset:3px;border-radius:6px}
 ::selection{background:${C.ketchup};color:#fff}
 @media (max-width:767px){.wrap{padding:0 1.25rem}main .wrap{padding-top:2rem}}`;

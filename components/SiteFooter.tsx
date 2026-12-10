@@ -39,7 +39,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
       <div className="wrap flex flex-wrap items-start justify-between gap-x-10 gap-y-6 py-10">
         <div>
           <p>
-            <span className="font-display font-extrabold text-navy">RestoBoom</span>
+            <span className="font-display font-extrabold text-ink">RestoBoom</span>
             {t.madeIn}
           </p>
           <p className="mt-1">{t.hosted}</p>

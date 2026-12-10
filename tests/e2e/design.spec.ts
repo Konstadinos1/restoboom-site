@@ -53,12 +53,12 @@ test("phones: every button is at least 44 px tall", async ({ page, isMobile }) =
   expect(small).toEqual([]);
 });
 
-test("the one dark price card is Multi, the plan for groups", async ({ page }) => {
+test("the one red price card is Multi, the plan for groups", async ({ page }) => {
   await page.goto("tarifs/");
   const backgrounds = await page.locator("[data-tier]").evaluateAll((els) => els.map((el) => [el.getAttribute("data-tier"), getComputedStyle(el).backgroundColor]));
   expect(backgrounds).toEqual([
     ["solo", "rgba(0, 0, 0, 0)"],
-    ["multi", "rgb(21, 33, 59)"],
+    ["multi", "rgb(211, 38, 26)"],
     ["franchise", "rgba(0, 0, 0, 0)"],
   ]);
 });
@@ -85,4 +85,28 @@ test("on a red band the keyboard focus ring turns white so it stays visible @des
   await page.keyboard.press("Tab");
   await expect(cta).toBeFocused();
   await expect(cta).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+});
+
+/** Any painted colour whose blue channel outweighs its red one reads as blue or blue-grey. */
+const BLUE_MARGIN = 8;
+
+test("no blue anywhere: every painted colour is red, warm neutral, black or white", async ({ page }) => {
+  for (const path of ["./", "tarifs/", "diagnostic/", "confidentialite/", "en/", "en/pricing/"]) {
+    await page.goto(path);
+    await scrollThrough(page);
+    const blue = await page.evaluate((margin) => {
+      const props = ["color", "backgroundColor", "borderTopColor", "borderBottomColor", "fill", "stroke"] as const;
+      const found = new Set<string>();
+      for (const el of document.querySelectorAll("body *")) {
+        const s = getComputedStyle(el);
+        for (const prop of props) {
+          const m = s[prop].match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/);
+          if (!m || m[4] === "0") continue;
+          if (Number(m[3]) > Number(m[1]) + margin) found.add(`${el.tagName.toLowerCase()} ${prop} ${s[prop]}`);
+        }
+      }
+      return [...found];
+    }, BLUE_MARGIN);
+    expect(blue, path).toEqual([]);
+  }
 });

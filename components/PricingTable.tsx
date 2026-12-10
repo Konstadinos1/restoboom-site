@@ -48,13 +48,13 @@ const T = {
 type Tier = (typeof PRICE_TIERS)[number];
 type HeadingTag = "h2" | "h3";
 
-/** Multi is the plan for groups: the one dark card, so the eye lands there first. */
+/** Multi is the plan for groups: the one red card, so the eye lands there first. */
 function TierCard({ tier, locale, Heading, withCta }: { tier: Tier; locale: Locale; Heading: HeadingTag; withCta: boolean }) {
   const t = T[locale];
   const featured = tier.id === "multi";
-  const sub = featured ? "text-on-navy" : "text-ink-soft";
+  const sub = featured ? "text-white" : "text-ink-soft";
   return (
-    <div className={`flex flex-col rounded-[28px] border-2 border-navy p-8 ${featured ? "bg-navy text-white" : ""}`} data-tier={tier.id}>
+    <div className={`flex flex-col rounded-[28px] border-2 p-8 ${featured ? "border-ketchup bg-ketchup text-white" : "border-ink"}`} data-tier={tier.id}>
       <Heading className="display-md text-[1.75rem]">{tier.name}</Heading>
       <p className={`mt-1 ${sub}`}>{tier.scope[locale]}</p>
       <p className="display-price mt-6">
@@ -66,7 +66,7 @@ function TierCard({ tier, locale, Heading, withCta }: { tier: Tier; locale: Loca
       </p>
       {withCta && <div className="min-h-8 flex-1" aria-hidden="true" />}
       {withCta && (
-        <Link href={t.ctaHref} className={`btn mt-auto w-full px-4 ${featured ? "btn-primary" : "btn-outline"}`} data-track="cta_click" data-track-label={`pricing_${tier.id}`}>
+        <Link href={t.ctaHref} className={`btn mt-auto w-full px-4 ${featured ? "btn-white" : "btn-outline"}`} data-track="cta_click" data-track-label={`pricing_${tier.id}`}>
           {t.cta}
         </Link>
       )}
