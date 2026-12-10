@@ -49,5 +49,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function EnPrivacyPage() {
-  return <LegalDocument kicker="Privacy" title="Your data stays your data." titleId="privacy-h1" draftNote="Plain-language version, pending legal review." sections={SECTIONS} />;
+  return <LegalDocument title="Your data stays your data." titleId="privacy-h1" draftNote="Plain-language version, pending legal review." sections={SECTIONS} />;
 }

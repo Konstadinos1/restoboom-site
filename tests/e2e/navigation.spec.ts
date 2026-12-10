@@ -24,15 +24,6 @@ test("language toggle maps each page to its counterpart", async ({ page }) => {
   }
 });
 
-test("HUD label follows the section on screen @desktop-only", async ({ page }) => {
-  await page.goto("./");
-  const label = page.getByTestId("station-label");
-  await expect(label).toHaveText("////// 01 — Accueil");
-  await page.locator("#plateforme").evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
-  await expect(label).toHaveText("////// 04 — Plateforme");
-  await expect(page.locator("html")).toHaveAttribute("data-active-station", "platform");
-});
-
 test("mobile menu opens, navigates and closes with Escape", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile");
   await page.goto("./");
@@ -54,6 +45,7 @@ test("skip link moves focus to main content", async ({ page }) => {
   await expect(skip).toBeFocused();
   await skip.press("Enter");
   await expect(page).toHaveURL(/#main$/);
+  await expect(page.locator("#main")).toBeFocused();
 });
 
 test("FAQ items expand and collapse", async ({ page }) => {
@@ -66,12 +58,9 @@ test("FAQ items expand and collapse", async ({ page }) => {
   await expect(page.getByText("Non. Votre numéro reste le même.")).toBeHidden();
 });
 
-test("the header label follows a click from the home page to the diagnostic page", async ({ page }) => {
-  await page.goto("./");
-  const label = page.getByTestId("station-label");
-  await expect(label).toContainText("01 — Accueil");
-  await page.getByRole("link", { name: /Obtenir mon diagnostic gratuit/ }).first().click();
-  await expect(page).toHaveURL(/\/diagnostic\/$/);
-  await expect(label).toHaveText("////// Diagnostic");
-  await expect(page.locator("html")).not.toHaveAttribute("data-active-station", /.+/);
+test("the pricing link is marked as the current page on the pricing page @desktop-only", async ({ page }) => {
+  await page.goto("tarifs/");
+  const nav = page.getByRole("navigation", { name: "Navigation principale" });
+  await expect(nav.getByRole("link", { name: "Tarifs" })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Plateforme" })).not.toHaveAttribute("aria-current", /.*/);
 });

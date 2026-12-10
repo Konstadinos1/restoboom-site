@@ -8,10 +8,11 @@ describe("copy deck rules", () => {
   it("FR and EN mirror each other section by section", () => {
     const { fr, en } = HOME;
     expect(en.platform.modules.length).toBe(fr.platform.modules.length);
-    expect(en.pains.items.length).toBe(fr.pains.items.length);
+    expect(en.steps.items.length).toBe(fr.steps.items.length);
+    expect(en.compliance.items.length).toBe(fr.compliance.items.length);
     expect(en.faq.items.length).toBe(fr.faq.items.length);
     expect(en.samples.items.length).toBe(fr.samples.items.length);
-    expect(en.scene.timeline.map((s) => s.t)).toEqual(fr.scene.timeline.map((s) => s.t));
+    expect(Object.keys(en.hero.thread)).toEqual(Object.keys(fr.hero.thread));
   });
 
   it("uses no banned adjectives and no unsourced stats", () => {
@@ -22,6 +23,18 @@ describe("copy deck rules", () => {
 
   it("keeps meta descriptions within the ~160 char snippet budget", () => {
     for (const c of Object.values(HOME)) expect(c.meta.description.length).toBeLessThanOrEqual(170);
+  });
+});
+
+describe("hero thread", () => {
+  it("shows the opt-out word the guest actually has to type, in their language", () => {
+    expect(HOME.fr.hero.thread.optOut).toContain("ARRET");
+    expect(HOME.en.hero.thread.optOut).toContain("STOP");
+  });
+
+  it("keeps the times in the thread consistent with the 12 h 15 scene", () => {
+    expect(HOME.fr.hero.thread.missed).toContain(HOME.fr.scene.h.replace(".", ""));
+    expect(HOME.en.hero.thread.missed).toContain(HOME.en.scene.h.replace(".", ""));
   });
 });
 

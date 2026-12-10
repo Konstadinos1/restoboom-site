@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { formatCad, PRICE_TIERS } from "@/lib/content";
+import { CheckIcon } from "./home/shared";
 
 const INCLUDED = {
   fr: [
@@ -28,20 +29,18 @@ const INCLUDED = {
 const T = {
   fr: {
     perMonth: "/mois",
-    setup: "installation",
+    setup: "Installation",
     includedTitle: "Inclus dans les trois tarifs",
     cta: "Commencer par le diagnostic",
     ctaHref: "/diagnostic/",
-    popular: "Pour les groupes",
-    fine: "Facturation mensuelle en CAD. TPS et TVQ en sus. Frais d'installation ponctuels. Textos inclus par palier ; surplus facturés au segment.",
+    fine: "Facturé chaque mois en CAD. TPS et TVQ en sus. Frais d'installation ponctuels. Textos inclus par palier ; surplus facturés au segment.",
   },
   en: {
     perMonth: "/mo",
-    setup: "setup",
+    setup: "Setup",
     includedTitle: "Included in all plans",
     cta: "Start with the diagnostic",
     ctaHref: "/en/diagnostic/",
-    popular: "For groups",
     fine: "Billed monthly in CAD. GST and QST extra. One-time setup fees. SMS included by tier; overage billed per segment.",
   },
 } as const;
@@ -49,42 +48,40 @@ const T = {
 type Tier = (typeof PRICE_TIERS)[number];
 type HeadingTag = "h2" | "h3";
 
-function TierCard({ tier, index, locale, Heading }: { tier: Tier; index: number; locale: Locale; Heading: HeadingTag }) {
+/** Multi is the plan for groups: the one red card, so the eye lands there first. */
+function TierCard({ tier, locale, Heading, withCta }: { tier: Tier; locale: Locale; Heading: HeadingTag; withCta: boolean }) {
   const t = T[locale];
   const featured = tier.id === "multi";
+  const sub = featured ? "text-white" : "text-ink-soft";
   return (
-    <div
-      data-reveal
-      style={{ "--reveal-delay": index * 90 } as React.CSSProperties}
-      className={`glass ticks flex flex-col p-7 ${featured ? "border-accent/50 shadow-[0_0_80px_-30px_rgb(255_90_54_/_0.55)]" : ""}`}
-    >
-      <div className="flex items-center justify-between gap-3">
-        <Heading className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-frost">{tier.name}</Heading>
-        {featured && <span className="hud-label hud-label--accent">{t.popular}</span>}
-      </div>
-      <p className="mt-6 flex items-baseline gap-1">
-        <span className="text-5xl font-semibold tracking-tight">{formatCad(tier.monthlyCad, locale)}</span>
-        <span className="text-muted">{t.perMonth}</span>
+    <div className={`flex flex-col rounded-[28px] border-2 p-8 ${featured ? "border-ketchup bg-ketchup text-white" : "border-ink"}`} data-tier={tier.id}>
+      <Heading className="display-md text-[1.75rem]">{tier.name}</Heading>
+      <p className={`mt-1 ${sub}`}>{tier.scope[locale]}</p>
+      <p className="display-price mt-6">
+        {formatCad(tier.monthlyCad, locale)}
+        <span className="font-sans text-xl font-semibold tracking-normal">{t.perMonth}</span>
       </p>
-      <p className="mt-2 text-sm text-muted">
+      <p className={`mt-2.5 text-[0.9375rem] ${sub}`}>
         {t.setup} {formatCad(tier.setupCad, locale)}
       </p>
-      <p className="mt-6 border-t border-line pt-5 text-ink">{tier.scope[locale]}</p>
-      <Link href={t.ctaHref} className={`btn mt-8 justify-center ${featured ? "btn-primary" : "btn-ghost"}`} data-track="cta_click" data-track-label={`pricing_${tier.id}`}>
-        {t.cta} <span className="arrow" aria-hidden="true">→</span>
-      </Link>
+      {withCta && <div className="min-h-8 flex-1" aria-hidden="true" />}
+      {withCta && (
+        <Link href={t.ctaHref} className={`btn mt-auto w-full px-4 ${featured ? "btn-white" : "btn-outline"}`} data-track="cta_click" data-track-label={`pricing_${tier.id}`}>
+          {t.cta}
+        </Link>
+      )}
     </div>
   );
 }
 
 function IncludedList({ locale, Heading }: { locale: Locale; Heading: HeadingTag }) {
   return (
-    <div className="glass mt-10 p-8" data-reveal>
-      <Heading className="kicker">{T[locale].includedTitle}</Heading>
+    <div className="mt-10 rounded-[28px] bg-surface p-8 md:p-10">
+      <Heading className="display-md">{T[locale].includedTitle}</Heading>
       <ul className="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-2">
         {INCLUDED[locale].map((item) => (
-          <li key={item} className="flex gap-3 text-muted">
-            <span aria-hidden="true" className="text-accent">✓</span>
+          <li key={item} className="flex gap-3">
+            <CheckIcon className="mt-1 text-ketchup" />
             {item}
           </li>
         ))}
@@ -95,15 +92,16 @@ function IncludedList({ locale, Heading }: { locale: Locale; Heading: HeadingTag
 
 /** headingLevel keeps the outline sequential: h2 under a page h1, h3 under a section h2. */
 export default function PricingTable({ locale, variant, headingLevel = "h3" }: { locale: Locale; variant: "compact" | "full"; headingLevel?: HeadingTag }) {
+  const full = variant === "full";
   return (
     <div>
-      <div className="grid gap-5 md:grid-cols-3">
-        {PRICE_TIERS.map((tier, i) => (
-          <TierCard key={tier.id} tier={tier} index={i} locale={locale} Heading={headingLevel} />
+      <div className="grid gap-6 md:grid-cols-3">
+        {PRICE_TIERS.map((tier) => (
+          <TierCard key={tier.id} tier={tier} locale={locale} Heading={headingLevel} withCta={full} />
         ))}
       </div>
-      {variant === "full" && <IncludedList locale={locale} Heading={headingLevel} />}
-      <p className="mt-8 text-sm text-muted">{T[locale].fine}</p>
+      {full && <IncludedList locale={locale} Heading={headingLevel} />}
+      <p className="fine mt-7">{T[locale].fine}</p>
     </div>
   );
 }

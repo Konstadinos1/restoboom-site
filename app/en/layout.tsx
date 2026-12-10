@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   ...(NOINDEX ? { robots: { index: false, follow: false } } : {}),
 };
 
-// Matches the fogged page background, so the phone's address bar blends into the HUD.
-export const viewport: Viewport = { themeColor: "#e4e9ef", colorScheme: "light" };
+// White, like the page, so the phone's address bar disappears into the header.
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 export default function EnRootLayout({ children }: { children: React.ReactNode }) {
   return <SiteShell locale="en">{children}</SiteShell>;

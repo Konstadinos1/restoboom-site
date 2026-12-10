@@ -3,7 +3,6 @@ import Faq, { type FaqItem } from "@/components/Faq";
 import PricingTable from "@/components/PricingTable";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import PageBackdrop from "@/components/PageBackdrop";
 
 export const metadata: Metadata = pageMetadata({
   locale: "fr",
@@ -32,7 +31,7 @@ const FAQ_ITEMS: FaqItem[] = [
       <>
         La facturation est mensuelle, sans durée minimale : vous arrêtez quand vous voulez, effectif à la fin du mois
         en cours. Les détails sont dans les{" "}
-        <Link href="/conditions/" className="text-frost underline underline-offset-4">
+        <Link href="/conditions/" className="link">
           Conditions
         </Link>
         .
@@ -44,31 +43,30 @@ const FAQ_ITEMS: FaqItem[] = [
 export default function TarifsPage() {
   return (
     <>
-      <PageBackdrop still="pricing" />
-      <section className="page-body wrap pb-20 pt-32 md:pb-28 md:pt-40" aria-labelledby="tarifs-h1">
-        <p className="kicker">Tarifs</p>
-        <h1 id="tarifs-h1" className="display-lg mt-4 max-w-3xl">
+      <section className="wrap pb-20 pt-8 md:pb-24 md:pt-14" aria-labelledby="tarifs-h1">
+        <h1 id="tarifs-h1" className="display-xl max-w-[11em]">
           Trois tarifs. En dollars canadiens.
         </h1>
-        <p className="lede mt-6 max-w-2xl">
-          Le prix du plan suit vos adresses, pas vos fonctionnalités. Toutes les fonctions — réception,
-          avis, relances, habitués — sont incluses partout.
+        <p className="lede mt-7 max-w-[34em]">
+          Le prix du plan suit vos adresses, pas vos fonctionnalités. Toutes les fonctions (réception, avis,
+          relances, habitués) sont incluses partout.
         </p>
-        <div className="mt-12">
+        <div className="mt-14">
           <PricingTable locale="fr" variant="full" headingLevel="h2" />
         </div>
-
-        <h2 className="display-lg mt-28">Les questions qu&apos;on nous pose sur les tarifs.</h2>
-        <div className="mt-10">
-          <Faq items={FAQ_ITEMS} />
-        </div>
-
-        <div className="glass ticks mt-20 p-8 md:p-12">
-          <h2 className="display-md">Pas sûr ? Parlez à un humain.</h2>
-          <Link
-            href="/diagnostic/"
-            className="btn btn-primary mt-6" data-track="cta_click" data-track-label="pricing_bottom"
-          >
+      </section>
+      <section className="wrap grid gap-x-16 gap-y-8 pb-20 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:pb-24" aria-labelledby="pricing-faq-h2">
+        <h2 id="pricing-faq-h2" className="display-lg">
+          Les questions qu&apos;on nous pose sur les tarifs.
+        </h2>
+        <Faq items={FAQ_ITEMS} />
+      </section>
+      <section className="bg-ketchup text-white" aria-labelledby="pricing-human-h2">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-16 gap-y-8 py-16 md:py-20">
+          <h2 id="pricing-human-h2" className="display-lg">
+            Pas sûr ? Parlez à un humain.
+          </h2>
+          <Link href="/diagnostic/" className="btn btn-white btn-lg" data-track="cta_click" data-track-label="pricing_bottom">
             Diagnostic gratuit
           </Link>
         </div>

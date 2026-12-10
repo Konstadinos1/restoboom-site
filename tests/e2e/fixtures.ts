@@ -35,15 +35,15 @@ export const test = base.extend<{ captured: Captured; leadStatus: LeadStatus }>(
 
 export { expect };
 
-/** Scroll the whole page so every [data-reveal] block animates in. */
+/** Scroll the whole page (lazy content, sticky offsets), then wait for every running animation to finish. */
 export async function scrollThrough(page: Page, step = 500): Promise<void> {
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y <= height; y += step) {
     await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" as ScrollBehavior }), y);
     await page.waitForTimeout(60);
   }
-  // Let the last reveal transitions (≤1.1 s) settle before asserting or auditing contrast.
-  await page.waitForTimeout(1300);
+  // The hero thread plays for about 3 s; audits and contrast checks must see its final state.
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
 }
 
 export async function setConsent(page: Page, state: "granted" | "denied"): Promise<void> {

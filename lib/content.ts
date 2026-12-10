@@ -6,32 +6,36 @@ import type { Locale } from "./i18n";
 import type { PriceTier } from "./seo";
 
 export type Block = { h: string; p: string };
-export type Module = Block & { num: string; id: string; tag: string; specs: readonly string[] };
+export type Module = { id: string; tag: string; p: string; specs: readonly string[] };
 export type Sample = { label: string; channel: string; body: string };
 export type Faq = { q: string; a: string };
-export type TimelineStep = { t: string; label: string; detail: string };
+export type ComplianceItem = { t: string; d: string };
+
+/** The illustrative text thread in the hero phone, in the order it plays. */
+export type Thread = {
+  restaurant: string;
+  missed: string;
+  autoText: string;
+  linkLabel: string;
+  optOut: string;
+  sentAfter: string;
+  reply: string;
+  confirm: string;
+  caption: string;
+  label: string;
+};
 
 export type HomeContent = {
   meta: { title: string; description: string };
-  hero: {
-    kicker: string;
-    h1A: string;
-    h1B: string;
-    sub: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-    proof: readonly string[];
-    scroll: string;
-  };
-  scene: { kicker: string; h: string; p: string; resolve: string; timeline: readonly TimelineStep[]; note: string };
-  pains: { kicker: string; h: string; items: readonly Block[] };
-  platform: { kicker: string; h: string; p: string; modules: readonly Module[] };
-  steps: { kicker: string; h: string; items: readonly Block[] };
-  compliance: { kicker: string; h: string; p: string; items: readonly { t: string; d: string }[] };
-  samples: { kicker: string; h: string; items: readonly Sample[]; note: string };
-  pricing: { kicker: string; h: string; p: string; link: string };
-  faq: { kicker: string; h: string; items: readonly Faq[] };
-  closer: { h: string; p: string; cta: string; secondary: string };
+  hero: { h1A: string; h1B: string; sub: string; ctaPrimary: string; ctaSecondary: string; proof: readonly string[]; thread: Thread };
+  scene: { h: string; p: string; resolve: string };
+  platform: { h: string; modules: readonly Module[] };
+  steps: { h: string; items: readonly Block[] };
+  samples: { h: string; items: readonly Sample[]; note: string };
+  compliance: { h: string; p: string; items: readonly ComplianceItem[] };
+  pricing: { h: string; p: string; link: string };
+  faq: { h: string; items: readonly Faq[] };
+  closer: { h: string; p: string; cta: string };
 };
 
 const fr: HomeContent = {
@@ -41,125 +45,103 @@ const fr: HomeContent = {
       "Appel manqué ? Texto en 15 secondes. Avis, relances et habitués pour restaurants du Québec — en français d'abord, données au Canada, conforme LCAP et Loi 25, en CAD.",
   },
   hero: {
-    kicker: "Plateforme de croissance · Restaurants du Québec",
-    h1A: "Le resto qui répond à tout.",
-    h1B: "Appel manqué ? Texto en 15 secondes.",
-    sub: "Appels manqués, textos, avis, relances : RestoBoom répond à chaque client pendant que votre équipe reste en service. En français d'abord. Et c'est vous qui approuvez.",
+    h1A: "Le resto qui répond à tout.",
+    h1B: "Appel manqué ? Texto en 15 secondes.",
+    sub: "Pendant le rush, RestoBoom répond à chaque client par texto, en français d'abord. Votre numéro reste le même, et c'est vous qui approuvez.",
     ctaPrimary: "Obtenir mon diagnostic gratuit",
-    ctaSecondary: "Voir la plateforme",
-    proof: ["Hébergé au Canada", "LCAP + Loi 25 par conception", "Facturé en CAD"],
-    scroll: "Défiler",
+    ctaSecondary: "Voir les tarifs",
+    proof: ["Hébergé au Canada", "LCAP et Loi 25 par conception", "Facturé en CAD"],
+    thread: {
+      restaurant: "Resto du Coin",
+      missed: "Appel manqué à 12 h 15",
+      autoText: "Bonjour ! Désolé d'avoir manqué votre appel. Le menu et la commande en ligne sont ici :",
+      linkLabel: "Commander en ligne",
+      optOut: "Répondez ARRET pour ne plus recevoir de messages.",
+      sentAfter: "Envoyé 15 secondes après l'appel",
+      reply: "Parfait, 2 trios pour emporter à 12 h 45 svp !",
+      confirm: "C'est noté. On vous attend à 12 h 45.",
+      caption: "Exemple illustratif",
+      label: "Exemple de conversation par texto après un appel manqué",
+    },
   },
   scene: {
-    kicker: "Le problème",
-    h: "12 h 15.",
-    p: "Le téléphone sonne en plein rush. Personne ne peut décrocher. À 12 h 16, le trio commande ailleurs.",
-    resolve: "Avec RestoBoom, le client reçoit un texto en 15 secondes. Avec le lien pour commander.",
-    timeline: [
-      { t: "12:15:00", label: "Appel manqué", detail: "Le rush. Personne ne décroche." },
-      { t: "12:15:15", label: "Texto envoyé", detail: "Menu et lien de commande, en français." },
-      { t: "12:15:40", label: "Le client répond", detail: "La conversation arrive dans votre boîte." },
-    ],
-    note: "Scénario illustratif.",
-  },
-  pains: {
-    kicker: "Ce qui fuit",
-    h: "Quatre fuites. Pendant chaque service.",
-    items: [
-      { h: "Le téléphone, c'est le rush.", p: "Chaque appel manqué pendant le service est une commande qui part chez le voisin." },
-      { h: "Les avis attendent.", p: "Un avis sans réponse, c'est un client qui parle dans le vide. Vous y répondrez après le service — peut-être." },
-      { h: "Les relances ne partent jamais.", p: "Les habitués absents depuis 60 jours, personne n'a le temps de les rappeler un par un." },
-      { h: "Les habitués sont des inconnus.", p: "Vos données de caisse savent qui dépense et qui disparaît. Rien n'en sort." },
-    ],
+    h: "12 h 15.",
+    p: "Le téléphone sonne en plein rush. Personne ne peut décrocher. À 12 h 16, le client commande chez le voisin.",
+    resolve: "Avec RestoBoom, il reçoit un texto en 15 secondes, avec le lien pour commander.",
   },
   platform: {
-    kicker: "La plateforme",
     h: "Tout ce qui répond, dans une seule boîte.",
-    p: "Quatre modules, un seul tarif par adresse. Tout est inclus partout.",
     modules: [
       {
-        num: "01",
         id: "reception",
         tag: "Réception",
-        h: "La réception qui ne ferme jamais.",
-        p: "Texto, courriel, Messenger, Instagram, clavardage : toutes les conversations dans une seule boîte, par adresse. Appel manqué ? Texto en 15 secondes, dans la langue du client. La réception automatisée répond aux heures, à l'adresse, au menu — jour et nuit — et se présente comme automatisée, d'entrée de jeu.",
-        specs: ["Texto après appel manqué en 15 s", "5 canaux, une boîte", "« ARRET » respecté à la lettre"],
+        p: "Texto en 15 secondes après un appel manqué. Textos, Messenger, Instagram, clavardage et courriel dans une seule boîte, par adresse.",
+        specs: ["Se présente comme automatisée", "« ARRET » respecté à la lettre"],
       },
       {
-        num: "02",
         id: "avis",
         tag: "Avis",
-        h: "Chaque avis mérite une réponse.",
-        p: "Après la commande, RestoBoom demande l'avis. Chaque client reçoit le lien Google, peu importe la note. Un avis serré ? Le gérant est alerté. Une réponse à publier ? L'ébauche est rédigée, vous approuvez.",
-        specs: ["Demande d'avis après commande", "Réponses suggérées, vous approuvez", "Aucun filtrage d'avis"],
+        p: "Chaque client reçoit le lien Google, peu importe la note. Un avis serré ? Le gérant est alerté. Les réponses sont rédigées, vous approuvez.",
+        specs: ["Aucun filtrage d'avis", "Réponses suggérées"],
       },
       {
-        num: "03",
         id: "relances",
         tag: "Relances",
-        h: "Les relances partent seules. Au bon moment.",
-        p: "Souper d'équipe, anniversaire, client absent depuis 60 jours : des séquences qui partent dans les heures permises et s'arrêtent net dès que le client écrit « ARRET ».",
-        specs: ["Heures de paix 21 h à 9 h", "Désabonnement immédiat", "Consentement vérifié avant chaque envoi"],
+        p: "Anniversaires, soupers d'équipe, habitués absents depuis 60 jours : les messages partent seuls, jamais entre 21 h et 9 h.",
+        specs: ["Consentement vérifié avant chaque envoi", "Désabonnement immédiat"],
       },
       {
-        num: "04",
         id: "habitues",
         tag: "Habitués",
-        h: "Connaissez vos habitués comme un serveur de quartier.",
-        p: "Dépense à vie, dernière visite, étiquettes : chaque client a une fiche, alimentée par vos données de caisse. Et des listes qui trouvent les VIP partis depuis 30 jours en une recherche.",
-        specs: ["Importation CSV dès le premier jour", "Fiches alimentées par la caisse", "Listes intelligentes"],
+        p: "Une fiche par client, alimentée par votre caisse. Retrouvez vos VIP partis depuis 30 jours en une recherche.",
+        specs: ["Importation CSV dès le premier jour", "Listes intelligentes"],
       },
     ],
   },
   steps: {
-    kicker: "Comment ça marche",
     h: "Trois étapes. Puis le service continue.",
     items: [
-      { h: "On branche.", p: "Votre numéro reste le même. On connecte vos canaux et on importe vos clients par CSV, dès le premier jour." },
-      { h: "RestoBoom répond.", p: "Appel manqué pendant le rush ? Texto en 15 secondes. La réception automatisée couvre les heures, l'adresse, le menu — jour et nuit." },
-      { h: "Vous approuvez.", p: "Avis et relances restent des ébauches jusqu'à votre approbation. Consentement vérifié, heures de paix respectées, 21 h à 9 h." },
-    ],
-  },
-  compliance: {
-    kicker: "Conformité",
-    h: "Conforme par conception. Pas en petits caractères.",
-    p: "Vos données et celles de vos clients restent au Canada. Aucun envoi sans consentement, désabonnement immédiat : STOP, ARRET, peu importe le mot. Les droits de la Loi 25 — accès, rectification, suppression — sont des fonctions du produit.",
-    items: [
-      { t: "Données au Canada", d: "Hébergement canadien, flux tiers listés." },
-      { t: "LCAP / CASL", d: "Consentement tracé avant chaque envoi." },
-      { t: "Loi 25", d: "Accès, correction, suppression : intégrés." },
+      { h: "On branche.", p: "Votre numéro reste le même. On connecte vos canaux et on importe vos clients dès le premier jour." },
+      { h: "RestoBoom répond.", p: "Appel manqué pendant le rush ? Texto en 15 secondes, jour et nuit, dans la langue du client." },
+      { h: "Vous approuvez.", p: "Réponses aux avis et relances restent des ébauches jusqu'à votre OK." },
     ],
   },
   samples: {
-    kicker: "Exemples",
     h: "Ce que RestoBoom écrit pour vous.",
     items: [
       {
         label: "Après un appel manqué",
-        channel: "SMS",
-        body: "Bonsoir ! Désolé d'avoir manqué votre appel — le menu et la commande en ligne sont ici : [lien]. Répondez ARRET pour ne plus recevoir de messages.",
+        channel: "Texto",
+        body: "Bonsoir ! Désolé d'avoir manqué votre appel. Le menu et la commande en ligne sont ici : [lien]. Répondez ARRET pour ne plus recevoir de messages.",
       },
       {
         label: "Réponse à un avis 2 étoiles",
-        channel: "Google · ébauche",
+        channel: "Google, ébauche",
         body: "Merci d'avoir pris le temps de nous écrire, et désolé que ce soir-là n'ait pas été à la hauteur. Ce n'est pas notre standard. Passez au resto ou écrivez-moi directement. — [Prénom], gérant",
       },
       {
         label: "Client absent depuis 60 jours",
-        channel: "SMS · relance",
-        body: "Bonsoir [Prénom] ! Ça fait un bout. Votre table vous attend — ce samedi, le trio est de retour : [lien]",
+        channel: "Texto, relance",
+        body: "Bonsoir [Prénom] ! Ça fait un bout. Votre table vous attend : ce samedi, le trio est de retour. [lien]",
       },
     ],
     note: "Exemples illustratifs, aucun message réel. Les ébauches partent seulement après votre approbation.",
   },
+  compliance: {
+    h: "Conforme par conception. Pas en petits caractères.",
+    p: "Vos données et celles de vos clients restent au Canada. Aucun envoi sans consentement, et STOP ou ARRET arrête tout, tout de suite. Les droits de la Loi 25 sont des fonctions du produit.",
+    items: [
+      { t: "Données au Canada", d: "Hébergement canadien, flux tiers listés." },
+      { t: "LCAP", d: "Consentement tracé avant chaque envoi." },
+      { t: "Loi 25", d: "Accès, correction, suppression : intégrés." },
+    ],
+  },
   pricing: {
-    kicker: "Tarifs",
     h: "Trois tarifs. En dollars canadiens.",
-    p: "Le prix suit vos adresses, pas vos fonctionnalités.",
+    p: "Le prix suit vos adresses, pas vos fonctionnalités. Tout est inclus partout.",
     link: "Tous les détails des tarifs",
   },
   faq: {
-    kicker: "Questions",
     h: "Les questions qu'on nous pose.",
     items: [
       { q: "Mon numéro de téléphone change-t-il ?", a: "Non. Votre numéro reste le même. On connecte vos canaux autour." },
@@ -173,9 +155,8 @@ const fr: HomeContent = {
   },
   closer: {
     h: "Votre prochain appel manqué devient une conversation.",
-    p: "Diagnostic gratuit : on regarde votre fiche Google, votre menu en ligne et vos avis. Trois constats concrets, 30 minutes, pas de diapositives.",
+    p: "Diagnostic gratuit de votre fiche Google, de votre menu en ligne et de vos avis. Sans engagement. On vous écrit sous 2 jours ouvrables.",
     cta: "Obtenir mon diagnostic gratuit",
-    secondary: "Voir les tarifs",
   },
 };
 
@@ -186,125 +167,103 @@ const en: HomeContent = {
       "Missed call? Texted back in 15 seconds. Reviews, follow-ups and regulars for Québec restaurants — French first, data in Canada, CASL and Law 25 compliant, priced in CAD.",
   },
   hero: {
-    kicker: "Growth platform · Québec restaurants",
-    h1A: "The restaurant that answers everything.",
-    h1B: "Missed call? Texted back in 15 seconds.",
-    sub: "Missed calls, texts, reviews, follow-ups: RestoBoom answers every guest while your team stays in service. French first. And you approve what goes out.",
+    h1A: "The restaurant that answers everything.",
+    h1B: "Missed call? Texted back in 15 seconds.",
+    sub: "During the rush, RestoBoom texts every guest back, French first. Your number stays the same, and you approve what goes out.",
     ctaPrimary: "Get my free diagnostic",
-    ctaSecondary: "See the platform",
-    proof: ["Hosted in Canada", "CASL + Law 25 by design", "Priced in CAD"],
-    scroll: "Scroll",
+    ctaSecondary: "See pricing",
+    proof: ["Hosted in Canada", "CASL and Law 25 by design", "Priced in CAD"],
+    thread: {
+      restaurant: "Resto du Coin",
+      missed: "Missed call at 12:15",
+      autoText: "Hi! Sorry we missed your call. The menu and online ordering are here:",
+      linkLabel: "Order online",
+      optOut: "Reply STOP to stop receiving messages.",
+      sentAfter: "Sent 15 seconds after the call",
+      reply: "Perfect, 2 combos for pickup at 12:45 please!",
+      confirm: "Got it. See you at 12:45.",
+      caption: "Illustrative example",
+      label: "Example of a text conversation after a missed call",
+    },
   },
   scene: {
-    kicker: "The problem",
     h: "12:15.",
-    p: "The phone rings mid-rush. Nobody can pick up. At 12:16, the order goes somewhere else.",
-    resolve: "With RestoBoom, the guest gets a text in 15 seconds. With the link to order.",
-    timeline: [
-      { t: "12:15:00", label: "Missed call", detail: "The rush. Nobody picks up." },
-      { t: "12:15:15", label: "Text sent", detail: "Menu and order link, in their language." },
-      { t: "12:15:40", label: "Guest replies", detail: "The conversation lands in your inbox." },
-    ],
-    note: "Illustrative scenario.",
-  },
-  pains: {
-    kicker: "What leaks",
-    h: "Four leaks. Every service.",
-    items: [
-      { h: "The phone is the rush.", p: "Every missed call during service is an order that goes to the place next door." },
-      { h: "Reviews wait.", p: "An unanswered review is a guest talking into the void. You'll answer after service — maybe." },
-      { h: "Follow-ups never send.", p: "Regulars you haven't seen in 60 days — nobody has time to call them one by one." },
-      { h: "Regulars are strangers.", p: "Your POS data knows who spends and who disappears. Nothing comes of it." },
-    ],
+    p: "The phone rings mid-rush. Nobody can pick up. At 12:16, the guest orders from the place next door.",
+    resolve: "With RestoBoom, they get a text in 15 seconds, with the link to order.",
   },
   platform: {
-    kicker: "The platform",
     h: "Everything that answers, in one inbox.",
-    p: "Four modules, one price per location. Everything included everywhere.",
     modules: [
       {
-        num: "01",
         id: "front-desk",
         tag: "Front desk",
-        h: "A front desk that never closes.",
-        p: "SMS, email, Messenger, Instagram, web chat: every conversation in one inbox per location. Missed call? A text goes back in 15 seconds, in the guest's language. The automated front desk answers hours, address and menu questions, day and night — and says it's automated, first thing.",
-        specs: ["Missed-call text in 15 s", "5 channels, one inbox", "“STOP” respected to the letter"],
+        p: "A text 15 seconds after a missed call. SMS, Messenger, Instagram, web chat and email in one inbox per location.",
+        specs: ["Says it's automated", "“STOP” respected to the letter"],
       },
       {
-        num: "02",
         id: "reviews",
         tag: "Reviews",
-        h: "Every review deserves an answer.",
-        p: "After the order, RestoBoom asks for the review. Every guest gets the Google link, whatever the rating. A tough review? The manager is alerted. A reply to post? The draft is written, you approve.",
-        specs: ["Review request after every order", "Suggested replies, you approve", "No review gating"],
+        p: "Every guest gets the Google link, whatever the rating. A tough review? The manager is alerted. Replies are drafted, you approve.",
+        specs: ["No review gating", "Suggested replies"],
       },
       {
-        num: "03",
         id: "follow-ups",
         tag: "Follow-ups",
-        h: "Follow-ups send themselves. On time.",
-        p: "Team dinner, birthday, a guest gone 60 days: sequences that go out within permitted hours and stop dead the moment a guest texts “STOP”.",
-        specs: ["Quiet hours 9 pm to 9 am", "Instant unsubscribe", "Consent checked before every send"],
+        p: "Birthdays, team dinners, regulars gone 60 days: messages send themselves, never between 9 pm and 9 am.",
+        specs: ["Consent checked before every send", "Instant unsubscribe"],
       },
       {
-        num: "04",
         id: "regulars",
         tag: "Regulars",
-        h: "Know your regulars like a neighbourhood server.",
-        p: "Lifetime spend, last visit, tags: every guest has a profile, fed by your POS data. And smart lists that find the VIPs gone for 30 days in one search.",
-        specs: ["CSV import from day one", "POS-fed profiles", "Smart lists"],
+        p: "One profile per guest, fed by your POS. Find the VIPs gone for 30 days in one search.",
+        specs: ["CSV import from day one", "Smart lists"],
       },
     ],
   },
   steps: {
-    kicker: "How it works",
     h: "Three steps. Then service goes on.",
     items: [
-      { h: "We plug in.", p: "Your number stays the same. We connect your channels and import your guests by CSV, from day one." },
-      { h: "RestoBoom answers.", p: "Missed call mid-rush? A text in 15 seconds. The automated front desk covers hours, address and menu — day and night." },
-      { h: "You approve.", p: "Reviews and follow-ups stay drafts until you approve them. Consent checked, quiet hours respected, 9 pm to 9 am." },
-    ],
-  },
-  compliance: {
-    kicker: "Compliance",
-    h: "Compliant by design. Not in the fine print.",
-    p: "Your data and your guests' data stay in Canada. No send without consent, instant unsubscribe: STOP, ARRET, whatever the word. Law 25 rights — access, correction, deletion — are product features.",
-    items: [
-      { t: "Data in Canada", d: "Canadian hosting, third-party flows listed." },
-      { t: "CASL / LCAP", d: "Consent logged before every send." },
-      { t: "Law 25", d: "Access, correction, deletion: built in." },
+      { h: "We plug in.", p: "Your number stays the same. We connect your channels and import your guests from day one." },
+      { h: "RestoBoom answers.", p: "Missed call mid-rush? A text in 15 seconds, day and night, in the guest's language." },
+      { h: "You approve.", p: "Review replies and follow-ups stay drafts until you say OK." },
     ],
   },
   samples: {
-    kicker: "Examples",
     h: "What RestoBoom writes for you.",
     items: [
       {
         label: "After a missed call",
         channel: "SMS",
-        body: "Good evening! Sorry we missed your call — the menu and online ordering are here: [link]. Reply STOP to stop receiving messages.",
+        body: "Good evening! Sorry we missed your call. The menu and online ordering are here: [link]. Reply STOP to stop receiving messages.",
       },
       {
         label: "Reply to a 2-star review",
-        channel: "Google · draft",
+        channel: "Google, draft",
         body: "Thanks for taking the time to write, and sorry that night fell short. That's not our standard. Drop by or write to me directly. — [First name], manager",
       },
       {
         label: "Guest gone 60 days",
-        channel: "SMS · follow-up",
-        body: "Hi [First name]! It's been a while. Your table's waiting — this Saturday, the combo is back: [link]",
+        channel: "SMS, follow-up",
+        body: "Hi [First name]! It's been a while. Your table's waiting: this Saturday, the combo is back. [link]",
       },
     ],
     note: "Illustrative examples, no real messages. Drafts only go out after you approve them.",
   },
+  compliance: {
+    h: "Compliant by design. Not in the fine print.",
+    p: "Your data and your guests' data stay in Canada. Nothing sends without consent, and STOP or ARRET stops everything, right away. Law 25 rights are product features.",
+    items: [
+      { t: "Data in Canada", d: "Canadian hosting, third-party flows listed." },
+      { t: "CASL", d: "Consent logged before every send." },
+      { t: "Law 25", d: "Access, correction, deletion: built in." },
+    ],
+  },
   pricing: {
-    kicker: "Pricing",
     h: "Three plans. In Canadian dollars.",
-    p: "The price follows your locations, not your features.",
+    p: "The price follows your locations, not your features. Everything is included everywhere.",
     link: "Full pricing details",
   },
   faq: {
-    kicker: "Questions",
     h: "The questions we get asked.",
     items: [
       { q: "Does my phone number change?", a: "No. Your number stays the same. We connect your channels around it." },
@@ -318,9 +277,8 @@ const en: HomeContent = {
   },
   closer: {
     h: "Your next missed call becomes a conversation.",
-    p: "Free diagnostic: we look at your Google profile, your online menu and your reviews. Three concrete findings, 30 minutes, no slide deck.",
+    p: "A free diagnostic of your Google profile, your online menu and your reviews. No commitment. We write back within 2 business days.",
     cta: "Get my free diagnostic",
-    secondary: "See pricing",
   },
 };
 
