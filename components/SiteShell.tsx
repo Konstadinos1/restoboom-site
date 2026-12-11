@@ -8,6 +8,8 @@ import SiteFooter from "./SiteFooter";
 import AnalyticsRuntime from "./AnalyticsRuntime";
 import ConsentBanner from "./ConsentBanner";
 import JsonLd from "./JsonLd";
+import Concierge from "./concierge/Concierge";
+import { CONCIERGE_ENABLED } from "@/lib/concierge/flag";
 
 /**
  * Shared <html> shell for both locale root layouts (FR at /, EN at /en/).
@@ -26,6 +28,13 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
           {children}
         </main>
         <SiteFooter locale={locale} />
+        {CONCIERGE_ENABLED && (
+          <>
+            {/* Room under the footer so the fixed chat button never sits on the last line of content. */}
+            <div aria-hidden="true" className="h-20" />
+            <Concierge locale={locale} />
+          </>
+        )}
         <ConsentBanner locale={locale} />
         <AnalyticsRuntime />
       </body>

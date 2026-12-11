@@ -39,6 +39,16 @@ jobs:
         env:
           CI: "true"
       - run: npm run linkcheck
+      - name: Concierge evidence (screenshots + videos for review)
+        run: npx playwright test -c playwright.evidence.config.ts
+        env:
+          CI: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: concierge-evidence
+          path: evidence/
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -61,6 +71,8 @@ jobs:
       - run: npm ci
       - name: Production build
         run: npm run build
+      - name: The concierge stays off in a production build
+        run: npm run check:concierge-off
       - run: npm run lighthouse
       - uses: actions/upload-artifact@v4
         if: always()
