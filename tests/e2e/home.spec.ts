@@ -59,7 +59,7 @@ test.describe("home page", () => {
     await page.goto("./");
     await page.getByRole("link", { name: "Voir les forfaits" }).click();
     await expect(page).toHaveURL(/\/restoboom-site\/#tarifs$/);
-    await expect(page.getByRole("heading", { name: "Deux forfaits. Une soumission pour votre resto." })).toBeInViewport();
+    await expect(page.getByRole("heading", { name: "Trois forfaits vidéo. Des prix clairs." })).toBeInViewport();
   });
 });
 

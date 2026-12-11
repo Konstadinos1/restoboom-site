@@ -1,7 +1,7 @@
 /**
  * Site copy, FR master / EN mirror. Offer and claims follow the 2027 plan (Dec 11 2026 Québec fast-food revision) and the
- * approved copy map; every claim maps to the register in docs/copy-deck.md. No prices, counts, turnaround,
- * guarantees or testimonials until the owner approves them.
+ * approved copy map; every claim maps to the register in docs/copy-deck.md. Plan prices and clip counts follow the
+ * owner's Dec 11 2026 ask for video plans on the site; no turnaround, guarantees or testimonials.
  */
 import type { Locale } from "./i18n";
 
@@ -136,8 +136,8 @@ const fr: HomeContent = {
     ],
   },
   pricing: {
-    h: "Deux forfaits. Une soumission pour votre resto.",
-    p: "Une fois ou chaque mois. Le prix dépend du tournage, du montage et des déplacements : on vous fait une soumission après l'appel.",
+    h: "Trois forfaits vidéo. Des prix clairs.",
+    p: "Choisissez selon le nombre de clips qu'il vous faut chaque mois. Un seul tournage pour lancer un plat ? Il y a le forfait Lancement.",
     link: "Tous les détails des forfaits",
   },
   faq: {
@@ -150,12 +150,12 @@ const fr: HomeContent = {
       },
       { q: "Comment j'approuve le contenu ?", a: "Chaque montage vous est soumis avant sa sortie. Le nombre de révisions est écrit dans l'entente avant de commencer." },
       {
-        q: "Quelle différence entre les deux forfaits ?",
-        a: "Stratégie + tournage : un brief, un tournage, des clips montés et un plan de sortie, une seule fois. Stratégie + contenu mensuel : des tournages et des montages chaque mois, un calendrier de contenu et un bilan qui guide le prochain tournage.",
+        q: "Quel forfait choisir ?",
+        a: "Essentiel pour commencer avec 3 clips par mois. Croissance pour publier plus souvent, avec un calendrier de contenu. Premium pour deux tournages par mois et des versions prêtes pour la pub. Lancement, une seule fois, pour un nouveau plat, une offre ou une saison.",
       },
       {
         q: "Combien ça coûte ?",
-        a: "On vous fait une soumission après l'appel, selon le tournage, le montage et les déplacements. Votre budget publicitaire, s'il y en a un, reste séparé de nos honoraires.",
+        a: `Essentiel ${formatCad(1195, "fr")}, Croissance ${formatCad(1895, "fr")} et Premium ${formatCad(3295, "fr")} par mois. Lancement : ${formatCad(1695, "fr")}, une seule fois. Taxes en sus. Votre budget publicitaire, s'il y en a un, reste séparé de nos honoraires.`,
       },
       {
         q: "Que contient le rapport ?",
@@ -272,8 +272,8 @@ const en: HomeContent = {
     ],
   },
   pricing: {
-    h: "Two packages. A quote for your restaurant.",
-    p: "One time or every month. The price depends on filming, editing and travel: we quote after the call.",
+    h: "Three video plans. Clear prices.",
+    p: "Pick by how many clips you need each month. Just one shoot to launch a dish? There's the Launch package.",
     link: "All package details",
   },
   faq: {
@@ -286,12 +286,12 @@ const en: HomeContent = {
       },
       { q: "How do I approve the content?", a: "Every edit is sent to you before release. The number of revisions is written into the agreement before we start." },
       {
-        q: "What's the difference between the two packages?",
-        a: "Strategy + Shoot: a brief, a shoot, edited clips and a release plan, one time. Monthly Strategy + Content: shoots and edits every month, a content calendar and a review that guides the next shoot.",
+        q: "Which plan should I pick?",
+        a: "Essential to start with 3 clips a month. Growth to post more often, with a content calendar. Premium for two shoots a month and ad-ready cuts. Launch, one time, for a new dish, an offer or a season.",
       },
       {
         q: "How much does it cost?",
-        a: "We send a quote after the call, based on filming, editing and travel. Your ad budget, if any, stays separate from our fee.",
+        a: `Essential ${formatCad(1195, "en")}, Growth ${formatCad(1895, "en")} and Premium ${formatCad(3295, "en")} a month. Launch: ${formatCad(1695, "en")}, one time. Plus tax. Your ad budget, if any, stays separate from our fee.`,
       },
       {
         q: "What's in the report?",
@@ -331,40 +331,49 @@ function deepMapStrings<T>(value: T, fn: (s: string) => string): T {
 
 export const HOME: Record<Locale, HomeContent> = { fr: deepMapStrings(fr, frenchNonBreakingSpaces), en };
 
-export type PackageId = "one-time" | "monthly" | "custom";
+export type PackageId = "essentiel" | "croissance" | "premium";
 type Localized = Record<Locale, string>;
-export type Package = { id: PackageId; name: Localized; scope: Localized; cadence: Localized; featured: boolean };
+export type Package = { id: PackageId; name: Localized; scope: Localized; cadence: Localized; featured: boolean; monthlyCad: number };
 
+/**
+ * Three monthly video plans. Prices are the 2027 plan's floors, (direct cost + delivery hours x $60) / (1 - 50% margin),
+ * rounded up to the next $95: Essentiel 8 h, Croissance 14 h, Premium 24 h of delivery a month.
+ */
 const RAW_PACKAGES: readonly Package[] = [
   {
-    id: "one-time",
-    name: { fr: "Stratégie + tournage", en: "Strategy + Shoot" },
-    scope: { fr: "Une fois : un brief, un tournage, des clips montés et un plan de sortie.", en: "One time: a brief, a shoot, edited clips and a release plan." },
-    cadence: { fr: "Un tournage", en: "One shoot" },
+    id: "essentiel",
+    name: { fr: "Essentiel", en: "Essential" },
+    scope: { fr: "1 tournage par mois, 3 clips sous-titrés et un bilan écrit.", en: "1 shoot a month, 3 captioned clips and a written report." },
+    cadence: { fr: "par mois, taxes en sus", en: "per month, plus tax" },
     featured: false,
+    monthlyCad: 1195,
   },
   {
-    id: "monthly",
-    name: { fr: "Stratégie + contenu mensuel", en: "Monthly Strategy + Content" },
+    id: "croissance",
+    name: { fr: "Croissance", en: "Growth" },
     scope: {
-      fr: "Chaque mois : tournages et montages récurrents, calendrier de contenu, bilan des résultats pour guider le prochain tournage.",
-      en: "Every month: recurring shoots and edits, a content calendar, a results review that guides the next shoot.",
+      fr: "1 tournage par mois, 6 clips, un calendrier de contenu et un appel bilan.",
+      en: "1 shoot a month, 6 clips, a content calendar and a review call.",
     },
-    cadence: { fr: "Chaque mois", en: "Every month" },
+    cadence: { fr: "par mois, taxes en sus", en: "per month, plus tax" },
     featured: true,
+    monthlyCad: 1895,
   },
   {
-    id: "custom",
-    name: { fr: "Sur mesure", en: "Custom" },
-    scope: { fr: "Plusieurs adresses, une campagne précise ou un besoin particulier.", en: "Several locations, one specific campaign or a special need." },
-    cadence: { fr: "Portée à définir", en: "Scope to define" },
+    id: "premium",
+    name: { fr: "Premium", en: "Premium" },
+    scope: {
+      fr: "2 tournages par mois, 12 clips, calendrier, appel bilan et versions prêtes pour la pub.",
+      en: "2 shoots a month, 12 clips, calendar, review call and ad-ready cuts.",
+    },
+    cadence: { fr: "par mois, taxes en sus", en: "per month, plus tax" },
     featured: false,
+    monthlyCad: 3295,
   },
 ];
 
 const frenchOnly = (text: Localized): Localized => ({ fr: frenchNonBreakingSpaces(text.fr), en: text.en });
 
-/** The two launch packages plus a custom quote. Quote-based: no public price until the owner approves one. */
 export const PACKAGES: readonly Package[] = RAW_PACKAGES.map((pkg) => ({
   ...pkg,
   name: frenchOnly(pkg.name),
@@ -372,4 +381,15 @@ export const PACKAGES: readonly Package[] = RAW_PACKAGES.map((pkg) => ({
   cadence: frenchOnly(pkg.cadence),
 }));
 
-export const QUOTE_LABEL: Localized = { fr: "Sur soumission", en: "On quote" };
+/** One shoot, no commitment: for a new item, an offer or a season. Same floor formula, 12 h of delivery. */
+export const LAUNCH_PACKAGE = { name: { fr: "Lancement", en: "Launch" }, priceCad: 1695 } as const;
+
+/** Québec FR: "1 195 $" (narrow no-break space thousands, $ after). EN-CA: "$1,195". */
+// A function declaration (hoisted), so the FAQ above can format prices the same way as the plan cards.
+export function formatCad(amount: number, locale: Locale): string {
+  return new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA", {
+    style: "currency",
+    currency: "CAD",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}

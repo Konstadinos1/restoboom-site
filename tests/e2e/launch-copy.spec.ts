@@ -35,11 +35,16 @@ for (const path of MARKETING_PAGES) {
   });
 }
 
-test("both package pages quote instead of pricing, three cards each", async ({ page }) => {
-  for (const [path, label] of [["tarifs/", "Sur soumission"], ["en/pricing/", "On quote"]] as const) {
+test("both plan pages show three priced video plans and the one-time Launch package", async ({ page }) => {
+  for (const [path, prices, launch] of [
+    ["tarifs/", [/1\s195\s\$/, /1\s895\s\$/, /3\s295\s\$/], /Lancement.*1\s695\s\$/],
+    ["en/pricing/", [/\$1,195/, /\$1,895/, /\$3,295/], /Launch package.*\$1,695/],
+  ] as const) {
     await page.goto(path);
-    await expect(page.locator("[data-tier]")).toHaveCount(3);
-    await expect(page.locator("[data-tier]").filter({ hasText: label })).toHaveCount(3);
-    await expect(page.locator("main")).not.toContainText(/\d\s?\$|\$\s?\d/);
+    const cards = page.locator("[data-tier]");
+    await expect(cards).toHaveCount(3);
+    for (const [i, price] of prices.entries()) await expect(cards.nth(i).locator(".display-price")).toHaveText(price);
+    await expect(page.locator("[data-launch]")).toHaveText(launch);
+    await expect(page.locator("main")).not.toContainText(/voix|voice|vocal|\bIA\b|\bAI\b/i);
   }
 });

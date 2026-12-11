@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { frenchNonBreakingSpaces, HOME, PACKAGES, QUOTE_LABEL } from "@/lib/content";
+import { formatCad, frenchNonBreakingSpaces, HOME, LAUNCH_PACKAGE, PACKAGES } from "@/lib/content";
 
 // "garanti" as a claim is banned; the copy may still say it can't guarantee ("garantir", "Garantissez-vous").
 const BANNED = /puissant|innovant|solution complète|seamless|robust|powerful|innovative|#1|best-in-class|guaranteed|\bgaranti(?:e|s|es)?\b/i;
@@ -35,16 +35,25 @@ describe("Québec QSR offer", () => {
     expect(JSON.stringify(PACKAGES)).not.toMatch(RETIRED_PITCH);
   });
 
-  it("publishes no price: every package is quote-based and no dollar amount appears", () => {
-    const all = JSON.stringify([HOME, PACKAGES, QUOTE_LABEL]);
-    expect(all).not.toMatch(/\d\s?\$|\$\s?\d/);
-    expect(QUOTE_LABEL).toEqual({ fr: "Sur soumission", en: "On quote" });
+  it("offers three monthly video plans with Croissance featured, at the plan's floor prices", () => {
+    expect(PACKAGES.map((p) => p.id)).toEqual(["essentiel", "croissance", "premium"]);
+    expect(PACKAGES.filter((p) => p.featured).map((p) => p.id)).toEqual(["croissance"]);
+    expect(PACKAGES.map((p) => p.name.fr)).toEqual(["Essentiel", "Croissance", "Premium"]);
+    expect(PACKAGES.map((p) => p.monthlyCad)).toEqual([1195, 1895, 3295]);
+    expect(LAUNCH_PACKAGE.priceCad).toBe(1695);
   });
 
-  it("offers the two launch packages plus a custom quote, with the monthly one featured", () => {
-    expect(PACKAGES.map((p) => p.id)).toEqual(["one-time", "monthly", "custom"]);
-    expect(PACKAGES.filter((p) => p.featured).map((p) => p.id)).toEqual(["monthly"]);
-    expect(PACKAGES.map((p) => p.name.fr)).toEqual(["Stratégie + tournage", "Stratégie + contenu mensuel", "Sur mesure"]);
+  it("states the same prices in the FAQ as on the plan cards, in both languages", () => {
+    const prices = [...PACKAGES.map((p) => p.monthlyCad), LAUNCH_PACKAGE.priceCad];
+    for (const locale of ["fr", "en"] as const) {
+      const answer = HOME[locale].faq.items.map((i) => i.a).join(" ");
+      for (const price of prices) expect(answer).toContain(formatCad(price, locale));
+    }
+  });
+
+  it("never mentions voice AI or phone answering", () => {
+    const all = JSON.stringify([HOME, PACKAGES]);
+    expect(all).not.toMatch(/voix|vocal|voice|\bIA\b|\bAI\b|téléphoniste|receptionist/i);
   });
 
   it("labels the hero phone and the samples as illustrations, never as clients", () => {
@@ -68,7 +77,8 @@ describe("Québec QSR offer", () => {
   });
 
   it("keeps French typography in package copy (no breakable space before a colon)", () => {
-    expect(PACKAGES[0].scope.fr).toContain("fois\u00a0:");
+    expect(PACKAGES.map((p) => p.scope.fr).join(" ")).not.toMatch(/ [:;?!]/);
+    expect(HOME.fr.faq.items.map((i) => i.a).join(" ")).toContain("Lancement\u00a0:");
   });
 });
 

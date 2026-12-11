@@ -9,12 +9,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/en/pricing/",
   title: "Packages",
   description:
-    "Two packages for Québec fast-food restaurants: Strategy + Shoot, or Monthly Strategy + Content. Quoted in Canadian dollars.",
+    "Three video plans for Québec fast-food restaurants: Essential, Growth and Premium, plus a one-time Launch package. Prices in Canadian dollars.",
 });
 
 const FAQ_ITEMS: FaqItem[] = [
-  { q: "Why no listed price?", a: "Every restaurant is different: travel, filming hours, number of clips, revisions. We estimate the work, then send you a written quote." },
-  { q: "One time or monthly: which one?", a: "One time, to launch a dish, an offer or a season. Monthly, to post regularly and adjust shoot to shoot with the review." },
+  { q: "What counts as a clip?", a: "A short, captioned vertical video, ready to post. Its target length and message are set in the brief, before the shoot." },
+  { q: "One time or monthly: which one?", a: "Launch, one time, for a new dish, an offer or a season. A monthly plan to post regularly and adjust shoot to shoot with the review." },
   { q: "Are posting and ads included?", a: "No. You get the edited clips and a release plan. Posting, community management and paid ads are discussed separately, and the ad budget stays separate from our fee." },
   { q: "Can I stop anytime?", a: "The monthly package's term and cancellation are written into your agreement before the first shoot." },
 ];
@@ -24,10 +24,10 @@ export default function EnPricingPage() {
     <>
       <section className="wrap pb-20 pt-8 md:pb-24 md:pt-14" aria-labelledby="pricing-h1">
         <h1 id="pricing-h1" className="display-xl max-w-[11em]">
-          Two packages, quoted for you.
+          Three video plans, clear prices.
         </h1>
         <p className="lede mt-7 max-w-[34em]">
-          Once to launch a campaign, or monthly to keep the rhythm. Either way, we plan, film at your shop and edit.
+          Every month, we plan, film at your shop and edit. You pick how many clips you need.
         </p>
         <div className="mt-14">
           <PricingTable locale="en" variant="full" headingLevel="h2" />
