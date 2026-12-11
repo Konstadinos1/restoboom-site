@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { CONSENT_EVENT, track } from "@/lib/analytics";
+import { CONSENT_EVENT, readConsent, track } from "@/lib/analytics";
 import { HERO_EXPERIMENT, readVariant } from "@/lib/experiments";
 import { captureUtm } from "@/lib/lead";
 
@@ -16,9 +16,11 @@ export default function AnalyticsRuntime() {
 
   useEffect(() => {
     try {
-      captureUtm(window.sessionStorage, window.location.search);
+      const granted = readConsent(window.localStorage) === "granted";
+      captureUtm(granted ? window.sessionStorage : null, window.location.search);
     } catch {
       // Storage can be blocked (Safari private mode); attribution is best-effort.
+      captureUtm(null, window.location.search);
     }
   }, []);
 

@@ -42,7 +42,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "8. Cookies",
-    body: "Ce site marketing n'utilise aucun témoin (cookie) ni traceur publicitaire, et ne vend aucune donnée. Avec votre accord seulement, une mesure d'audience sans témoin compte les visites et les clics, sans vous identifier ; vous pouvez changer d'avis en tout temps depuis le pied de page. Le stockage local du navigateur retient votre choix et la version de page affichée (test A/B). L'assistant du site (bouton « Questions ? ») répond automatiquement, à partir de réponses préparées, directement dans votre navigateur : vos messages ne nous sont pas envoyés et ne sont pas enregistrés. N'y écrivez pas vos coordonnées.",
+    body: "Ce site marketing n'utilise aucun témoin (cookie) ni traceur publicitaire, et ne vend aucune donnée. À votre première visite, une bannière au bas de la page vous demande votre accord, avec « Accepter » et « Refuser ». Tant que vous n'avez pas accepté, rien n'est mesuré et rien n'est conservé dans votre navigateur, sauf votre choix lui-même. Avec votre accord seulement, une mesure d'audience sans témoin compte les visites et les clics, sans vous identifier, et le stockage local du navigateur retient la version de page affichée (test A/B) et la provenance de la visite. Vous pouvez changer d'avis en tout temps avec « Gérer les témoins », au pied de page ; si vous refusez, ces données sont effacées de votre navigateur. L'assistant du site (bouton « Questions ? ») répond automatiquement, à partir de réponses préparées, directement dans votre navigateur : vos messages ne nous sont pas envoyés et ne sont pas enregistrés. N'y écrivez pas vos coordonnées.",
   },
   {
     h: "9. Modifications",
@@ -55,5 +55,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function ConfidentialitePage() {
-  return <LegalDocument title="Vos données restent vos données." titleId="privacy-h1" draftNote="Version en langage clair, en attente de révision juridique." sections={SECTIONS} />;
+  return <LegalDocument title="Vos données restent vos données." titleId="privacy-h1" sections={SECTIONS} />;
 }

@@ -35,7 +35,7 @@ function readUtm() {
   try {
     return captureUtm(window.sessionStorage, "");
   } catch {
-    return {};
+    return captureUtm(null, "");
   }
 }
 

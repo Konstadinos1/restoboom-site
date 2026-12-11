@@ -55,5 +55,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function ConditionsPage() {
-  return <LegalDocument title="Conditions d'utilisation." titleId="terms-h1" draftNote="Version en langage clair, en attente de révision juridique." sections={SECTIONS} />;
+  return <LegalDocument title="Conditions d'utilisation." titleId="terms-h1" sections={SECTIONS} />;
 }

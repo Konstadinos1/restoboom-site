@@ -55,5 +55,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function EnTermsPage() {
-  return <LegalDocument title="Terms of use." titleId="terms-h1" draftNote="Plain-language version, pending legal review." sections={SECTIONS} />;
+  return <LegalDocument title="Terms of use." titleId="terms-h1" sections={SECTIONS} />;
 }

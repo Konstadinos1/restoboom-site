@@ -39,7 +39,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "8. Cookies",
-    body: "This marketing site uses no cookies and no advertising trackers, and sells no data. Only with your consent, cookieless audience measurement counts visits and clicks without identifying you; you can change your mind anytime from the footer. Your browser's local storage keeps your choice and which page version you saw (A/B test). The site assistant (the “Questions?” button) answers automatically, from prepared answers, right in your browser: your messages aren't sent to us and aren't saved. Don't type your contact details there.",
+    body: "This marketing site uses no cookies and no advertising trackers, and sells no data. On your first visit, a banner at the bottom of the page asks for your consent, with “Accept” and “Decline”. Until you accept, nothing is measured and nothing is kept in your browser except your choice itself. Only with your consent, cookieless audience measurement counts visits and clicks without identifying you, and your browser's local storage keeps which page version you saw (A/B test) and where the visit came from. You can change your mind anytime with “Cookie settings” in the footer; if you decline, that data is erased from your browser. The site assistant (the “Questions?” button) answers automatically, from prepared answers, right in your browser: your messages aren't sent to us and aren't saved. Don't type your contact details there.",
   },
   { h: "9. Changes", body: "Any change will be published here, with its date." },
   {
@@ -49,5 +49,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function EnPrivacyPage() {
-  return <LegalDocument title="Your data stays your data." titleId="privacy-h1" draftNote="Plain-language version, pending legal review." sections={SECTIONS} />;
+  return <LegalDocument title="Your data stays your data." titleId="privacy-h1" sections={SECTIONS} />;
 }
