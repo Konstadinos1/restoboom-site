@@ -4,7 +4,7 @@ test("no events before consent; decline keeps it that way", async ({ page, captu
   await page.goto("./");
   const banner = page.getByRole("dialog", { name: "Mesure d'audience, avec votre accord." });
   await expect(banner).toBeVisible();
-  await page.getByRole("link", { name: /Parlons de votre pizzeria/ }).first().hover();
+  await page.getByRole("link", { name: /Parlons de votre resto/ }).first().hover();
   await banner.getByRole("button", { name: "Refuser" }).click();
   await expect(banner).toBeHidden();
   await page.reload();
@@ -20,7 +20,7 @@ test("accepting sends a pageview with the experiment variant, and CTA clicks are
   const pv = captured.events.find((e) => e.n === "pageview")!;
   expect(pv).toMatchObject({ u: "http://localhost:4173/restoboom-site/en/", p: { ab_hero: "a" } });
   expect(JSON.stringify(captured.events)).not.toContain("newsletter");
-  await page.getByRole("link", { name: /Let's talk about your pizzeria/ }).first().click();
+  await page.getByRole("link", { name: /Let's talk about your restaurant/ }).first().click();
   await expect.poll(() => captured.events.filter((e) => e.n === "cta_click").length).toBeGreaterThan(0);
   expect(captured.events.find((e) => e.n === "cta_click")).toMatchObject({ p: { label: "hero_primary", ab_hero: "a" } });
 });

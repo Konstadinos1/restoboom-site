@@ -9,11 +9,11 @@ export const metadata: Metadata = pageMetadata({
   path: "/tarifs/",
   title: "Forfaits",
   description:
-    "Deux forfaits pour pizzerias indépendantes : stratégie + tournage, ou stratégie + contenu mensuel. Sur soumission, en dollars canadiens.",
+    "Deux forfaits pour pizzerias, casse-croûtes et restos au volant : stratégie + tournage, ou stratégie + contenu mensuel. Sur soumission, en dollars canadiens.",
 });
 
 const FAQ_ITEMS: FaqItem[] = [
-  { q: "Pourquoi aucun prix affiché ?", a: "Chaque pizzeria est différente : déplacements, heures de tournage, nombre de clips, révisions. On estime le travail, puis on vous envoie une soumission écrite." },
+  { q: "Pourquoi aucun prix affiché ?", a: "Chaque resto est différent : déplacements, heures de tournage, nombre de clips, révisions. On estime le travail, puis on vous envoie une soumission écrite." },
   { q: "Une fois ou chaque mois : lequel choisir ?", a: "Une fois, pour lancer un plat, une offre ou une saison. Chaque mois, pour publier régulièrement et ajuster d'un tournage à l'autre grâce au bilan." },
   { q: "La publication et la pub sont-elles incluses ?", a: "Non. Vous recevez les clips montés et un plan de sortie. La publication, la gestion de communauté et la publicité payante se discutent à part, et le budget publicitaire reste séparé de nos honoraires." },
   { q: "Je peux arrêter quand ?", a: "La durée et la résiliation du forfait mensuel sont écrites dans votre entente, avant le premier tournage." },

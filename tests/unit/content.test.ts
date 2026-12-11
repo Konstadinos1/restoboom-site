@@ -29,7 +29,7 @@ describe("copy deck rules", () => {
   });
 });
 
-describe("pizzeria offer", () => {
+describe("Québec QSR offer", () => {
   it("never brings back the texting-platform pitch or its prices", () => {
     expect(JSON.stringify(HOME)).not.toMatch(RETIRED_PITCH);
     expect(JSON.stringify(PACKAGES)).not.toMatch(RETIRED_PITCH);
@@ -52,6 +52,17 @@ describe("pizzeria offer", () => {
     expect(HOME.en.hero.thread.caption).toBe("Illustrative example, not a real client");
     expect(HOME.fr.samples.note).toContain("pas des clients réels");
     expect(HOME.en.samples.note).toContain("not real clients");
+  });
+
+  it("names the three Québec QSR formats in both languages, not pizzerias alone", () => {
+    for (const fmt of ["pizzerias", "casse-croûtes"]) {
+      expect(HOME.fr.meta.description).toContain(fmt);
+      expect(HOME.en.meta.description).toContain(fmt);
+    }
+    expect(HOME.fr.meta.description).toContain("service au volant");
+    expect(HOME.en.meta.description).toContain("drive-throughs");
+    expect(HOME.fr.hero.ctaPrimary).toBe("Parlons de votre resto");
+    expect(HOME.en.hero.ctaPrimary).toBe("Let's talk about your restaurant");
   });
 
   it("keeps French typography in package copy (no breakable space before a colon)", () => {

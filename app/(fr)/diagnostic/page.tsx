@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   locale: "fr",
   path: "/diagnostic/",
-  title: "Parlons de votre pizzeria",
+  title: "Parlons de votre resto",
   description:
-    "Un premier appel pour parler de votre pizzeria, de vos objectifs de contenu, du tournage et du forfait qui vous convient. Sans engagement.",
+    "Un premier appel pour parler de votre resto, de vos objectifs de contenu, du tournage et du forfait qui vous convient. Sans engagement.",
 });
 
 export default function DiagnosticPage() {
@@ -15,7 +15,7 @@ export default function DiagnosticPage() {
     <section className="wrap grid gap-x-16 gap-y-10 pb-20 pt-8 md:pb-24 md:pt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-labelledby="diagnostic-h1">
       <div className="min-w-0">
         <h1 id="diagnostic-h1" className="display-lg lg:text-[3.75rem]">
-          Parlons de votre pizzeria.
+          Parlons de votre resto.
         </h1>
         <p className="lede mt-7">
           Dites-nous qui vous êtes. On vous rappelle pour parler de ce que vous voulez montrer, de vos

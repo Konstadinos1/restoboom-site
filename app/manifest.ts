@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "RestoBoom",
     short_name: "RestoBoom",
-    description: "Stratégie et vidéos courtes pour pizzerias indépendantes du Québec.",
+    description: "Stratégie et vidéos courtes pour pizzerias, casse-croûtes et restos au volant du Québec.",
     start_url: `${BASE_PATH}/`,
     scope: `${BASE_PATH}/`,
     display: "standalone",

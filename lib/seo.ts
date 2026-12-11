@@ -52,7 +52,7 @@ export function organizationJsonLd(locale: Locale): JsonLd {
   };
 }
 
-/** Areas named in the 2027 plan's first market: independent pizzerias in Laval and Greater Montréal. */
+/** Where the 2027 plan films first (Laval, Greater Montréal); the market is Québec quick-service restaurants. */
 const SERVICE_AREAS = ["Laval", "Montréal"] as const;
 
 /** The marketing service, with no price or offer: packages are quote-based until the owner publishes rates. */
@@ -62,7 +62,7 @@ export function serviceJsonLd(locale: Locale, name: string, description: string)
     "@type": "Service",
     name,
     serviceType: locale === "fr" ? "Stratégie marketing et production de vidéos courtes" : "Marketing strategy and short-form video production",
-    audience: { "@type": "BusinessAudience", audienceType: locale === "fr" ? "Pizzerias indépendantes" : "Independent pizzerias" },
+    audience: { "@type": "BusinessAudience", audienceType: locale === "fr" ? "Pizzerias, casse-croûtes et restos avec service au volant" : "Pizzerias, casse-croûtes and drive-through restaurants" },
     areaServed: SERVICE_AREAS.map((city) => ({ "@type": "City", name: city })),
     availableLanguage: ["fr-CA", "en-CA"],
     inLanguage: locale === "fr" ? "fr-CA" : "en-CA",

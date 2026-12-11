@@ -53,12 +53,12 @@ test("invalid phone and URL get specific messages", async ({ page }) => {
   await page.check("#df-consent");
   await page.getByTestId("lead-submit").click();
   await expect(page.locator("#df-phone-err")).toHaveText("10-digit number, e.g. (514) 555-0123.");
-  await expect(page.locator("#df-website_url-err")).toHaveText("Full link, e.g. https://instagram.com/yourpizzeria");
+  await expect(page.locator("#df-website_url-err")).toHaveText("Full link, e.g. https://instagram.com/yourrestaurant");
 });
 
 test("happy path: lead posts normalized data with attribution and shows success", async ({ page, captured }) => {
   await page.goto("./?utm_source=google&utm_medium=cpc&utm_campaign=laval-fall&ab_hero=b");
-  await page.getByRole("link", { name: /Parlons de votre pizzeria/ }).first().click();
+  await page.getByRole("link", { name: /Parlons de votre resto/ }).first().click();
   await expect(page).toHaveURL(/\/diagnostic\/$/);
   await page.fill("#df-name", "Julie Tremblay");
   await page.fill("#df-email", "Julie@Resto-Du-Coin.ca");

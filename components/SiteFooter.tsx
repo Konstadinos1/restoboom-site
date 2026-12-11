@@ -9,7 +9,7 @@ const L = {
     links: [
       { href: homeAnchor("fr", "plateforme"), label: "Marketing" },
       { href: "/tarifs/", label: "Forfaits" },
-      { href: "/diagnostic/", label: "Parlons de votre pizzeria" },
+      { href: "/diagnostic/", label: "Parlons de votre resto" },
       { href: "/confidentialite/", label: "Confidentialité" },
       { href: "/conditions/", label: "Conditions" },
     ],
@@ -22,7 +22,7 @@ const L = {
     links: [
       { href: homeAnchor("en", "plateforme"), label: "Marketing" },
       { href: "/en/pricing/", label: "Packages" },
-      { href: "/en/diagnostic/", label: "Let's talk about your pizzeria" },
+      { href: "/en/diagnostic/", label: "Let's talk about your restaurant" },
       { href: "/en/privacy/", label: "Privacy" },
       { href: "/en/terms/", label: "Terms" },
     ],

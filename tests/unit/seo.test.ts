@@ -28,7 +28,7 @@ describe("pageMetadata", () => {
 });
 
 describe("JSON-LD", () => {
-  it("describes the pizzeria service with no price or offer, served in Laval and Montréal", () => {
+  it("describes the Québec QSR service with no price or offer, served in Laval and Montréal", () => {
     const ld = serviceJsonLd("fr", "Nom", "desc") as Record<string, unknown> & { areaServed: { name: string }[] };
     expect(ld["@type"]).toBe("Service");
     expect(ld).not.toHaveProperty("offers");

@@ -1,11 +1,13 @@
-# RestoBoom Marketing Site — Copy Deck v3.0
+# RestoBoom Marketing Site — Copy Deck v3.1
 
-Date: 2026-12-10 · Decision: owner approved the pizzeria strategy + video copy map (Claude Doc "restoboom.com copy map: pizzeria marketing and video", approved with the recommended option on every open decision).
-Source of truth for the offer: 2027 Business & Strategic Plan, December 2026 review draft.
-Offer: French-first marketing strategy and short-form video for independent pizzerias in Laval and Greater Montréal. RestoBoom plans, films on site and edits. Two packages from launch: Strategy + Shoot (one time) and Monthly Strategy + Content, plus a custom quote. No public prices.
+Date: 2026-12-11 · Change: the owner widened the target from pizzerias alone to Québec quick-service restaurants, mainly pizzerias, drive-throughs and casse-croûtes (owner's words, Dec 10 2026: "Not just pizzeria, qsr in quebec is the target, mainly pizzeria drive through and casse croutes"). Same offer, packages, sections and rules as v3.0; only the audience wording changes. Pending owner review of the copy before merge.
+Source of truth for the offer: RestoBoom 2027 Business Plan, Québec QSR revision (Dec 11 2026), which supersedes the Dec 10 review draft.
+Offer: French-first marketing strategy and short-form video for Québec quick-service restaurants: pizzerias, casse-croûtes and restaurants with a drive-through. Filming starts in Laval and Greater Montréal. RestoBoom plans, films on site and edits. Two packages from launch: Strategy + Shoot (one time) and Monthly Strategy + Content, plus a custom quote. No public prices.
 The text lives in lib/content.ts, components/PricingTable.tsx, components/SiteHeader.tsx, components/SiteFooter.tsx, components/diagnostic/copy.tsx and the tarifs / pricing / diagnostic page files.
 
-## Claim register (v3.0)
+v3.0 (Dec 10 2026): owner approved the pizzeria strategy + video copy map (Claude Doc "restoboom.com copy map: pizzeria marketing and video").
+
+## Claim register (v3.1)
 
 | Claim on the site | Basis |
 |---|---|
@@ -18,7 +20,7 @@ The text lives in lib/content.ts, components/PricingTable.tsx, components/SiteHe
 | Reporting keeps reach, intent (menu clicks, confirmed calls) and matched orders separate; matched ≠ incremental | 2027 plan §2 scorecard |
 | Quote-based pricing, in CAD, taxes extra; ad budget separate from the fee | 2027 plan §2, header ("CAD before applicable taxes") |
 | No guarantee of virality, reach, sales or payback | 2027 plan §1 |
-| Laval and Greater Montréal; Québec French first | 2027 plan §1 |
+| Pizzerias, casse-croûtes and drive-throughs in Québec; filming starts in Laval and Greater Montréal; Québec French first | Owner's message Dec 10 2026; 2027 plan (QSR revision) §1 |
 | Form requests stored in Canada | Supabase project in ca-central-1 |
 
 Not on the public site until the owner approves: prices, deposits, clip counts, shoot length, turnaround, posting promises, the voice / missed-call pilot, the drive-through pilot, any POS integration, the campaign-tracker product, review management, customer profiles and automated follow-ups. The hero A/B test no longer varies the headline (both buckets see the same one); the experiment framework and its analytics tag are dormant.

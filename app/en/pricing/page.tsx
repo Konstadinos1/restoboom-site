@@ -9,11 +9,11 @@ export const metadata: Metadata = pageMetadata({
   path: "/en/pricing/",
   title: "Packages",
   description:
-    "Two packages for independent pizzerias: Strategy + Shoot, or Monthly Strategy + Content. Quoted in Canadian dollars.",
+    "Two packages for pizzerias, casse-croûtes and drive-throughs: Strategy + Shoot, or Monthly Strategy + Content. Quoted in Canadian dollars.",
 });
 
 const FAQ_ITEMS: FaqItem[] = [
-  { q: "Why no listed price?", a: "Every pizzeria is different: travel, filming hours, number of clips, revisions. We estimate the work, then send you a written quote." },
+  { q: "Why no listed price?", a: "Every restaurant is different: travel, filming hours, number of clips, revisions. We estimate the work, then send you a written quote." },
   { q: "One time or monthly: which one?", a: "One time, to launch a dish, an offer or a season. Monthly, to post regularly and adjust shoot to shoot with the review." },
   { q: "Are posting and ads included?", a: "No. You get the edited clips and a release plan. Posting, community management and paid ads are discussed separately, and the ad budget stays separate from our fee." },
   { q: "Can I stop anytime?", a: "The monthly package's term and cancellation are written into your agreement before the first shoot." },

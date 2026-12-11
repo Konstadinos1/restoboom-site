@@ -1,6 +1,6 @@
 # RestoBoom
 
-> RestoBoom plans, films and edits short-form video for independent pizzerias in Laval and Greater Montréal, Québec French first, English when needed. Two packages: a one-time Strategy + Shoot, or Monthly Strategy + Content. Quote-based, in CAD.
+> RestoBoom plans, films and edits short-form video for Québec quick-service restaurants (pizzerias, casse-croûtes and drive-throughs), filming first in Laval and Greater Montréal, Québec French first, English when needed. Two packages: a one-time Strategy + Shoot, or Monthly Strategy + Content. Quote-based, in CAD.
 
 ## Key facts
 - Strategy + Shoot (one time): a strategy brief (audience, signature items, goal), hooks and a shot list, an on-site shoot by RestoBoom, edited captioned vertical clips, and a release plan.
@@ -15,5 +15,5 @@
 - [Accueil (FR)](https://restoboom.com/): marketing, étapes, approbation, forfaits, FAQ
 - [Home (EN)](https://restoboom.com/en/)
 - [Forfaits (FR)](https://restoboom.com/tarifs/) · [Packages (EN)](https://restoboom.com/en/pricing/)
-- [Parlons de votre pizzeria (FR)](https://restoboom.com/diagnostic/) · [Let's talk about your pizzeria (EN)](https://restoboom.com/en/diagnostic/)
+- [Parlons de votre resto (FR)](https://restoboom.com/diagnostic/) · [Let's talk about your restaurant (EN)](https://restoboom.com/en/diagnostic/)
 - [Confidentialité](https://restoboom.com/confidentialite/) · [Privacy](https://restoboom.com/en/privacy/)

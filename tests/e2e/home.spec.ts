@@ -8,7 +8,7 @@ test.describe("home page", () => {
     await expect(page).toHaveTitle(/RestoBoom/);
     await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.getByRole("link", { name: /Parlons de votre pizzeria/ }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Parlons de votre resto/ }).first()).toBeVisible();
     await scrollThrough(page);
     await expect(page.getByRole("heading", { name: "Les questions qu'on nous pose." })).toBeVisible();
     expect(captured.errors).toEqual([]);
@@ -59,7 +59,7 @@ test.describe("home page", () => {
     await page.goto("./");
     await page.getByRole("link", { name: "Voir les forfaits" }).click();
     await expect(page).toHaveURL(/\/restoboom-site\/#tarifs$/);
-    await expect(page.getByRole("heading", { name: "Deux forfaits. Une soumission pour votre pizzeria." })).toBeInViewport();
+    await expect(page.getByRole("heading", { name: "Deux forfaits. Une soumission pour votre resto." })).toBeInViewport();
   });
 });
 

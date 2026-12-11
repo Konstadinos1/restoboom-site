@@ -1,5 +1,5 @@
 /**
- * Site copy, FR master / EN mirror. Offer and claims follow the 2027 plan (Dec 2026 review draft) and the
+ * Site copy, FR master / EN mirror. Offer and claims follow the 2027 plan (Dec 11 2026 Québec QSR revision) and the
  * approved copy map; every claim maps to the register in docs/copy-deck.md. No prices, counts, turnaround,
  * guarantees or testimonials until the owner approves them.
  */
@@ -40,20 +40,20 @@ export type HomeContent = {
 
 const fr: HomeContent = {
   meta: {
-    title: "RestoBoom — Vidéos courtes et stratégie pour pizzerias indépendantes",
+    title: "RestoBoom — Vidéos courtes et stratégie pour restos rapides du Québec",
     description:
-      "Stratégie marketing, tournage sur place et montage de vidéos courtes pour les pizzerias indépendantes de Laval et du Grand Montréal. En français québécois d'abord.",
+      "Stratégie marketing, tournage sur place et montage de vidéos courtes pour les pizzerias, casse-croûtes et restos avec service au volant du Québec. En français d'abord.",
   },
   hero: {
     h1: "Du contenu qui donne envie de commander.",
-    sub: "Stratégie marketing, tournage sur place et montage de vidéos courtes pour les pizzerias indépendantes.",
-    ctaPrimary: "Parlons de votre pizzeria",
+    sub: "Stratégie marketing, tournage sur place et montage de vidéos courtes pour les pizzerias, casse-croûtes et restos au volant.",
+    ctaPrimary: "Parlons de votre resto",
     ctaSecondary: "Voir les forfaits",
-    proof: ["Pizzerias de Laval et du Grand Montréal", "On filme chez vous, on monte pour vous", "Français québécois d'abord"],
+    proof: ["Pizzerias, casse-croûtes, service au volant", "On filme chez vous, on monte pour vous", "Français québécois d'abord"],
     thread: {
-      title: "Votre pizzeria",
+      title: "Votre resto",
       chip: "Tournage terminé à 15 h 40",
-      message: "Votre clip est monté : la pizza signature qui sort du four, sous-titrée.",
+      message: "Votre clip est monté : votre plat vedette, de la cuisine au comptoir, sous-titré.",
       linkLabel: "Voir le clip",
       note: "Rien ne sort sans votre OK.",
       status: "Envoyé pour approbation",
@@ -65,7 +65,7 @@ const fr: HomeContent = {
   },
   scene: {
     h: "18 h 02.",
-    p: "Votre pizza signature sort du four, dans un clip de quelques secondes. Quelqu'un le regarde chez lui.",
+    p: "Votre plat vedette sort de la cuisine, dans un clip de quelques secondes. Quelqu'un le regarde chez lui.",
     resolve: "À 18 h 03, il touche « Voir le menu ». Exemple illustratif : notre travail, c'est de rendre ce moment plus probable, pas de le garantir.",
   },
   platform: {
@@ -75,7 +75,7 @@ const fr: HomeContent = {
         id: "reception",
         tag: "Stratégie",
         p: "On définit votre public, vos plats vedettes et l'objectif, puis les accroches et la liste de plans.",
-        specs: ["Un brief écrit avant chaque tournage", "Des idées tirées de chez vous : le four, la pâte, le proprio"],
+        specs: ["Un brief écrit avant chaque tournage", "Des idées tirées de chez vous : le four, le gril, le proprio"],
       },
       {
         id: "avis",
@@ -100,7 +100,7 @@ const fr: HomeContent = {
   steps: {
     h: "Trois étapes. Puis le prochain tournage.",
     items: [
-      { h: "On s'entend sur la direction.", p: "Un appel pour comprendre votre pizzeria et ce que vous voulez montrer. Vous choisissez : une fois, ou chaque mois." },
+      { h: "On s'entend sur la direction.", p: "Un appel pour comprendre votre resto et ce que vous voulez montrer. Vous choisissez : une fois, ou chaque mois." },
       { h: "On filme et on monte.", p: "Tournage sur place, montage vertical sous-titré. Rien ne sort sans votre OK." },
       { h: "On lit les résultats.", p: "Portée, clics et appels, commandes associées : on garde ce qui marche pour le prochain tournage." },
     ],
@@ -111,12 +111,12 @@ const fr: HomeContent = {
       {
         label: "Pas le temps de planifier",
         channel: "Le proprio",
-        body: "Le four roule de 11 h à 23 h. Le calendrier de publications, lui, attend depuis trois semaines.",
+        body: "La cuisine roule de 11 h à 23 h. Le calendrier de publications, lui, attend depuis trois semaines.",
       },
       {
         label: "Des images qui ne vous ressemblent pas",
         channel: "Filmé entre deux commandes",
-        body: "Une vidéo sombre au téléphone, une photo du menu sous les néons : rien ne montre la croûte qui gonfle ni ce qui rend votre pizza différente.",
+        body: "Une vidéo sombre au téléphone, une photo du menu sous les néons : rien ne montre le fromage qui file, la frite dorée ni ce qui vous rend différent.",
       },
       {
         label: "Des vues sans suite",
@@ -136,7 +136,7 @@ const fr: HomeContent = {
     ],
   },
   pricing: {
-    h: "Deux forfaits. Une soumission pour votre pizzeria.",
+    h: "Deux forfaits. Une soumission pour votre resto.",
     p: "Une fois ou chaque mois. Le prix dépend du tournage, du montage et des déplacements : on vous fait une soumission après l'appel.",
     link: "Tous les détails des forfaits",
   },
@@ -168,28 +168,28 @@ const fr: HomeContent = {
     ],
   },
   closer: {
-    h: "Montrons ce qui rend votre pizza différente.",
-    p: "Un premier appel pour parler de votre pizzeria, de ce que vous voulez montrer et du forfait qui vous convient. Sans engagement. On vous écrit sous 2 jours ouvrables.",
-    cta: "Parlons de votre pizzeria",
+    h: "Montrons ce qui rend votre resto différent.",
+    p: "Un premier appel pour parler de votre resto, de ce que vous voulez montrer et du forfait qui vous convient. Sans engagement. On vous écrit sous 2 jours ouvrables.",
+    cta: "Parlons de votre resto",
   },
 };
 
 const en: HomeContent = {
   meta: {
-    title: "RestoBoom — Short-form video and strategy for independent pizzerias",
+    title: "RestoBoom — Short-form video and strategy for Québec quick-service restaurants",
     description:
-      "Marketing strategy, on-site filming and short-form video editing for independent pizzerias in Laval and Greater Montréal. Québec French first.",
+      "Marketing strategy, on-site filming and short-form video editing for pizzerias, casse-croûtes and drive-throughs across Québec. French first.",
   },
   hero: {
     h1: "Content that makes people want to order.",
-    sub: "Marketing strategy and short-form videos for independent pizzerias. We plan, film on site, and edit.",
-    ctaPrimary: "Let's talk about your pizzeria",
+    sub: "Marketing strategy and short-form videos for pizzerias, casse-croûtes and drive-throughs. We plan, film on site, and edit.",
+    ctaPrimary: "Let's talk about your restaurant",
     ctaSecondary: "See the packages",
-    proof: ["Pizzerias in Laval and Greater Montréal", "We film at your shop and edit for you", "Québec French first"],
+    proof: ["Pizzerias, casse-croûtes, drive-throughs", "We film at your shop and edit for you", "Québec French first"],
     thread: {
-      title: "Your pizzeria",
+      title: "Your restaurant",
       chip: "Shoot wrapped at 3:40 pm",
-      message: "Your clip is edited: the signature pie coming out of the oven, captioned.",
+      message: "Your clip is edited: your signature dish, from kitchen to counter, captioned.",
       linkLabel: "See the clip",
       note: "Nothing goes out without your OK.",
       status: "Sent for approval",
@@ -201,7 +201,7 @@ const en: HomeContent = {
   },
   scene: {
     h: "6:02 pm.",
-    p: "Your signature pie comes out of the oven in a short clip. Someone watches it at home.",
+    p: "Your signature dish comes out of the kitchen in a short clip. Someone watches it at home.",
     resolve: "At 6:03 pm, they tap “See the menu”. Illustrative example: our job is to make that moment more likely, not to guarantee it.",
   },
   platform: {
@@ -211,7 +211,7 @@ const en: HomeContent = {
         id: "front-desk",
         tag: "Strategy",
         p: "We define your audience, your signature items and the goal, then the hooks and the shot list.",
-        specs: ["A written brief before every shoot", "Ideas from your shop: the oven, the dough, the owner"],
+        specs: ["A written brief before every shoot", "Ideas from your shop: the oven, the grill, the owner"],
       },
       {
         id: "reviews",
@@ -236,7 +236,7 @@ const en: HomeContent = {
   steps: {
     h: "Three steps. Then the next shoot.",
     items: [
-      { h: "We agree on direction.", p: "A call to understand your pizzeria and what you want to show. You pick: one time, or every month." },
+      { h: "We agree on direction.", p: "A call to understand your restaurant and what you want to show. You pick: one time, or every month." },
       { h: "We film and edit.", p: "An on-site shoot, a captioned vertical edit. Nothing goes out without your OK." },
       { h: "We read the results.", p: "Reach, clicks and calls, matched orders: we keep what works for the next shoot." },
     ],
@@ -247,12 +247,12 @@ const en: HomeContent = {
       {
         label: "No time to plan",
         channel: "The owner",
-        body: "The oven runs from 11 am to 11 pm. The posting calendar has been waiting for three weeks.",
+        body: "The kitchen runs from 11 am to 11 pm. The posting calendar has been waiting for three weeks.",
       },
       {
         label: "Footage that doesn't look like you",
         channel: "Shot between two orders",
-        body: "A dark phone video, a menu photo under fluorescent light: nothing shows the crust rising or what makes your pizza different.",
+        body: "A dark phone video, a menu photo under fluorescent light: nothing shows the cheese pull, the golden fries or what makes you different.",
       },
       {
         label: "Views that go nowhere",
@@ -272,7 +272,7 @@ const en: HomeContent = {
     ],
   },
   pricing: {
-    h: "Two packages. A quote for your pizzeria.",
+    h: "Two packages. A quote for your restaurant.",
     p: "One time or every month. The price depends on filming, editing and travel: we quote after the call.",
     link: "All package details",
   },
@@ -304,9 +304,9 @@ const en: HomeContent = {
     ],
   },
   closer: {
-    h: "Let's show what makes your pizza different.",
-    p: "A first call about your pizzeria, what you want to show and which package fits. No commitment. We write back within 2 business days.",
-    cta: "Let's talk about your pizzeria",
+    h: "Let's show what makes your restaurant different.",
+    p: "A first call about your restaurant, what you want to show and which package fits. No commitment. We write back within 2 business days.",
+    cta: "Let's talk about your restaurant",
   },
 };
 
