@@ -14,35 +14,35 @@ export const metadata: Metadata = pageMetadata({
 const SECTIONS: LegalSection[] = [
   {
     h: "1. Purpose",
-    body: "These terms govern the use of the restoboom.com website and the RestoBoom service: a growth platform for restaurants (front desk, reviews, follow-ups, regulars).",
+    body: "These terms govern the use of the restoboom.com website and the RestoBoom service: marketing strategy, on-site filming and short-form video editing for Québec fast-food restaurants.",
   },
   {
     h: "2. The service",
-    body: "RestoBoom answers guests by SMS, email, Messenger, Instagram and web chat, requests reviews after orders, suggests replies and follow-ups, and maintains guest profiles. Review and follow-up drafts send only after your approval. The automated front desk discloses that it is automated.",
+    body: "Depending on the plan you choose, RestoBoom prepares a strategy brief, films on site and delivers captioned vertical clips, with a release plan or a report. Deliverables, the number of revisions, footage rights and turnaround are written into your agreement before the first shoot. No clip goes out without your approval. Posting, community management and paid ads are not included unless agreed separately.",
   },
   {
     h: "3. Pricing and billing",
-    body: "Monthly billing in Canadian dollars. GST and QST extra. One-time setup fees depending on the plan. SMS included by tier; overage billed per segment.",
+    body: "Prices in Canadian dollars, GST and QST extra. Monthly plans are billed each month; the Launch package is billed once. Outside Laval and Greater Montréal, travel is extra. Payment terms are set out in your agreement. Your ad budget, if any, stays separate from our fee.",
   },
   {
-    h: "4. Cancellation",
-    body: `The subscription is monthly, with no minimum term. You can cancel anytime by writing to ${CONTACT_EMAIL}: cancellation takes effect at the end of the current billing month, and nothing is billed after that. A month already started is not prorated. Setup fees cover work already done and are not refundable. Before the account closes, you can export your data.`,
+    h: "4. Term and cancellation",
+    body: `The term and cancellation conditions of a monthly plan are written into your agreement before the first shoot. To cancel, write to ${CONTACT_EMAIL}. A shoot already done or clips already delivered remain payable.`,
   },
   {
-    h: "5. Consents",
-    body: "You are responsible for obtaining the consent required to contact your guests (CASL). The service verifies and logs consent before every send and honours STOP and ARRET immediately.",
+    h: "5. Filming and people on camera",
+    body: "Before each shoot, we confirm with you in writing who appears on camera, the music and how the footage will be used. You are responsible for informing your staff and customers who are present, and for getting the agreement of the people you want on camera. We don't film anyone who declines.",
   },
   {
-    h: "6. Your data",
-    body: "Your data and your guests' data remain yours. Hosting in Canada. Access, correction and deletion rights built into the product (Law 25).",
+    h: "6. Your content and rights",
+    body: "You confirm you have the right to use the trademarks, logos, menus and other content you give us. Usage rights for delivered clips and raw footage are set out in your agreement.",
   },
   {
     h: "7. Acceptable use",
-    body: "No sending without consent, no illegal content, no circumventing quiet hours or unsubscribes.",
+    body: "No illegal or misleading content, and nothing that infringes other people's rights. We may decline to film or deliver content that breaks this rule.",
   },
   {
     h: "8. Liability",
-    body: "The service is provided with diligence, with no guarantee of business results (orders, reviews, revenue). Nothing here limits what cannot be limited by law.",
+    body: "The service is provided with care, with no guarantee of business results (views, orders, revenue). Nothing here limits what cannot be limited by law.",
   },
   {
     h: "9. Governing law",
@@ -50,7 +50,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "10. Contact",
-    body: `RestoBoom, a sole proprietorship of Konstadinos Aivaliotis, Laval, Québec, Canada — ${CONTACT_EMAIL}. Last updated: 01/12/2026.`,
+    body: `RestoBoom, a sole proprietorship of Konstadinos Aivaliotis, Laval, Québec, Canada — ${CONTACT_EMAIL}. Last updated: 11/12/2026.`,
   },
 ];
 
