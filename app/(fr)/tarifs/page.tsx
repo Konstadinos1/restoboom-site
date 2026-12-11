@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/tarifs/",
   title: "Forfaits",
   description:
-    "Deux forfaits pour pizzerias, casse-croûtes et restos au volant : stratégie + tournage, ou stratégie + contenu mensuel. Sur soumission, en dollars canadiens.",
+    "Deux forfaits pour la restauration rapide au Québec : stratégie + tournage, ou stratégie + contenu mensuel. Sur soumission, en dollars canadiens.",
 });
 
 const FAQ_ITEMS: FaqItem[] = [

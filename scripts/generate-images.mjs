@@ -15,15 +15,15 @@ const FONT_CSS = `
 const OG = {
   fr: {
     h: "Du contenu qui donne envie de commander.",
-    sub: "Stratégie et vidéos courtes pour pizzerias, casse-croûtes et restos au volant.",
+    sub: "Stratégie et vidéos courtes pour la restauration rapide au Québec.",
     band: "Restos rapides du Québec. Français québécois d'abord.",
     reply: "Parfait, on l'approuve&nbsp;!",
     text: "Votre clip est monté&nbsp;: votre plat vedette qui sort du gril.",
   },
   en: {
     h: "Content that makes people want to order.",
-    sub: "Strategy and short-form video for pizzerias, casse-croûtes and drive-throughs.",
-    band: "Québec quick-service restaurants. French first.",
+    sub: "Strategy and short-form video for Québec fast-food restaurants.",
+    band: "Québec fast food. French first.",
     reply: "Looks great, approved!",
     text: "Your clip is edited: your signature dish coming off the grill.",
   },

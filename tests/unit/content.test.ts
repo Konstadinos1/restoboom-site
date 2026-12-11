@@ -54,13 +54,15 @@ describe("Québec QSR offer", () => {
     expect(HOME.en.samples.note).toContain("not real clients");
   });
 
-  it("names the three Québec QSR formats in both languages, not pizzerias alone", () => {
+  it("speaks to Québec fast food in both languages, not pizzerias alone", () => {
     for (const fmt of ["pizzerias", "casse-croûtes"]) {
       expect(HOME.fr.meta.description).toContain(fmt);
       expect(HOME.en.meta.description).toContain(fmt);
     }
-    expect(HOME.fr.meta.description).toContain("service au volant");
-    expect(HOME.en.meta.description).toContain("drive-throughs");
+    expect(HOME.fr.meta.description).toContain("restauration rapide");
+    expect(JSON.stringify(HOME.fr)).not.toContain("volant");
+    expect(HOME.en.meta.description).toContain("fast food");
+    expect(JSON.stringify(HOME.en)).not.toMatch(/drive-through/i);
     expect(HOME.fr.hero.ctaPrimary).toBe("Parlons de votre resto");
     expect(HOME.en.hero.ctaPrimary).toBe("Let's talk about your restaurant");
   });

@@ -1,5 +1,5 @@
 /**
- * Site copy, FR master / EN mirror. Offer and claims follow the 2027 plan (Dec 11 2026 Québec QSR revision) and the
+ * Site copy, FR master / EN mirror. Offer and claims follow the 2027 plan (Dec 11 2026 Québec fast-food revision) and the
  * approved copy map; every claim maps to the register in docs/copy-deck.md. No prices, counts, turnaround,
  * guarantees or testimonials until the owner approves them.
  */
@@ -42,14 +42,14 @@ const fr: HomeContent = {
   meta: {
     title: "RestoBoom — Vidéos courtes et stratégie pour restos rapides du Québec",
     description:
-      "Stratégie marketing, tournage sur place et montage de vidéos courtes pour les pizzerias, casse-croûtes et restos avec service au volant du Québec. En français d'abord.",
+      "Stratégie marketing, tournage sur place et montage de vidéos courtes pour la restauration rapide au Québec, des pizzerias aux casse-croûtes. En français d'abord.",
   },
   hero: {
     h1: "Du contenu qui donne envie de commander.",
-    sub: "Stratégie marketing, tournage sur place et montage de vidéos courtes pour les pizzerias, casse-croûtes et restos au volant.",
+    sub: "Stratégie marketing, tournage sur place et montage de vidéos courtes pour la restauration rapide au Québec.",
     ctaPrimary: "Parlons de votre resto",
     ctaSecondary: "Voir les forfaits",
-    proof: ["Pizzerias, casse-croûtes, service au volant", "On filme chez vous, on monte pour vous", "Français québécois d'abord"],
+    proof: ["Pizzerias, casse-croûtes, restos rapides", "On filme chez vous, on monte pour vous", "Français québécois d'abord"],
     thread: {
       title: "Votre resto",
       chip: "Tournage terminé à 15 h 40",
@@ -176,16 +176,16 @@ const fr: HomeContent = {
 
 const en: HomeContent = {
   meta: {
-    title: "RestoBoom — Short-form video and strategy for Québec quick-service restaurants",
+    title: "RestoBoom — Short-form video and strategy for Québec fast-food restaurants",
     description:
-      "Marketing strategy, on-site filming and short-form video editing for pizzerias, casse-croûtes and drive-throughs across Québec. French first.",
+      "Marketing strategy, on-site filming and short-form video editing for Québec fast food, from pizzerias to casse-croûtes. French first.",
   },
   hero: {
     h1: "Content that makes people want to order.",
-    sub: "Marketing strategy and short-form videos for pizzerias, casse-croûtes and drive-throughs. We plan, film on site, and edit.",
+    sub: "Marketing strategy and short-form videos for Québec fast-food restaurants. We plan, film on site, and edit.",
     ctaPrimary: "Let's talk about your restaurant",
     ctaSecondary: "See the packages",
-    proof: ["Pizzerias, casse-croûtes, drive-throughs", "We film at your shop and edit for you", "Québec French first"],
+    proof: ["Pizzerias, casse-croûtes, fast food", "We film at your shop and edit for you", "Québec French first"],
     thread: {
       title: "Your restaurant",
       chip: "Shoot wrapped at 3:40 pm",

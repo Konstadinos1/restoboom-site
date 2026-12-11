@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/en/pricing/",
   title: "Packages",
   description:
-    "Two packages for pizzerias, casse-croûtes and drive-throughs: Strategy + Shoot, or Monthly Strategy + Content. Quoted in Canadian dollars.",
+    "Two packages for Québec fast-food restaurants: Strategy + Shoot, or Monthly Strategy + Content. Quoted in Canadian dollars.",
 });
 
 const FAQ_ITEMS: FaqItem[] = [
