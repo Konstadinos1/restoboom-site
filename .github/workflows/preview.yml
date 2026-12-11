@@ -38,6 +38,8 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}/preview/pr-${{ github.event.number }}
           NEXT_PUBLIC_NOINDEX: "1"
+          # The website concierge (Phase 1) is reviewed in PR previews only; production builds leave it off.
+          NEXT_PUBLIC_CONCIERGE: "on"
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
