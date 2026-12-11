@@ -18,14 +18,14 @@ const OG = {
     sub: "Stratégie et vidéos courtes pour pizzerias, casse-croûtes et restos au volant.",
     band: "Restos rapides du Québec. Français québécois d'abord.",
     reply: "Parfait, on l'approuve&nbsp;!",
-    text: "Votre clip est monté&nbsp;: votre plat vedette, de la cuisine au comptoir.",
+    text: "Votre clip est monté&nbsp;: votre plat vedette qui sort du gril.",
   },
   en: {
     h: "Content that makes people want to order.",
     sub: "Strategy and short-form video for pizzerias, casse-croûtes and drive-throughs.",
     band: "Québec quick-service restaurants. French first.",
     reply: "Looks great, approved!",
-    text: "Your clip is edited: your signature dish, from kitchen to counter.",
+    text: "Your clip is edited: your signature dish coming off the grill.",
   },
 };
 

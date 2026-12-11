@@ -53,7 +53,7 @@ const fr: HomeContent = {
     thread: {
       title: "Votre resto",
       chip: "Tournage terminé à 15 h 40",
-      message: "Votre clip est monté : votre plat vedette, de la cuisine au comptoir, sous-titré.",
+      message: "Votre clip est monté : votre plat vedette qui sort du gril, sous-titré.",
       linkLabel: "Voir le clip",
       note: "Rien ne sort sans votre OK.",
       status: "Envoyé pour approbation",
@@ -189,7 +189,7 @@ const en: HomeContent = {
     thread: {
       title: "Your restaurant",
       chip: "Shoot wrapped at 3:40 pm",
-      message: "Your clip is edited: your signature dish, from kitchen to counter, captioned.",
+      message: "Your clip is edited: your signature dish coming off the grill, captioned.",
       linkLabel: "See the clip",
       note: "Nothing goes out without your OK.",
       status: "Sent for approval",
