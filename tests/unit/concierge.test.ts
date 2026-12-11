@@ -61,6 +61,16 @@ describe("rate limit", () => {
     const sentAt = Array.from({ length: MAX_MESSAGES_PER_SESSION }, (_, i) => T0 - i * RATE_WINDOW_MS);
     expect(checkRateLimit(sentAt, T0 + 10 * RATE_WINDOW_MS).allowed).toBe(false);
   });
+  it("never throttles button presses: a full guided path plus demos stays under no limit", () => {
+    let state = initialState("fr");
+    const ids = ["services", "svc-growth", "guide", "guide:type:pizzeria", "guide:locations:1", "guide:goal:video", "restart", "demos", "demo-pizzeria", "demo-exit", "human", "restart"];
+    for (const id of ids) {
+      const turn = pick(state, id, T0);
+      expect(lastBot(turn.messages).text).not.toMatch(/Vous allez vite/);
+      state = turn.state;
+    }
+    expect(state.sentAt).toHaveLength(0);
+  });
   it("answers the refused message with the form, without counting it", () => {
     let state = initialState("fr");
     for (let i = 0; i < MAX_MESSAGES_PER_WINDOW; i++) state = ask(state, "bonjour", T0 + i).state;

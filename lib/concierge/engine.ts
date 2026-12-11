@@ -131,17 +131,21 @@ function handleText(state: ConciergeState, text: string, visitor: VisitorMessage
   return { state: next, messages: [visitor, respondToText(next, text)] };
 }
 
-/** One visitor turn in, the bot's answer out. Rate limiting applies to typed messages and button presses alike. */
+/**
+ * One visitor turn in, the bot's answer out. Only typed messages count toward the rate limit: button presses can only
+ * pick fixed answers, and counting them throttled ordinary visitors walking through the guided path.
+ */
 export function respond(state: ConciergeState, input: VisitorInput, now: number): Turn {
-  const text = input.kind === "text" ? clampMessage(input.text) : "";
-  if (input.kind === "text" && text === "") return { state, messages: [] };
-  const visitor: VisitorMessage = { from: "visitor", text: input.kind === "choice" ? input.label : maskContactDetails(text, MASK[state.locale]) };
+  if (input.kind === "choice") {
+    const turn = respondToChoice(state, input.id);
+    return { state: turn.state, messages: [{ from: "visitor", text: input.label }, ...turn.messages] };
+  }
+  const text = clampMessage(input.text);
+  if (text === "") return { state, messages: [] };
+  const visitor: VisitorMessage = { from: "visitor", text: maskContactDetails(text, MASK[state.locale]) };
   const rate = checkRateLimit(state.sentAt, now);
   if (!rate.allowed) return { state, messages: [visitor, bot(RATE_LIMITED[state.locale], { formLink: true })] };
-  const counted = { ...state, sentAt: rate.sentAt };
-  if (input.kind === "text") return handleText(counted, text, visitor);
-  const turn = respondToChoice(counted, input.id);
-  return { state: turn.state, messages: [visitor, ...turn.messages] };
+  return handleText({ ...state, sentAt: rate.sentAt }, text, visitor);
 }
 
 /** The panel's FR/EN button: same effect as asking for the other language. */

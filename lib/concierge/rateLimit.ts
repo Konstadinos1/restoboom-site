@@ -1,5 +1,5 @@
 /**
- * Client-side throttle. The curated concierge costs nothing per message, but the same limits are the contract for the
+ * Client-side throttle on typed messages. The curated concierge costs nothing per message, but the same limits are the contract for the
  * optional server-side model (see docs/concierge.md), so the UI already behaves the way that version will.
  */
 export const RATE_WINDOW_MS = 60_000;

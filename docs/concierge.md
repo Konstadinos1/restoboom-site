@@ -28,7 +28,7 @@ Language follows the route (`/` French, `/en/` English) and switches when the vi
   and rendered as plain text (React escapes it).
 - No phone or email collection: contact details are detected, masked in the log and refused.
 - No browsing, payments, POS access, outbound messages, autonomous submissions, or lead creation.
-- Rate limit: 8 messages per minute, 40 per page session. Input capped at 280 characters.
+- Rate limit on typed messages: 8 per minute, 40 per page session (button presses don't count). Input capped at 280 characters.
 - If the panel's code fails to load, the visitor gets a link to the form instead.
 
 ## Smallest implementation (chosen) vs. a server-side model
