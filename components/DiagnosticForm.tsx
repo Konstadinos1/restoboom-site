@@ -13,10 +13,10 @@ export default function DiagnosticForm({ locale }: { locale: Locale }) {
   const common = { copy, errors };
 
   return (
-    <div className="glass ticks p-6 md:p-10">
+    <div className="rounded-[28px] border-2 border-ink p-6 md:p-10">
       <form onSubmit={onSubmit} noValidate aria-describedby="df-legend">
         {Object.keys(errors).length > 0 && (
-          <p className="mb-6 border-l-2 border-accent bg-white/75 px-4 py-3 text-sm text-ember" role="alert">
+          <p className="mb-6 rounded-2xl border-2 border-ember px-4 py-3 font-semibold text-ember" role="alert">
             {copy.errors.summary}
           </p>
         )}
@@ -31,14 +31,14 @@ export default function DiagnosticForm({ locale }: { locale: Locale }) {
         <HoneypotField />
         <ConsentField label={copy.consent} errors={errors} />
         <div className="mt-8 flex flex-wrap items-center gap-5">
-          <button type="submit" disabled={status.kind === "sending"} className="btn btn-primary disabled:opacity-60" data-testid="lead-submit">
-            {status.kind === "sending" ? copy.sending : copy.submit} <span className="arrow" aria-hidden="true">→</span>
+          <button type="submit" disabled={status.kind === "sending"} className="btn btn-primary btn-lg disabled:opacity-60" data-testid="lead-submit">
+            {status.kind === "sending" ? copy.sending : copy.submit}
           </button>
-          <p id="df-legend" className="font-mono text-xs text-muted">{copy.requiredLegend}</p>
+          <p id="df-legend" className="text-[0.875rem] text-muted">{copy.requiredLegend}</p>
         </div>
         <StatusLine status={status} copy={copy} />
       </form>
-      <p className="mt-6 border-t border-line pt-4 text-sm text-muted">{copy.note}</p>
+      <p className="mt-6 border-t border-line pt-5 text-[0.9375rem] text-ink-soft">{copy.note}</p>
     </div>
   );
 }

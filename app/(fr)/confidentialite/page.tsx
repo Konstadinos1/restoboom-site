@@ -42,7 +42,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "8. Cookies",
-    body: "Ce site marketing n'utilise aucun témoin (cookie) ni traceur publicitaire, et ne vend aucune donnée. Avec votre accord seulement, une mesure d'audience sans témoin compte les visites et les clics, sans vous identifier ; vous pouvez changer d'avis en tout temps depuis le pied de page. Le stockage local du navigateur retient votre choix et la version de page affichée (test A/B).",
+    body: "Ce site marketing n'utilise aucun témoin (cookie) ni traceur publicitaire, et ne vend aucune donnée. Avec votre accord seulement, une mesure d'audience sans témoin compte les visites et les clics, sans vous identifier ; vous pouvez changer d'avis en tout temps depuis le pied de page. Le stockage local du navigateur retient votre choix et la version de page affichée (test A/B). L'assistant du site (bouton « Questions ? ») répond automatiquement, à partir de réponses préparées, directement dans votre navigateur : vos messages ne nous sont pas envoyés et ne sont pas enregistrés. N'y écrivez pas vos coordonnées.",
   },
   {
     h: "9. Modifications",
@@ -55,5 +55,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function ConfidentialitePage() {
-  return <LegalDocument kicker="Confidentialité" title="Vos données restent vos données." titleId="privacy-h1" draftNote="Version en langage clair, en attente de révision juridique." sections={SECTIONS} />;
+  return <LegalDocument title="Vos données restent vos données." titleId="privacy-h1" draftNote="Version en langage clair, en attente de révision juridique." sections={SECTIONS} />;
 }

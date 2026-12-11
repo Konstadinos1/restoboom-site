@@ -1,47 +1,53 @@
-// Renders brand PNGs (OG cards, app icons) from HTML with Playwright. The OG cards sit on the rendered
-// still of the 3D bistro (npm run stills) with the site's own dot-matrix wordmark.
-// Usage: node scripts/generate-images.mjs   (outputs into public/; needs Node 22.18+ for the .ts imports)
+// Renders brand PNGs (OG cards, app icons) from HTML with Playwright, in the site's own fonts and colours.
+// Usage: node scripts/generate-images.mjs   (outputs into public/)
 import { chromium } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { dotsPath, layoutDots } from "../lib/world/dotMatrix.ts";
-import { STILLS } from "../lib/world/stills.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const font = (f) => readFileSync(join(root, "app/fonts", f)).toString("base64");
+const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(root, "app/fonts", f)).toString("base64")}) format("woff2")`;
 const favicon = readFileSync(join(root, "public/favicon.svg"), "utf8");
-const still = `data:image/webp;base64,${readFileSync(join(root, "public", STILLS.home.src)).toString("base64")}`;
-const plex = (weight) => `src:url(data:font/woff2;base64,${font(`ibm-plex-mono-latin-${weight}.woff2`)}) format("woff2");font-weight:${weight}`;
 const FONT_CSS = `
-@font-face{font-family:M;${plex(400)}}
-@font-face{font-family:M;${plex(500)}}`;
-
-const DOT = 2 / 3;
-const logo = layoutDots("RESTOBOOM.");
-const WORDMARK = `<svg class="logo" viewBox="0 0 ${logo.cols} ${logo.rows}" shape-rendering="crispEdges"><path d="${dotsPath(logo.dots.filter((d) => d.char !== "."), DOT, 0)}" fill="#2c3045"/><path d="${dotsPath(logo.dots.filter((d) => d.char === "."), DOT, 0)}" fill="#b5401b"/></svg>`;
+@font-face{font-family:B;src:${font("bricolage-grotesque-latin-opsz-wght.woff2")};font-weight:200 800}
+@font-face{font-family:I;src:${font("instrument-sans-latin-wght.woff2")};font-weight:400 700}`;
 
 const OG = {
-  fr: { kicker: "Pour les restaurants du Québec", h: "Le resto qui répond à tout.", sub: "Appel manqué&nbsp;? Texto en 15&nbsp;secondes.", meta: "Hébergé au Canada · LCAP + Loi 25 · CAD" },
-  en: { kicker: "For Québec restaurants", h: "The restaurant that answers everything.", sub: "Missed call? Texted back in 15&nbsp;seconds.", meta: "Hosted in Canada · CASL + Law 25 · CAD" },
+  fr: {
+    h: "Du contenu qui donne envie de commander.",
+    sub: "Stratégie et vidéos courtes pour la restauration rapide au Québec.",
+    band: "Restos rapides du Québec. Français québécois d'abord.",
+    reply: "Parfait, on l'approuve&nbsp;!",
+    text: "Votre clip est monté&nbsp;: votre plat vedette qui sort du gril.",
+  },
+  en: {
+    h: "Content that makes people want to order.",
+    sub: "Strategy and short-form video for Québec fast-food restaurants.",
+    band: "Québec fast food. French first.",
+    reply: "Looks great, approved!",
+    text: "Your clip is edited: your signature dish coming off the grill.",
+  },
 };
 
 const ogHtml = (t) => `<!doctype html><html><head><style>${FONT_CSS}
-*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#e4e9ef url(${still}) ${STILLS.home.focus}/cover no-repeat;color:#2c3045;font-family:M;position:relative;overflow:hidden}
-.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgb(228 233 239/.96) 0%,rgb(228 233 239/.86) 40%,rgb(228 233 239/0) 66%)}
-.logo{position:absolute;left:72px;top:60px;height:30px;width:auto}
-.c{position:absolute;left:72px;top:150px;width:640px}
-.k{font-size:19px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#39405a}.k:before{content:"////// ";color:#b5401b}
-h1{margin-top:26px;font-size:68px;line-height:1.02;letter-spacing:-.05em;font-weight:500}
-p{margin-top:26px;font-size:30px;font-weight:500;color:#a8391a}
-.m{position:absolute;left:72px;bottom:56px;padding:6px 10px;font-size:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:#2c3045;color:#fff}
-</style></head><body><div class="veil"></div>${WORDMARK}
-<div class="c"><div class="k">${t.kicker}</div><h1>${t.h}</h1><p>${t.sub}</p></div>
-<div class="m">${t.meta}</div></body></html>`;
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#fff;color:#1f1411;font-family:I;position:relative;overflow:hidden}
+.logo{position:absolute;left:72px;top:56px;font:800 40px/1 B;letter-spacing:-.02em}
+.c{position:absolute;left:72px;top:140px;width:690px}
+h1{font:800 76px/.98 B;letter-spacing:-.035em}
+p{margin-top:26px;font-size:28px;color:#4d3e3a}
+.band{position:absolute;left:0;right:0;bottom:0;height:92px;background:#d3261a;color:#fff;font-size:26px;font-weight:600;display:flex;align-items:center;padding:0 72px}
+.phone{position:absolute;right:84px;top:58px;width:300px;height:520px;border-radius:40px;background:#1f1411;padding:12px;transform:rotate(3deg)}
+.screen{height:100%;border-radius:30px;background:#faf4f1;padding:26px 16px;display:flex;flex-direction:column;gap:12px}
+.b{max-width:86%;padding:12px 14px;font-size:19px;line-height:1.35;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid #ebe1dd}
+.o{align-self:flex-end;border:0;border-radius:18px 18px 6px 18px;background:#d3261a;color:#fff}
+</style></head><body><div class="logo">RestoBoom</div>
+<div class="c"><h1>${t.h}</h1><p>${t.sub}</p></div>
+<div class="phone"><div class="screen"><div class="b">${t.text}</div><div class="b o">${t.reply}</div></div></div>
+<div class="band">${t.band}</div></body></html>`;
 
-const iconHtml = (size) => `<!doctype html><html><head><style>*{margin:0}body{width:${size}px;height:${size}px;background:#06080b}svg{width:100%;height:100%;display:block}</style></head><body>${favicon}</body></html>`;
+const iconHtml = (size) => `<!doctype html><html><head><style>*{margin:0}body{width:${size}px;height:${size}px;background:#d3261a}svg{width:100%;height:100%;display:block}</style></head><body>${favicon}</body></html>`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM_PATH || undefined });
 try {
   const page = await browser.newPage();
   for (const [locale, t] of Object.entries(OG)) {

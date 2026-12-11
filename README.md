@@ -141,8 +141,14 @@ A/B variant attached. Without any endpoint configured, it shows a mailto fallbac
 
 - Vercel env (Production): `NEXT_PUBLIC_BASE_PATH=/`, `NEXT_PUBLIC_LEAD_ENDPOINT`; Preview adds `NEXT_PUBLIC_NOINDEX=1`.
   `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL` default to restoboom.com values (`lib/site.ts`).
-- DNS (GoDaddy): `A @` → Vercel's IP on both domains, `www` → CNAME; keep the Zoho mail records on restoboom.com.
+- DNS (GoDaddy): `A @` → Vercel's IP on both domains, `www` → CNAME. restoboom.com has **no MX records yet**:
+  `bonjour@restoboom.com` (form fallback, footer, Loi 25 requests) bounces until the Zoho mailbox and its MX records exist.
 - `npm run build` rebases `public/404.html` to the build's basePath (`scripts/copy-404.mjs`).
+- Security headers (`vercel.json`): nosniff, no framing, strict referrer, no camera/mic/geolocation. The CSP only sets
+  `frame-ancestors`/`object-src`/`base-uri`/`form-action`; add `connect-src` etc. only together with every endpoint in use.
+- The form retries once by itself on a network error or a 5xx (`submitLeadWithRetry`), never after a 12 s timeout.
+- `lead-backend-keepalive.yml` runs daily: keeps the free Supabase project from pausing and fails (email) if the Edge
+  Function stops validating or `diagnostic_leads` becomes readable with the publishable key.
 
 ## Launch decisions to confirm
 

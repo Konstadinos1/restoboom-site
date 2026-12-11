@@ -8,20 +8,17 @@ test.describe("home page", () => {
     await expect(page).toHaveTitle(/RestoBoom/);
     await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.getByRole("link", { name: /Obtenir mon diagnostic gratuit/ }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Parlons de votre resto/ }).first()).toBeVisible();
     await scrollThrough(page);
     await expect(page.getByRole("heading", { name: "Les questions qu'on nous pose." })).toBeVisible();
     expect(captured.errors).toEqual([]);
   });
 
-  test("A/B hero: forced variants show exactly one headline", async ({ page }) => {
-    await page.goto("./?ab_hero=a");
-    await expect(page.locator("h1 [data-ab-variant=a]")).toBeVisible();
-    await expect(page.locator("h1 [data-ab-variant=b]")).toBeHidden();
-    await page.goto("./?ab_hero=b");
-    await expect(page.locator("html")).toHaveAttribute("data-ab-hero", "b");
-    await expect(page.locator("h1 [data-ab-variant=b]")).toHaveText("Appel manqué ? Texto en 15 secondes.");
-    await expect(page.locator("h1 [data-ab-variant=a]")).toBeHidden();
+  test("every visitor sees the same headline, whatever their A/B bucket", async ({ page }) => {
+    for (const bucket of ["a", "b"]) {
+      await page.goto(`./?ab_hero=${bucket}`);
+      await expect(page.locator("h1")).toHaveText("Du contenu qui donne envie de commander.");
+    }
   });
 
   test("A/B assignment is sticky across visits", async ({ page }) => {
@@ -38,7 +35,7 @@ test.describe("home page", () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /og-en\.png$/);
     const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
     const types = blocks.flatMap((b) => [JSON.parse(b)].flat().map((x: { "@type": string }) => x["@type"]));
-    expect(types).toEqual(expect.arrayContaining(["Organization", "SoftwareApplication", "FAQPage"]));
+    expect(types).toEqual(expect.arrayContaining(["Organization", "Service", "FAQPage"]));
   });
 
   test("favicon and OG assets resolve under the basePath from nested pages", async ({ page, request }) => {
@@ -54,68 +51,52 @@ test.describe("home page", () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto("http://localhost:4173/restoboom-site/");
-    await expect(page.getByRole("heading", { name: "Tout ce qui répond, dans une seule boîte." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Du plan au rapport, on s'occupe de vos vidéos." })).toBeVisible();
     await ctx.close();
   });
 
-  test("software WebGL (no GPU) keeps the still world @desktop-only", async ({ page }) => {
-    // The suite runs WebGL on SwiftShader, which reports a major performance caveat like a GPU-less machine.
+  test("the hero's secondary button jumps to the prices on the same page", async ({ page }) => {
     await page.goto("./");
-    await expect(page.getByTestId("world")).toHaveAttribute("data-tier", "static");
-    await expect(page.locator("html")).toHaveAttribute("data-world", "static");
-  });
-
-  test("3D world mounts on desktop when forced with ?3d=on @desktop-only", async ({ page, captured }) => {
-    // Pin the tier signals so the test doesn't depend on the CI runner size (6 cores → medium tier).
-    await page.addInitScript(() => Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 6 }));
-    await page.goto("./?3d=on");
-    const world = page.getByTestId("world");
-    await expect(world).toHaveAttribute("data-tier", "medium");
-    await expect(world).toHaveAttribute("data-ready", "true", { timeout: 45_000 });
-    await expect(page.locator("html")).toHaveAttribute("data-world", "ready");
-    await expect(page.getByTestId("world-canvas")).toHaveCSS("opacity", "1");
-    expect(captured.errors).toEqual([]);
-  });
-
-  test("reduced motion keeps the still world, even when 3D is forced", async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
-    const page = await ctx.newPage();
-    await page.goto("http://localhost:4173/restoboom-site/?3d=on");
-    const world = page.getByTestId("world");
-    await expect(world).toHaveAttribute("data-tier", "static");
-    await page.waitForTimeout(3500);
-    await expect(world).toHaveAttribute("data-ready", "false");
-    await expect(page.locator("html")).toHaveAttribute("data-world", "static");
-    await ctx.close();
+    await page.getByRole("link", { name: "Voir les forfaits" }).click();
+    await expect(page).toHaveURL(/\/restoboom-site\/#tarifs$/);
+    await expect(page.getByRole("heading", { name: "Trois forfaits vidéo. Des prix clairs." })).toBeInViewport();
   });
 });
 
-test("bottom HUD stays pinned to the screen and steps aside for the footer @desktop-only", async ({ page }) => {
+test("the hero thread plays in order: missed call, text, reply, confirmation", async ({ page }) => {
+  await setConsent(page, "denied");
   await page.goto("./");
-  const hud = page.getByTestId("hud-bottom");
-  const box = await hud.boundingBox();
-  const viewport = page.viewportSize()!;
-  expect(Math.abs(box!.y + box!.height - viewport.height)).toBeLessThanOrEqual(1);
-  await expect(hud).not.toHaveClass(/is-hidden/);
-  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
-  await expect(hud).toHaveClass(/is-hidden/);
+  const phone = page.getByRole("figure", { name: "Exemple d'échange pour approuver un clip" });
+  const lines = phone.locator(".thread-step");
+  await expect(lines).toHaveCount(5);
+  await phone.scrollIntoViewIfNeeded();
+  const delays = await lines.evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).animationDelay)));
+  expect(delays).toEqual([...delays].sort((a, b) => a - b));
+  await expect(lines.last()).toHaveCSS("opacity", "1", { timeout: 5_000 });
+  await expect(phone).toContainText("Rien ne sort sans votre OK.");
+  await expect(phone.getByText("Exemple illustratif, pas un client réel")).toBeVisible();
 });
 
-test("phones skip the bottom HUD and the tagline so nothing covers the hero", async ({ page }, info) => {
-  test.skip(info.project.name !== "mobile");
+test("on a phone the thread waits below the fold until it is scrolled into view", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the phone is above the fold on desktop");
+  await setConsent(page, "denied");
   await page.goto("./");
-  await expect(page.getByTestId("hud-bottom")).toBeHidden();
-  await expect(page.locator("header").getByText("Fait au Québec")).toBeHidden();
-  await expect(page.getByRole("link", { name: "Voir la plateforme" })).toBeVisible();
+  const phone = page.locator("figure:has(.thread-step)");
+  await expect(phone).toHaveAttribute("data-waiting");
+  await page.waitForTimeout(3_500);
+  await expect(phone.locator(".thread-step").first()).toHaveCSS("opacity", "0");
+  await phone.scrollIntoViewIfNeeded();
+  await expect(phone).not.toHaveAttribute("data-waiting", /.*/);
+  await expect(phone.locator(".thread-step").last()).toHaveCSS("opacity", "1", { timeout: 5_000 });
 });
 
-test("mobile gets the light 3D tier", async ({ page, captured }, info) => {
-  test.skip(info.project.name !== "mobile");
-  await page.goto("./?3d=on");
-  const world = page.getByTestId("world");
-  await expect(world).toHaveAttribute("data-tier", "low");
-  await expect(world).toHaveAttribute("data-ready", "true", { timeout: 45_000 });
-  expect(captured.errors).toEqual([]);
+test("with reduced motion the whole thread is there from the first frame", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("http://localhost:4173/restoboom-site/");
+  const opacities = await page.locator(".thread-step").evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+  expect(opacities).toEqual(["1", "1", "1", "1", "1"]);
+  await ctx.close();
 });
 
 test("unknown routes get the branded 404", async ({ page }) => {

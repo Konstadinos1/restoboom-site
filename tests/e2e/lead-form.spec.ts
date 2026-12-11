@@ -53,12 +53,12 @@ test("invalid phone and URL get specific messages", async ({ page }) => {
   await page.check("#df-consent");
   await page.getByTestId("lead-submit").click();
   await expect(page.locator("#df-phone-err")).toHaveText("10-digit number, e.g. (514) 555-0123.");
-  await expect(page.locator("#df-website_url-err")).toHaveText("Full web address, e.g. https://yourresto.ca");
+  await expect(page.locator("#df-website_url-err")).toHaveText("Full link, e.g. https://instagram.com/yourrestaurant");
 });
 
 test("happy path: lead posts normalized data with attribution and shows success", async ({ page, captured }) => {
   await page.goto("./?utm_source=google&utm_medium=cpc&utm_campaign=laval-fall&ab_hero=b");
-  await page.getByRole("link", { name: /Obtenir mon diagnostic gratuit/ }).first().click();
+  await page.getByRole("link", { name: /Parlons de votre resto/ }).first().click();
   await expect(page).toHaveURL(/\/diagnostic\/$/);
   await page.fill("#df-name", "Julie Tremblay");
   await page.fill("#df-email", "Julie@Resto-Du-Coin.ca");
@@ -100,7 +100,7 @@ test.describe("server responses", () => {
 
 test.describe("server error", () => {
   test.use({ leadStatus: { code: 500 } });
-  test("5xx keeps the form filled and shows the fallback", async ({ page, captured }) => {
+  test("5xx twice: one automatic retry, then the form stays filled and shows the fallback", async ({ page, captured }) => {
     await page.goto("en/diagnostic/");
     await page.fill("#df-name", "Julie");
     await page.fill("#df-email", "julie@resto.ca");
@@ -109,7 +109,24 @@ test.describe("server error", () => {
     await page.getByTestId("lead-submit").click();
     await expect(page.getByTestId("lead-status")).toContainText("Something went wrong");
     await expect(page.locator("#df-name")).toHaveValue("Julie");
-    expect(captured.leads).toHaveLength(1);
+    expect(captured.leads).toHaveLength(2);
+  });
+});
+
+test.describe("transient server error", () => {
+  test.use({ leadStatus: { code: 201, sequence: [500] } });
+  test("a single 5xx (cold Edge Function) is retried and the visitor only sees the confirmation", async ({ page, captured }) => {
+    await page.goto("diagnostic/");
+    await page.fill("#df-name", "Julie");
+    await page.fill("#df-email", "julie@resto.ca");
+    await page.fill("#df-restaurant", "Resto");
+    await page.check("#df-consent");
+    await page.getByTestId("lead-submit").click();
+    await expect(page.getByTestId("lead-submit")).toContainText("Envoi");
+    await expect(page.getByTestId("lead-success")).toContainText("Merci, c'est reçu.");
+    await expect(page.getByTestId("lead-status")).toHaveCount(0);
+    expect(captured.leads).toHaveLength(2);
+    expect(captured.leads[1]).toEqual(captured.leads[0]);
   });
 });
 

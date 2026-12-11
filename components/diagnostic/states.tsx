@@ -11,10 +11,9 @@ export function SuccessPanel({ copy }: { copy: FormCopy }) {
     panel.current?.scrollIntoView({ block: "center" });
   }, []);
   return (
-    <div ref={panel} className="glass ticks p-8" role="status" aria-live="polite" data-testid="lead-success">
-      <p className="kicker">OK</p>
-      <p className="display-md mt-4">{copy.success.h}</p>
-      <p className="mt-3 text-muted">{copy.success.p}</p>
+    <div ref={panel} className="rounded-[28px] bg-ketchup p-8 text-white md:p-10" role="status" aria-live="polite" data-testid="lead-success">
+      <p className="display-lg">{copy.success.h}</p>
+      <p className="mt-4 text-[1.0625rem]">{copy.success.p}</p>
     </div>
   );
 }
@@ -25,11 +24,11 @@ export function StatusLine({ status, copy }: { status: LeadStatus; copy: FormCop
   const reason = status.kind === "failed" ? status.reason : null;
   const text = reason === "rate_limited" ? copy.failure.rate_limited : reason === "not_configured" ? copy.failure.not_configured : copy.failure.generic;
   return (
-    <p aria-live="polite" role="status" className="mt-4 min-h-6 text-sm" data-testid="lead-status">
+    <p aria-live="polite" role="status" className="mt-4 min-h-6 text-[0.9375rem]" data-testid="lead-status">
       {reason && (
-        <span className="text-ember">
+        <span className="font-semibold text-ember">
           {text}{" "}
-          <a href={mailto} className="underline underline-offset-4">
+          <a href={mailto} className="link">
             {CONTACT_EMAIL}
           </a>
         </span>

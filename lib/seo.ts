@@ -52,32 +52,22 @@ export function organizationJsonLd(locale: Locale): JsonLd {
   };
 }
 
-export type PriceTier = { name: string; monthlyCad: number; setupCad: number; description: string };
+/** Where the 2027 plan films first (Laval, Greater Montréal); the market is Québec fast food (restauration rapide). */
+const SERVICE_AREAS = ["Laval", "Montréal"] as const;
 
-export function softwareJsonLd(locale: Locale, description: string, tiers: readonly PriceTier[]): JsonLd {
+/** The marketing service, with no price or offer: packages are quote-based until the owner publishes rates. */
+export function serviceJsonLd(locale: Locale, name: string, description: string): JsonLd {
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: BRAND_NAME,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
+    "@type": "Service",
+    name,
+    serviceType: locale === "fr" ? "Stratégie marketing et production de vidéos courtes" : "Marketing strategy and short-form video production",
+    audience: { "@type": "BusinessAudience", audienceType: locale === "fr" ? "Restauration rapide : pizzerias, casse-croûtes" : "Québec fast-food restaurants: pizzerias, casse-croûtes" },
+    areaServed: SERVICE_AREAS.map((city) => ({ "@type": "City", name: city })),
+    availableLanguage: ["fr-CA", "en-CA"],
     inLanguage: locale === "fr" ? "fr-CA" : "en-CA",
     description,
-    publisher: { "@id": `${SITE_URL}/#organization` },
-    offers: tiers.map((t) => ({
-      "@type": "Offer",
-      name: t.name,
-      description: t.description,
-      price: t.monthlyCad,
-      priceCurrency: "CAD",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: t.monthlyCad,
-        priceCurrency: "CAD",
-        unitCode: "MON",
-        valueAddedTaxIncluded: false,
-      },
-    })),
+    provider: { "@id": `${SITE_URL}/#organization` },
   };
 }
 

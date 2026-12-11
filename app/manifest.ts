@@ -7,12 +7,12 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "RestoBoom",
     short_name: "RestoBoom",
-    description: "Le resto qui répond à tout — plateforme de croissance pour restaurants du Québec.",
+    description: "Stratégie et vidéos courtes pour la restauration rapide au Québec.",
     start_url: `${BASE_PATH}/`,
     scope: `${BASE_PATH}/`,
     display: "standalone",
-    background_color: "#e4e9ef",
-    theme_color: "#e4e9ef",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     lang: "fr-CA",
     icons: [
       { src: `${BASE_PATH}/icon-192.png`, sizes: "192x192", type: "image/png" },
