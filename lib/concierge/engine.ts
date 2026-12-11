@@ -28,6 +28,7 @@ const SWITCH_TO: Record<Locale, readonly string[]> = {
   fr: ["francais", "en francais", "french", "in french", "parlez francais", "parle francais"],
 };
 const GUIDE_PREFIX = "guide:";
+const NEXT_STEP_OPTIONS: readonly OptionId[] = ["services", "guide"];
 const CHAT: Mode = { kind: "chat" };
 
 export function initialState(locale: Locale): ConciergeState {
@@ -136,6 +137,18 @@ function handleText(state: ConciergeState, text: string, visitor: VisitorMessage
  * pick fixed answers, and counting them throttled ordinary visitors walking through the guided path.
  */
 export function respond(state: ConciergeState, input: VisitorInput, now: number): Turn {
+  return withNextSteps(respondOnce(state, input, now));
+}
+
+/** Every answer leaves a way forward: an answer with no buttons of its own gets "Your services" and "Where do I start?". */
+function withNextSteps(turn: Turn): Turn {
+  const last = turn.messages.at(-1);
+  if (!last || last.from !== "bot" || (last.choices && last.choices.length > 0)) return turn;
+  const choices = optionChoices(NEXT_STEP_OPTIONS, turn.state.locale);
+  return { ...turn, messages: [...turn.messages.slice(0, -1), { ...last, choices }] };
+}
+
+function respondOnce(state: ConciergeState, input: VisitorInput, now: number): Turn {
   if (input.kind === "choice") {
     const turn = respondToChoice(state, input.id);
     return { state: turn.state, messages: [{ from: "visitor", text: input.label }, ...turn.messages] };

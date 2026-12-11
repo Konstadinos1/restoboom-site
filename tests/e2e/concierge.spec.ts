@@ -20,8 +20,13 @@ async function ask(page: Page, text: string): Promise<void> {
   await page.locator("#rb-concierge-input").press("Enter");
 }
 
-async function chip(page: Page, name: string | RegExp): Promise<void> {
-  await page.getByTestId("concierge-choices").getByRole("button", { name }).click();
+/** French labels use no-break spaces before « ? » and « : », so match any kind of space. */
+function label(name: string): RegExp {
+  return new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[\\s\\u00a0]")}$`);
+}
+
+async function chip(page: Page, name: string): Promise<void> {
+  await page.getByTestId("concierge-choices").getByRole("button", { name: label(name) }).click();
 }
 
 function overlaps(a: { x: number; y: number; width: number; height: number }, b: { x: number; y: number; width: number; height: number }): boolean {

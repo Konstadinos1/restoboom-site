@@ -15,7 +15,9 @@ async function ask(page: Page, text: string): Promise<void> {
 }
 
 async function chip(page: Page, name: string): Promise<void> {
-  await page.getByTestId("concierge-choices").getByRole("button", { name }).click();
+  // French labels use no-break spaces before « ? » and « : », so match any kind of space.
+  const pattern = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[\\s\\u00a0]")}$`);
+  await page.getByTestId("concierge-choices").getByRole("button", { name: pattern }).click();
   await page.waitForTimeout(700);
 }
 

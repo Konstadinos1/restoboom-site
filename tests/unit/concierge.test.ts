@@ -212,6 +212,24 @@ describe("fictional demos stay separate from the concierge", () => {
   });
 });
 
+describe("no dead ends", () => {
+  it("every answer offers at least one next button", () => {
+    let state = initialState("fr");
+    const inputs: VisitorInput[] = [
+      { kind: "text", text: "Combien ça coûte ?" },
+      { kind: "choice", id: "svc-ai", label: "IA" },
+      { kind: "text", text: "quelle est la capitale du Pérou" },
+      { kind: "text", text: "mon courriel: a@b.ca" },
+      { kind: "choice", id: "human", label: "humain" },
+    ];
+    for (const input of inputs) {
+      const turn = respond(state, input, T0);
+      expect(lastBot(turn.messages).choices?.length, JSON.stringify(input)).toBeGreaterThan(0);
+      state = turn.state;
+    }
+  });
+});
+
 describe("privacy and bad input", () => {
   it("refuses contact details, masks them in the log and keeps nothing", () => {
     const turn = ask(initialState("fr"), "Rappelez-moi au 514 555-0123 ou julie@resto.ca");

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { greeting, initialState, respond, switchLocale, type BotMessage, type ChatMessage, type Choice, type ConciergeState, type VisitorInput } from "@/lib/concierge/engine";
+import { frenchNonBreakingSpaces } from "@/lib/content";
 import { MAX_MESSAGE_LENGTH } from "@/lib/concierge/text";
 import { CONCIERGE_UI, type ConciergeCopy } from "@/lib/concierge/ui";
 import { ROUTES } from "../home/shared";
@@ -33,7 +34,7 @@ function Bubble({ message, t, locale }: { message: ChatMessage; t: ConciergeCopy
     <li className={mine ? "concierge-msg concierge-msg-visitor" : "concierge-msg concierge-msg-bot"} data-from={message.from}>
       <span className="sr-only">{mine ? t.you : t.assistant} : </span>
       {!mine && bot.demo && <span className="concierge-demo-badge">{t.demoBadge}</span>}
-      <p>{message.text}</p>
+      <p>{mine || locale !== "fr" ? message.text : frenchNonBreakingSpaces(message.text)}</p>
       {!mine && bot.formLink && (
         <Link href={ROUTES[locale].diagnostic} className="btn btn-primary concierge-form-link" data-track="cta_click" data-track-label="concierge_form">
           {t.formLink}
@@ -43,12 +44,12 @@ function Bubble({ message, t, locale }: { message: ChatMessage; t: ConciergeCopy
   );
 }
 
-function Choices({ choices, onPick }: { choices: readonly Choice[]; onPick: (c: Choice) => void }) {
+function Choices({ choices, onPick, locale }: { choices: readonly Choice[]; onPick: (c: Choice) => void; locale: Locale }) {
   return (
     <div className="concierge-choices" data-testid="concierge-choices">
       {choices.map((c) => (
         <button key={c.id} type="button" className="concierge-chip" onClick={() => onPick(c)}>
-          {c.label}
+          {locale === "fr" ? frenchNonBreakingSpaces(c.label) : c.label}
         </button>
       ))}
     </div>
@@ -119,7 +120,7 @@ export default function ConciergePanel({ routeLocale, open, onClose }: Concierge
           ))}
         </ol>
       </div>
-      {last.from === "bot" && last.choices && last.choices.length > 0 && <Choices choices={last.choices} onPick={pick} />}
+      {last.from === "bot" && last.choices && last.choices.length > 0 && <Choices choices={last.choices} onPick={pick} locale={state.locale} />}
       <Composer t={t} onSend={(text) => send({ kind: "text", text })} inputRef={input} />
       <p id="rb-concierge-privacy" className="concierge-privacy">{t.privacy}</p>
     </section>
