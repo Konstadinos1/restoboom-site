@@ -22,7 +22,7 @@ test("the privacy policy names the person in charge of personal information (Law
 
 /** The texting-platform pitch and its prices, retired on Dec 10, 2026 (copy deck v3.0). */
 const RETIRED_PITCH = /texto|\bSMS\b|appel manqué|missed call|15 secondes|15 seconds|LCAP|CASL|diagnostic gratuit|free diagnostic|\b149\b|\b449\b|1[\s  ,]?299|réception automatisée|front desk/i;
-const MARKETING_PAGES = ["./", "en/", "tarifs/", "en/pricing/", "diagnostic/", "en/diagnostic/"];
+const MARKETING_PAGES = ["./", "en/", "tarifs/", "en/pricing/", "diagnostic/", "en/diagnostic/", "confidentialite/", "en/privacy/", "conditions/", "en/terms/"];
 
 for (const path of MARKETING_PAGES) {
   test(`${path} carries no retired pitch, in the page or in its metadata`, async ({ page }) => {

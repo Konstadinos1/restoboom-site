@@ -30,9 +30,10 @@ describe("forcedVariant", () => {
 });
 
 /** Executes the inline boot script against a fake DOM, the way the browser does pre-paint. */
-function runBoot(search: string, storedId?: string) {
+function runBoot(search: string, storedId?: string, consent: "granted" | "denied" | null = "granted") {
   const attrs: Record<string, string> = {};
   const store = new Map<string, string>(storedId ? [["rb_ab_vid", storedId]] : []);
+  if (consent) store.set("rb_consent", consent);
   runInNewContext(experimentBootScript(), {
     document: { documentElement: { setAttribute: (k: string, v: string) => (attrs[k] = v) } },
     location: { search },
@@ -55,6 +56,18 @@ describe("experimentBootScript", () => {
     const { store, attrs } = runBoot("");
     expect(store.get("rb_ab_vid")).toBeTruthy();
     expect(["a", "b"]).toContain(attrs["data-ab-hero"]);
+  });
+
+  it("stores nothing and shows the control variant before consent (Law 25)", () => {
+    for (const consent of [null, "denied"] as const) {
+      const { store, attrs } = runBoot("", undefined, consent);
+      expect(store.has("rb_ab_vid")).toBe(false);
+      expect(attrs["data-ab-hero"]).toBe("a");
+    }
+  });
+
+  it("ignores a visitor id left from before a decline", () => {
+    expect(runBoot("", "zzz-999", "denied").attrs["data-ab-hero"]).toBe("a");
   });
 
   it("applies the URL override", () => {

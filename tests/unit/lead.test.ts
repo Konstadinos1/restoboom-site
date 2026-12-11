@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { captureUtm, formatNanpPhone, leadFieldErrors, leadSchema, normalizeNanpPhone, parseUtm } from "@/lib/lead";
+import { captureUtm, forgetUtm, formatNanpPhone, leadFieldErrors, leadSchema, normalizeNanpPhone, parseUtm } from "@/lib/lead";
 
 const valid = { name: "Julie Tremblay", email: "Julie@Resto.ca", restaurant: "Resto du Coin", locale: "fr" as const, consent: true as const };
 
@@ -100,7 +100,16 @@ describe("UTM attribution", () => {
     expect(captureUtm(s, "")).toEqual({ utm_campaign: "laval-fall" });
   });
 
+  it("without consent keeps the params in memory only, never in storage (Law 25)", () => {
+    forgetUtm();
+    const s = memoryStorage();
+    expect(captureUtm(null, "?utm_source=google")).toEqual({ utm_source: "google" });
+    expect(captureUtm(s, "")).toEqual({ utm_source: "google" });
+    expect(s.getItem("rb_utm")).toBeNull();
+  });
+
   it("survives corrupted storage", () => {
+    forgetUtm();
     const s = memoryStorage();
     s.setItem("rb_utm", "{not json");
     expect(captureUtm(s, "")).toEqual({});

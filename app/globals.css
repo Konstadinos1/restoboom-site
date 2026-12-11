@@ -392,7 +392,7 @@ details[open] .faq-icon {
 .concierge-launcher {
   position: fixed;
   right: 1rem;
-  bottom: calc(1rem + env(safe-area-inset-bottom));
+  bottom: calc(1rem + env(safe-area-inset-bottom) + var(--consent-offset, 0px));
   z-index: 40;
   display: inline-flex;
   align-items: center;
@@ -421,7 +421,7 @@ details[open] .faq-icon {
 @media (min-width: 768px) {
   .concierge-launcher {
     right: 1.5rem;
-    bottom: 1.5rem;
+    bottom: calc(1.5rem + var(--consent-offset, 0px));
     padding-inline: 1.15rem;
   }
 }
@@ -429,9 +429,9 @@ details[open] .faq-icon {
 .concierge-panel {
   position: fixed;
   inset-inline: 0.5rem;
-  bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  bottom: calc(0.5rem + env(safe-area-inset-bottom) + var(--consent-offset, 0px));
   z-index: 40;
-  max-height: min(85dvh, 40rem);
+  max-height: min(85dvh - var(--consent-offset, 0px), 40rem);
   border: 2px solid var(--color-ink);
   border-radius: 1.5rem;
   background: #fff;
@@ -446,7 +446,7 @@ details[open] .faq-icon {
 @media (min-width: 768px) {
   .concierge-panel {
     inset-inline: auto 1.5rem;
-    bottom: 1.5rem;
+    bottom: calc(1.5rem + var(--consent-offset, 0px));
     width: 24rem;
     height: min(38rem, calc(100dvh - 3rem));
     max-height: none;
@@ -600,4 +600,10 @@ details[open] .faq-icon {
   font-size: 0.75rem;
   line-height: 1.4;
   color: var(--color-muted);
+}
+
+/* ---------- Consent bar (Law 25) ---------- */
+/* While the bar is open, the page gets room under its last line so nothing ends up hidden behind it. */
+body {
+  padding-bottom: var(--consent-offset, 0px);
 }

@@ -14,35 +14,35 @@ export const metadata: Metadata = pageMetadata({
 const SECTIONS: LegalSection[] = [
   {
     h: "1. Objet",
-    body: "Les présentes conditions régissent l'utilisation du site restoboom.com et du service RestoBoom : plateforme de croissance pour restaurants (réception, avis, relances, habitués).",
+    body: "Les présentes conditions régissent l'utilisation du site restoboom.com et du service RestoBoom : stratégie marketing, tournage sur place et montage de vidéos courtes pour la restauration rapide au Québec.",
   },
   {
     h: "2. Le service",
-    body: "RestoBoom répond aux clients par texto, courriel, Messenger, Instagram et clavardage, demande les avis après commande, suggère des réponses et des relances, et tient les fiches clients. Les ébauches d'avis et de relances ne partent qu'après votre approbation. La réception automatisée se présente comme automatisée.",
+    body: "Selon le forfait choisi, RestoBoom prépare un brief de stratégie, filme sur place et livre des clips verticaux sous-titrés, avec un plan de sortie ou un bilan. Les livrables, le nombre de révisions, les droits sur les images et les délais sont écrits dans votre entente avant le premier tournage. Aucun clip ne sort sans votre approbation. La publication, la gestion de communauté et la publicité payante ne sont pas incluses, sauf entente distincte.",
   },
   {
     h: "3. Tarifs et facturation",
-    body: "Facturation mensuelle en dollars canadiens. TPS et TVQ en sus. Frais d'installation ponctuels selon le tarif choisi. Textos inclus par palier ; surplus facturés au segment.",
+    body: "Prix en dollars canadiens, TPS et TVQ en sus. Les forfaits mensuels sont facturés chaque mois ; le forfait Lancement est facturé une fois. Hors de Laval et du Grand Montréal, les déplacements sont en sus. Les modalités de paiement sont précisées dans votre entente. Votre budget publicitaire, s'il y en a un, reste séparé de nos honoraires.",
   },
   {
-    h: "4. Résiliation",
-    body: `L'abonnement est mensuel, sans durée minimale. Vous pouvez le résilier en tout temps en écrivant à ${CONTACT_EMAIL} : la résiliation prend effet à la fin du mois de facturation en cours, et rien n'est facturé ensuite. Le mois entamé n'est pas remboursé au prorata. Les frais d'installation couvrent un travail déjà fait et ne sont pas remboursables. Avant la fermeture du compte, vous pouvez exporter vos données.`,
+    h: "4. Durée et résiliation",
+    body: `La durée et les conditions de résiliation d'un forfait mensuel sont écrites dans votre entente, avant le premier tournage. Pour résilier, écrivez à ${CONTACT_EMAIL}. Un tournage déjà fait ou des clips déjà livrés restent dus.`,
   },
   {
-    h: "5. Consentements",
-    body: "Vous êtes responsable d'obtenir le consentement requis pour contacter vos clients (LCAP). Le service vérifie et trace le consentement avant chaque envoi et respecte immédiatement STOP et ARRET.",
+    h: "5. Tournage et personnes filmées",
+    body: "Avant chaque tournage, on confirme par écrit avec vous qui apparaît à l'écran, la musique et l'usage prévu des images. Vous êtes responsable d'informer vos employés et clients présents, et d'obtenir l'accord des personnes que vous souhaitez voir à l'écran. On ne filme personne qui refuse de l'être.",
   },
   {
-    h: "6. Vos données",
-    body: "Vos données et celles de vos clients restent les vôtres. Hébergement au Canada. Droits d'accès, de rectification et de suppression intégrés au produit (Loi 25).",
+    h: "6. Vos contenus et les droits",
+    body: "Vous garantissez avoir le droit d'utiliser les marques, logos, menus et autres contenus que vous nous fournissez. Les droits d'utilisation des clips livrés et des images de tournage sont précisés dans votre entente.",
   },
   {
     h: "7. Utilisation acceptable",
-    body: "Pas d'envoi sans consentement, pas de contenus illégaux, pas de contournement des heures de paix ou des désabonnements.",
+    body: "Pas de contenus illégaux, trompeurs ou qui portent atteinte aux droits d'autrui. On peut refuser de filmer ou de livrer un contenu qui ne respecte pas cette règle.",
   },
   {
     h: "8. Responsabilité",
-    body: "Le service est fourni avec diligence, sans garantie de résultats commerciaux (commandes, avis, revenus). Rien ici ne limite ce qui ne peut l'être par la loi.",
+    body: "Le service est fourni avec diligence, sans garantie de résultats commerciaux (vues, commandes, revenus). Rien ici ne limite ce qui ne peut l'être par la loi.",
   },
   {
     h: "9. Droit applicable",
@@ -50,10 +50,10 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "10. Contact",
-    body: `RestoBoom, entreprise individuelle de Konstadinos Aivaliotis, Laval (Québec), Canada — ${CONTACT_EMAIL}. Dernière mise à jour : 01/12/2026.`,
+    body: `RestoBoom, entreprise individuelle de Konstadinos Aivaliotis, Laval (Québec), Canada — ${CONTACT_EMAIL}. Dernière mise à jour : 11/12/2026.`,
   },
 ];
 
 export default function ConditionsPage() {
-  return <LegalDocument title="Conditions d'utilisation." titleId="terms-h1" draftNote="Version en langage clair, en attente de révision juridique." sections={SECTIONS} />;
+  return <LegalDocument title="Conditions d'utilisation." titleId="terms-h1" sections={SECTIONS} />;
 }

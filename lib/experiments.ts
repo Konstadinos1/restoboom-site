@@ -4,6 +4,9 @@
  * The variant is picked before first paint by an inline script (see
  * `experimentBootScript`) and written to <html data-ab-*>, so CSS can show the
  * right copy with zero layout shift and no hydration mismatch.
+ *
+ * Law 25: nothing is stored before consent. Until the visitor accepts, no visitor id is
+ * written or read and everyone sees the first (control) variant, unless a URL forces one.
  */
 export type Experiment = { id: string; variants: readonly string[] };
 
@@ -11,6 +14,8 @@ export const HERO_EXPERIMENT = { id: "hero", variants: ["a", "b"] } as const sat
 export const EXPERIMENTS: readonly Experiment[] = [HERO_EXPERIMENT];
 
 const STORAGE_PREFIX = "rb_ab_";
+/** localStorage key of the A/B visitor id; written only after consent, erased on decline. */
+export const VISITOR_ID_KEY = `${STORAGE_PREFIX}vid`;
 /** FNV-1a 32-bit — stable, dependency-free hashing for bucketing. */
 const FNV_OFFSET = 0x811c9dc5;
 const FNV_PRIME = 0x01000193;
@@ -51,5 +56,5 @@ function capitalize(s: string): string {
  */
 export function experimentBootScript(experiments: readonly Experiment[] = EXPERIMENTS): string {
   const config = JSON.stringify(experiments.map((e) => ({ id: e.id, v: e.variants })));
-  return `(function(){try{var E=${config},d=document.documentElement,q=new URLSearchParams(location.search),s=localStorage,k="${STORAGE_PREFIX}vid",id=s.getItem(k);if(!id){id=Math.random().toString(36).slice(2)+Date.now().toString(36);s.setItem(k,id)}function h(t){var x=${FNV_OFFSET};for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,${FNV_PRIME})>>>0}return x>>>0}E.forEach(function(e){var f=q.get("ab_"+e.id),v=f&&e.v.indexOf(f)>-1?f:e.v[h(e.id+":"+id)%e.v.length];d.setAttribute("data-ab-"+e.id,v)})}catch(_){}})();`;
+  return `(function(){try{var E=${config},d=document.documentElement,q=new URLSearchParams(location.search),s=localStorage,k="${STORAGE_PREFIX}vid",id=null;if(s.getItem("rb_consent")==="granted"){id=s.getItem(k);if(!id){id=Math.random().toString(36).slice(2)+Date.now().toString(36);s.setItem(k,id)}}function h(t){var x=${FNV_OFFSET};for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,${FNV_PRIME})>>>0}return x>>>0}E.forEach(function(e){var f=q.get("ab_"+e.id),v=f&&e.v.indexOf(f)>-1?f:id?e.v[h(e.id+":"+id)%e.v.length]:e.v[0];d.setAttribute("data-ab-"+e.id,v)})}catch(_){}})();`;
 }
