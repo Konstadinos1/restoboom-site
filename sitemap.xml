@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://restoboom.com/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://restoboom.com/en/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://restoboom.com/tarifs/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/tarifs/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/pricing/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/tarifs/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://restoboom.com/en/pricing/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/tarifs/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/pricing/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/tarifs/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://restoboom.com/diagnostic/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/diagnostic/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/diagnostic/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/diagnostic/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://restoboom.com/en/diagnostic/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/diagnostic/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/diagnostic/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/diagnostic/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://restoboom.com/confidentialite/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/confidentialite/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/privacy/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/confidentialite/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://restoboom.com/en/privacy/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/confidentialite/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/privacy/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/confidentialite/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://restoboom.com/conditions/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/conditions/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/terms/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/conditions/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://restoboom.com/en/terms/</loc>
+<xhtml:link rel="alternate" hreflang="fr-CA" href="https://restoboom.com/conditions/" />
+<xhtml:link rel="alternate" hreflang="en-CA" href="https://restoboom.com/en/terms/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://restoboom.com/conditions/" />
+<lastmod>2026-12-11T20:38:47.241Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.3</priority>
+</url>
+</urlset>
