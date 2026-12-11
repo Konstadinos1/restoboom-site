@@ -50,7 +50,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "10. Contact",
-    body: `RestoBoom, entreprise individuelle de Konstadinos Aivaliotis, Laval (Québec), Canada — ${CONTACT_EMAIL}. Dernière mise à jour : 11/12/2026.`,
+    body: `RestoBoom Inc., société constituée au Canada et établie à Laval (Québec). Pour nous joindre : ${CONTACT_EMAIL}. Dernière mise à jour : 11/12/2026.`,
   },
 ];
 
