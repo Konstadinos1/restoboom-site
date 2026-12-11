@@ -27,16 +27,16 @@ function useConversation(routeLocale: Locale) {
   };
 }
 
-function Bubble({ message, t, locale }: { message: ChatMessage; t: ConciergeCopy; locale: Locale }) {
+function Bubble({ message, t, locale, onNavigate }: { message: ChatMessage; t: ConciergeCopy; locale: Locale; onNavigate: () => void }) {
   const mine = message.from === "visitor";
   const bot = message as BotMessage;
   return (
     <li className={mine ? "concierge-msg concierge-msg-visitor" : "concierge-msg concierge-msg-bot"} data-from={message.from}>
-      <span className="sr-only">{mine ? t.you : t.assistant} : </span>
+      <span className="sr-only">{`${mine ? t.you : t.assistant}${locale === "fr" ? "\u00a0:" : ":"} `}</span>
       {!mine && bot.demo && <span className="concierge-demo-badge">{t.demoBadge}</span>}
       <p>{mine || locale !== "fr" ? message.text : frenchNonBreakingSpaces(message.text)}</p>
       {!mine && bot.formLink && (
-        <Link href={ROUTES[locale].diagnostic} className="btn btn-primary concierge-form-link" data-track="cta_click" data-track-label="concierge_form">
+        <Link href={ROUTES[locale].diagnostic} className="btn btn-primary concierge-form-link" onClick={onNavigate} data-track="cta_click" data-track-label="concierge_form">
           {t.formLink}
         </Link>
       )}
@@ -116,7 +116,7 @@ export default function ConciergePanel({ routeLocale, open, onClose }: Concierge
       <div ref={log} role="log" aria-live="polite" aria-relevant="additions" aria-label={t.logLabel} tabIndex={0} className="concierge-log" data-testid="concierge-log">
         <ol className="concierge-thread">
           {messages.map((m, i) => (
-            <Bubble key={i} message={m} t={t} locale={state.locale} />
+            <Bubble key={i} message={m} t={t} locale={state.locale} onNavigate={onClose} />
           ))}
         </ol>
       </div>

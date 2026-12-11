@@ -185,6 +185,15 @@ test("open panel has no serious accessibility violations", async ({ page }) => {
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 });
 
+test("on the form page itself, the form link closes the panel so the form is visible", async ({ page }) => {
+  await page.goto("en/diagnostic/");
+  await openConcierge(page);
+  await page.getByTestId("concierge-choices").getByRole("button", { name: "Talk to someone" }).click();
+  await lastBot(page).getByRole("link", { name: "Fill in the form" }).click();
+  await expect(panel(page)).toBeHidden();
+  await expect(page.locator("#df-name")).toBeVisible();
+});
+
 test("keyboard only: Tab reaches the button, Enter opens it, chips and links are reachable", async ({ page }) => {
   await page.goto("en/");
   await page.getByTestId("concierge-launcher").focus();
