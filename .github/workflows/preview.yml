@@ -6,6 +6,11 @@ name: PR preview
 # point to production, so they never compete with the live site in search.
 # Note: a deploy from main (deploy.yml) republishes gh-pages from scratch, which also
 # clears previews; an open PR gets its preview back on its next push.
+#
+# Each PR's jobs queue in their own concurrency group, never in deploy.yml's: GitHub keeps
+# one pending job per group and cancels the older one, so a shared group let two preview
+# jobs cancel the deploy of main waiting between them. Writers to gh-pages can therefore
+# race; scripts/preview-pages.sh rebuilds its change on the current tip and retries.
 on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
@@ -19,9 +24,8 @@ jobs:
     if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Shared with deploy.yml: one writer to gh-pages at a time.
     concurrency:
-      group: deploy-pages
+      group: pages-preview-${{ github.event.number }}
       cancel-in-progress: false
     environment:
       name: preview-pr-${{ github.event.number }}
@@ -40,14 +44,12 @@ jobs:
           NEXT_PUBLIC_NOINDEX: "1"
           # The website concierge (Phase 1) is reviewed in PR previews only; production builds leave it off.
           NEXT_PUBLIC_CONCIERGE: "on"
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./out
-          publish_branch: gh-pages
-          destination_dir: preview/pr-${{ github.event.number }}
-          keep_files: true
-          commit_message: "preview: PR #${{ github.event.number }} at ${{ github.event.pull_request.head.sha }}"
+      - name: Publish to gh-pages
+        env:
+          PR_NUMBER: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          bash scripts/preview-pages.sh publish "$PR_NUMBER" out "preview: PR #$PR_NUMBER at $HEAD_SHA"
       - name: Preview link
         env:
           PREVIEW_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/preview/pr-${{ github.event.number }}/
@@ -59,23 +61,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:
-      group: deploy-pages
+      group: pages-preview-${{ github.event.number }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: gh-pages
+          # The script comes from the default branch: a closed PR's merge ref may be gone.
+          ref: ${{ github.event.repository.default_branch }}
       - name: Remove this PR's preview
         env:
-          PREVIEW_DIR: preview/pr-${{ github.event.number }}
           PR_NUMBER: ${{ github.event.number }}
         run: |
-          if [ ! -d "$PREVIEW_DIR" ]; then
-            echo "No preview to remove (a deploy from main already cleared it)."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -r -q "$PREVIEW_DIR"
-          git commit -m "preview: remove PR #$PR_NUMBER"
-          git push origin gh-pages
+          bash scripts/preview-pages.sh remove "$PR_NUMBER" "preview: remove PR #$PR_NUMBER"
