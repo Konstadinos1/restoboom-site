@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/copy-404.mjs",
-    "build:e2e": "NEXT_PUBLIC_LEAD_ENDPOINT=https://lead.e2e.invalid/functions/v1/diagnostic-lead NEXT_PUBLIC_ANALYTICS_ENDPOINT=https://stats.e2e.invalid/api/event NEXT_PUBLIC_ANALYTICS_DOMAIN=restoboom.ca npm run build",
+    "build:e2e": "NEXT_PUBLIC_CONCIERGE=on NEXT_PUBLIC_LEAD_ENDPOINT=https://lead.e2e.invalid/functions/v1/diagnostic-lead NEXT_PUBLIC_ANALYTICS_ENDPOINT=https://stats.e2e.invalid/api/event NEXT_PUBLIC_ANALYTICS_DOMAIN=restoboom.ca npm run build",
     "serve": "node scripts/serve-out.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "lighthouse": "lhci autorun --config=lighthouserc.cjs",
     "linkcheck": "node scripts/check-links.mjs",
+    "check:concierge-off": "node scripts/check-concierge-off.mjs",
     "images": "node scripts/generate-images.mjs",
     "not-found": "node scripts/generate-404.mjs",
     "check": "npm run typecheck && npm run test && npm run build:e2e && npm run test:e2e && npm run linkcheck",
