@@ -50,7 +50,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "10. Contact",
-    body: `RestoBoom, a sole proprietorship of Konstadinos Aivaliotis, Laval, Québec, Canada — ${CONTACT_EMAIL}. Last updated: 11/12/2026.`,
+    body: `RestoBoom Inc., a Canadian corporation based in Laval, Québec. Contact: ${CONTACT_EMAIL}. Last updated: 11/12/2026.`,
   },
 ];
 
