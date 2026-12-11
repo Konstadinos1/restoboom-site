@@ -14,7 +14,7 @@ import { checkRateLimit } from "./rateLimit";
 import { clampMessage, containsContactDetails, hasKeyword, maskContactDetails, normalizeForMatching } from "./text";
 
 export type Choice = { id: string; label: string };
-export type BotMessage = { from: "bot"; text: string; choices?: readonly Choice[]; formLink?: boolean; demo?: DemoId };
+export type BotMessage = { from: "bot"; text: string; choices?: readonly Choice[]; formLink?: boolean; pricingLink?: boolean; demo?: DemoId };
 export type VisitorMessage = { from: "visitor"; text: string };
 export type ChatMessage = BotMessage | VisitorMessage;
 
@@ -81,7 +81,7 @@ function answerGuide(state: ConciergeState, answers: GuideAnswers, choiceId: str
   const next = { ...answers, [step]: value };
   const nextStep = nextGuideStep(next);
   if (nextStep) return { state: { ...state, mode: { kind: "guide", answers: next } }, messages: [guideQuestion(nextStep, state.locale)] };
-  const done = bot(guideRecommendation(next, state.locale), { formLink: true, choices: optionChoices(["restart"], state.locale) });
+  const done = bot(guideRecommendation(next, state.locale), { formLink: true, pricingLink: next.goal === "video", choices: optionChoices(["restart"], state.locale) });
   return { state: { ...state, mode: CHAT }, messages: [done] };
 }
 
@@ -100,7 +100,7 @@ function respondToChoice(state: ConciergeState, id: string): Turn {
   if (id.startsWith(GUIDE_PREFIX) && state.mode.kind === "guide") return answerGuide(state, state.mode.answers, id);
   switch (id) {
     case "services": return chatReply(state, bot(SERVICES_OVERVIEW[locale], { choices: optionChoices(["svc-growth", "svc-ai", "svc-software"], locale) }));
-    case "svc-growth": case "svc-ai": case "svc-software": return chatReply(state, bot(SERVICE_ANSWERS[id][locale], { formLink: true }));
+    case "svc-growth": case "svc-ai": case "svc-software": return chatReply(state, bot(SERVICE_ANSWERS[id][locale], { formLink: true, pricingLink: id === "svc-growth" }));
     case "guide": return { state: { ...state, mode: { kind: "guide", answers: {} } }, messages: [guideQuestion("type", locale)] };
     case "demos": return chatReply(state, bot(DEMO_MENU[locale], { choices: optionChoices(["demo-pizzeria", "demo-franchise"], locale) }));
     case "demo-pizzeria": return startDemo(state, "pizzeria");
@@ -117,7 +117,7 @@ function respondToText(state: ConciergeState, text: string): BotMessage {
   if (mode.kind === "demo") return bot(demoReply(mode.demo, text, locale), { demo: mode.demo, choices: optionChoices(["demo-exit"], locale) });
   const intent = matchIntent(text);
   if (!intent) return bot(UNKNOWN[locale], { formLink: true, choices: optionChoices(["services", "human"], locale) });
-  return bot(intent.answer[locale], { formLink: intent.formLink, choices: intent.options ? optionChoices(intent.options, locale) : undefined });
+  return bot(intent.answer[locale], { formLink: intent.formLink, pricingLink: intent.pricingLink, choices: intent.options ? optionChoices(intent.options, locale) : undefined });
 }
 
 function handleText(state: ConciergeState, text: string, visitor: VisitorMessage): Turn {

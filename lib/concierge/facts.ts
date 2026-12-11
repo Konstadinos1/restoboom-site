@@ -1,7 +1,7 @@
 /**
  * The concierge's approved fact sheet. Every answer restates site copy that the copy deck's claim register already
  * covers (docs/copy-deck.md), or says plainly that something is not offered or not known. Rules, from the owner's
- * Dec 11 2026 brief: no prices (by quote only), no voice AI, never say Messenger or any other channel is live, no
+ * Dec 11 2026 brief: no prices typed in the chat (the owner chose, Dec 11, to point to the Forfaits page), no voice AI, never say Messenger or any other channel is live, no
  * promises of integrations, ROI, availability or dates. "Managed Restaurant AI" and "Custom Software & Integrations"
  * are not approved offers yet, so they are described as exploratory inquiries only.
  */
@@ -28,6 +28,8 @@ export type Intent = {
   keywords: readonly string[];
   answer: Bilingual;
   formLink?: boolean;
+  /** Adds a "See the packages" button to the pricing page: prices live there, never in the chat. */
+  pricingLink?: boolean;
   options?: readonly OptionId[];
 };
 
@@ -54,8 +56,8 @@ export const GREETING: Bilingual = {
 
 export const SERVICE_ANSWERS: Record<"svc-growth" | "svc-ai" | "svc-software", Bilingual> = {
   "svc-growth": {
-    fr: "Croissance de resto (offert) : on définit votre public, vos plats vedettes et l'objectif, on vient filmer chez vous à l'heure qui dérange le moins le service, puis on monte des clips verticaux sous-titrés, en français québécois d'abord. Rien ne sort sans votre OK. Le prix se fait sur soumission.",
-    en: "Restaurant growth (offered): we define your audience, your signature items and the goal, film at your shop at the time that least disrupts service, then edit captioned vertical clips, Québec French first. Nothing goes out without your OK. Pricing is by quote.",
+    fr: "Croissance de resto (offert) : on définit votre public, vos plats vedettes et l'objectif, on vient filmer chez vous à l'heure qui dérange le moins le service, puis on monte des clips verticaux sous-titrés, en français québécois d'abord. Rien ne sort sans votre OK. Les prix sont sur la page Forfaits.",
+    en: "Restaurant growth (offered): we define your audience, your signature items and the goal, film at your shop at the time that least disrupts service, then edit captioned vertical clips, Québec French first. Nothing goes out without your OK. Prices are on the Packages page.",
   },
   "svc-ai": {
     fr: "IA gérée pour restos (exploratoire) : ce n'est pas une offre en service présentement. Si vous avez une idée, décrivez-la dans le formulaire et on vous dira franchement si on peut aider. Je ne peux rien promettre d'avance.",
@@ -123,10 +125,11 @@ export const INTENTS: readonly Intent[] = [
     id: "price",
     keywords: ["prix", "cout", "coute", "combien", "tarif", "tarifs", "forfait", "forfaits", "budget", "soumission", "price", "prices", "pricing", "cost", "how much", "quote", "package", "packages", "rabais", "discount"],
     answer: {
-      fr: "Je ne donne pas de prix ici : chaque mandat se fait sur soumission, selon votre resto et ce qu'il faut tourner. Décrivez votre projet dans le formulaire et l'équipe vous répond.",
-      en: "I don't give prices here: every job is quoted, based on your restaurant and what needs filming. Describe your project in the form and the team will write back.",
+      fr: "Nos prix sont sur la page Forfaits : trois forfaits vidéo par mois et un forfait Lancement, taxes en sus. Plusieurs adresses ou un besoin particulier : sur soumission, par le formulaire.",
+      en: "Our prices are on the Packages page: three monthly video plans and a one-time Launch package, plus tax. Several locations or a special request: quoted through the form.",
     },
     formLink: true,
+    pricingLink: true,
   },
   {
     id: "guarantee",
@@ -189,7 +192,7 @@ export const INTENTS: readonly Intent[] = [
   },
   {
     id: "who",
-    keywords: ["restoboom", "qui etes vous", "c est quoi", "que faites vous", "pizzeria", "casse croute", "restauration rapide", "who are you", "what do you do", "fast food", "restaurant"],
+    keywords: ["restoboom", "qui etes vous", "c est quoi restoboom", "que faites vous", "pizzeria", "casse croute", "restauration rapide", "who are you", "what do you do", "fast food", "restaurant"],
     answer: {
       fr: "RestoBoom aide les restos rapides du Québec, des pizzerias aux casse-croûtes, avec de la stratégie marketing, du tournage sur place et le montage de vidéos courtes.",
       en: "RestoBoom helps Québec fast-food restaurants, from pizzerias to casse-croûtes, with marketing strategy, on-site filming and short-form video editing.",

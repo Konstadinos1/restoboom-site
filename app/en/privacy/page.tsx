@@ -39,7 +39,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "8. Cookies",
-    body: "This marketing site uses no cookies and no advertising trackers, and sells no data. Only with your consent, cookieless audience measurement counts visits and clicks without identifying you; you can change your mind anytime from the footer. Your browser's local storage keeps your choice and which page version you saw (A/B test).",
+    body: "This marketing site uses no cookies and no advertising trackers, and sells no data. Only with your consent, cookieless audience measurement counts visits and clicks without identifying you; you can change your mind anytime from the footer. Your browser's local storage keeps your choice and which page version you saw (A/B test). The site assistant (the “Questions?” button) answers automatically, from prepared answers, right in your browser: your messages aren't sent to us and aren't saved. Don't type your contact details there.",
   },
   { h: "9. Changes", body: "Any change will be published here, with its date." },
   {

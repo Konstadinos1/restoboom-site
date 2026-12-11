@@ -69,14 +69,15 @@ test("the three service lines: one offered, two exploratory, no prices", async (
   await openConcierge(page);
   await chip(page, "Vos services");
   await chip(page, "Croissance de resto");
-  await expect(lastBot(page)).toContainText("Le prix se fait sur soumission");
+  await expect(lastBot(page)).toContainText("Les prix sont sur la page Forfaits");
+  await expect(lastBot(page).getByRole("link", { name: "Voir les forfaits" })).toHaveAttribute("href", /\/tarifs\/$/);
   await expect(lastBot(page).getByRole("link", { name: "Remplir le formulaire" })).toHaveAttribute("href", /\/diagnostic\/$/);
   await ask(page, "Faites-vous de l'IA ?");
   await expect(lastBot(page)).toContainText("exploratoire");
   await ask(page, "Et une intégration avec ma caisse ?");
   await expect(lastBot(page)).toContainText("on ne promet aucune intégration");
   await ask(page, "Combien ça coûte ?");
-  await expect(lastBot(page)).toContainText("Je ne donne pas de prix ici");
+  await expect(lastBot(page)).toContainText("Nos prix sont sur la page Forfaits");
   await expect(log(page)).not.toContainText("$");
 });
 
@@ -192,6 +193,22 @@ test("on the form page itself, the form link closes the panel so the form is vis
   await lastBot(page).getByRole("link", { name: "Fill in the form" }).click();
   await expect(panel(page)).toBeHidden();
   await expect(page.locator("#df-name")).toBeVisible();
+});
+
+test("the packages link opens the pricing page in the chat's language", async ({ page }) => {
+  await page.goto("en/");
+  await openConcierge(page);
+  await ask(page, "How much does it cost?");
+  await lastBot(page).getByRole("link", { name: "See the packages" }).click();
+  await expect(page).toHaveURL(/\/en\/pricing\/$/);
+  await expect(panel(page)).toBeHidden();
+});
+
+test("the privacy pages describe the assistant", async ({ page }) => {
+  await page.goto("confidentialite/");
+  await expect(page.locator("main")).toContainText("vos messages ne nous sont pas envoyés et ne sont pas enregistrés");
+  await page.goto("en/privacy/");
+  await expect(page.locator("main")).toContainText("your messages aren't sent to us and aren't saved");
 });
 
 test("keyboard only: Tab reaches the button, Enter opens it, chips and links are reachable", async ({ page }) => {
