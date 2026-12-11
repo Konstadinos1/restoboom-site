@@ -53,13 +53,13 @@ test("phones: every button is at least 44 px tall", async ({ page, isMobile }) =
   expect(small).toEqual([]);
 });
 
-test("the one red price card is Multi, the plan for groups", async ({ page }) => {
+test("the one red plan card is Croissance", async ({ page }) => {
   await page.goto("tarifs/");
   const backgrounds = await page.locator("[data-tier]").evaluateAll((els) => els.map((el) => [el.getAttribute("data-tier"), getComputedStyle(el).backgroundColor]));
   expect(backgrounds).toEqual([
-    ["solo", "rgba(0, 0, 0, 0)"],
-    ["multi", "rgb(211, 38, 26)"],
-    ["franchise", "rgba(0, 0, 0, 0)"],
+    ["essentiel", "rgba(0, 0, 0, 0)"],
+    ["croissance", "rgb(211, 38, 26)"],
+    ["premium", "rgba(0, 0, 0, 0)"],
   ]);
 });
 
@@ -108,5 +108,14 @@ test("no blue anywhere: every painted colour is red, warm neutral, black or whit
       return [...found];
     }, BLUE_MARGIN);
     expect(blue, path).toEqual([]);
+  }
+});
+
+test("every package card's price line sits at the same height, on home and on the packages page", async ({ page, isMobile }) => {
+  test.skip(isMobile, "cards stack on phones; this checks the three-across layout");
+  for (const path of ["./", "tarifs/", "en/pricing/"]) {
+    await page.goto(path);
+    const tops = await page.locator("[data-tier] .display-price").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    expect(new Set(tops).size, `${path} ${tops}`).toBe(1);
   }
 });

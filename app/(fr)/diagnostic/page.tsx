@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   locale: "fr",
   path: "/diagnostic/",
-  title: "Diagnostic gratuit",
+  title: "Parlons de votre resto",
   description:
-    "Diagnostic gratuit de votre présence en ligne : fiche Google, menu, avis. 30 minutes, vos vrais scénarios, pas de diapositives.",
+    "Un premier appel pour parler de votre resto, de vos objectifs de contenu, du tournage et du forfait qui vous convient. Sans engagement.",
 });
 
 export default function DiagnosticPage() {
@@ -15,14 +15,14 @@ export default function DiagnosticPage() {
     <section className="wrap grid gap-x-16 gap-y-10 pb-20 pt-8 md:pb-24 md:pt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-labelledby="diagnostic-h1">
       <div className="min-w-0">
         <h1 id="diagnostic-h1" className="display-lg lg:text-[3.75rem]">
-          Votre resto en ligne, passé au peigne.
+          Parlons de votre resto.
         </h1>
         <p className="lede mt-7">
-          Remplissez le formulaire. On regarde votre fiche Google, votre menu en ligne et vos avis. Puis on
-          vous rappelle : trois constats concrets, 30 minutes, pas de diapositives.
+          Dites-nous qui vous êtes. On vous rappelle pour parler de ce que vous voulez montrer, de vos
+          objectifs, du tournage et du forfait qui vous convient : une fois ou chaque mois.
         </p>
         <p className="mt-6 inline-block rounded-2xl bg-ketchup px-4 py-3 font-semibold text-white">
-          Gratuit. Sans engagement. On vous écrit sous 2 jours ouvrables.
+          Sans engagement. On vous écrit sous 2 jours ouvrables.
         </p>
       </div>
       <div className="min-w-0">

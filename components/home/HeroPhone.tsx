@@ -41,16 +41,18 @@ function useStartWhenSeen() {
 /** Position of each line in the play order (see .thread-step in globals.css). */
 const step = (n: number) => ({ "--step": n }) as CSSProperties;
 
-function MissedCallIcon() {
+/** A video camera: the chip marks the end of a shoot. Same size and colour as the icon it replaced. */
+function ShootIcon() {
   return (
     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 2 2 22M16.5 3.5a19 19 0 0 1 4 4M6 2.5a2 2 0 0 0-2 2.2 17 17 0 0 0 3.3 8.3" />
+      <rect x="2" y="6" width="14" height="12" rx="2" />
+      <path d="M16 10.5 22 7v10l-6-3.5" />
     </svg>
   );
 }
 
 /**
- * The hero's illustration: a guest's phone after calling a busy restaurant. The lines appear in
+ * The hero's illustration: an owner's phone as RestoBoom sends a clip for approval. The lines appear in
  * the order they happen, once; with reduced motion they are all there from the start.
  */
 export default function HeroPhone({ thread }: { thread: Thread }) {
@@ -59,21 +61,21 @@ export default function HeroPhone({ thread }: { thread: Thread }) {
     <figure ref={ref} data-waiting={waiting || undefined} className="mx-auto flex w-full max-w-[380px] flex-col items-center gap-3.5 md:mx-0" aria-label={thread.label}>
       <div className="phone">
         <div className="phone-screen">
-          <p className="border-b border-line pb-2.5 text-center text-[0.9375rem] font-bold">{thread.restaurant}</p>
+          <p className="border-b border-line pb-2.5 text-center text-[0.9375rem] font-bold">{thread.title}</p>
           <p className="thread-step flex items-center gap-1.5 self-center rounded-full border border-line bg-white px-3 py-1.5 text-[0.8125rem] text-muted" style={step(0)}>
             <span className="text-ketchup">
-              <MissedCallIcon />
+              <ShootIcon />
             </span>
-            {thread.missed}
+            {thread.chip}
           </p>
           <div className="thread-step bubble bubble-in" style={step(1)}>
             <p>
-              {thread.autoText} <span className="font-semibold underline underline-offset-2">{thread.linkLabel}</span>
+              {thread.message} <span className="font-semibold underline underline-offset-2">{thread.linkLabel}</span>
             </p>
-            <p className="mt-1.5 text-[0.75rem] text-muted">{thread.optOut}</p>
+            <p className="mt-1.5 text-[0.75rem] text-muted">{thread.note}</p>
           </div>
           <p className="thread-step pl-1.5 text-[0.75rem] text-muted" style={step(1.4)}>
-            {thread.sentAfter}
+            {thread.status}
           </p>
           <p className="thread-step bubble bubble-out" style={step(2.6)}>
             {thread.reply}

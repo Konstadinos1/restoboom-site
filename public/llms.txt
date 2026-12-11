@@ -1,19 +1,19 @@
 # RestoBoom
 
-> RestoBoom is a growth platform for Québec restaurants (French first, English mirror): missed-call text-back in 15 seconds, one inbox for 5 channels per location, review requests with approved replies (no review gating), follow-up sequences with quiet hours, and guest profiles fed by POS data. Data is hosted in Canada; CASL (LCAP) and Québec Law 25 compliant by design; priced in CAD.
+> RestoBoom plans, films and edits short-form video for Québec fast-food restaurants (restauration rapide: pizzerias, casse-croûtes and similar counter-service spots), filming first in Laval and Greater Montréal, Québec French first, English when needed. Three monthly video plans in CAD, plus tax: Essential $1,195 (1 shoot, 3 clips), Growth $1,895 (1 shoot, 6 clips, content calendar, review call), Premium $3,295 (2 shoots, 12 clips, ad-ready cuts). One-time Launch package: $1,695.
 
 ## Key facts
-- Missed-call text-back in 15 seconds, in the guest's language.
-- 5 channels (SMS, email, Messenger, Instagram, web chat), one inbox per location.
-- The automated front desk discloses that it is automated.
-- Every guest gets the Google review link, whatever the rating (no gating). Suggested replies require owner approval.
-- Follow-ups respect quiet hours 9 pm–9 am; STOP/ARRET unsubscribes instantly; consent checked before every send.
-- Guest profiles fed by POS data; CSV import from day one. Your phone number stays the same.
-- Pricing (CAD, monthly, GST/QST extra): Solo $149 (1 location, $499 setup), Multi $449 (up to 5 locations, $1,499 setup), Franchise $1,299 (network, $4,999 setup).
+- Every plan: a strategy brief (audience, signature items, goal), hooks and a shot list, on-site shoots by RestoBoom, captioned vertical clips edited by RestoBoom, and a monthly report. Launch (one time): brief, one shoot, 4 clips and a release plan.
+- Growth and Premium add a content calendar and a monthly review call that shapes the next shoot. Premium adds ad-ready cuts (ad management not included).
+- RestoBoom films on location and does the editing. Every edit is sent to the owner for approval before release.
+- People on camera, music and footage use are confirmed in writing before filming. Clip count, filming time, revisions, rights and turnaround are agreed in writing before work starts.
+- Posting, community management and paid ads are not included unless agreed separately. Any ad budget stays separate from RestoBoom's fee.
+- Reporting keeps three layers separate: local reach and shares; menu clicks and calls; orders matched to a tagged link or code. A matched order is not necessarily an extra sale.
+- No guarantee of views, virality, orders or return. Shoots in Laval and Greater Montréal; elsewhere in Québec, travel extra.
 
 ## Pages
-- [Accueil (FR)](https://restoboom.com/): plateforme, conformité, exemples, FAQ
+- [Accueil (FR)](https://restoboom.com/): marketing, étapes, approbation, forfaits, FAQ
 - [Home (EN)](https://restoboom.com/en/)
-- [Tarifs (FR)](https://restoboom.com/tarifs/) · [Pricing (EN)](https://restoboom.com/en/pricing/)
-- [Diagnostic gratuit (FR)](https://restoboom.com/diagnostic/) · [Free diagnostic (EN)](https://restoboom.com/en/diagnostic/)
+- [Forfaits (FR)](https://restoboom.com/tarifs/) · [Packages (EN)](https://restoboom.com/en/pricing/)
+- [Parlons de votre resto (FR)](https://restoboom.com/diagnostic/) · [Let's talk about your restaurant (EN)](https://restoboom.com/en/diagnostic/)
 - [Confidentialité](https://restoboom.com/confidentialite/) · [Privacy](https://restoboom.com/en/privacy/)

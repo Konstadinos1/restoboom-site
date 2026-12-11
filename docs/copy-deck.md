@@ -1,3 +1,36 @@
+# RestoBoom Marketing Site — Copy Deck v3.1
+
+Date: 2026-12-11 · Change: the owner widened the target from pizzerias alone to Québec quick-service restaurants, mainly pizzerias, drive-throughs and casse-croûtes (owner's words, Dec 10 2026: "Not just pizzeria, qsr in quebec is the target, mainly pizzeria drive through and casse croutes"). Same offer, packages, sections and rules as v3.0; only the audience wording changes. Dec 11 follow-up: owner asked to drop « service au volant » ("sounds corny") and focus on Québec fast food in proper French: the site says « restauration rapide » and « restos rapides », and never names drive-throughs. Dec 11 second follow-up: owner asked for "different plans for videos", on the site, with no mention of voice AI. The site now shows three monthly plans with prices and a one-time Launch package (see claim register). Pending owner review of the copy before merge.
+Source of truth for the offer: RestoBoom 2027 Business Plan, Québec QSR revision (Dec 11 2026), which supersedes the Dec 10 review draft.
+Offer: French-first marketing strategy and short-form video for Québec fast food (restauration rapide), from pizzerias to casse-croûtes. Filming starts in Laval and Greater Montréal. RestoBoom plans, films on site and edits. Two packages from launch: Strategy + Shoot (one time) and Monthly Strategy + Content, plus a custom quote. No public prices.
+The text lives in lib/content.ts, components/PricingTable.tsx, components/SiteHeader.tsx, components/SiteFooter.tsx, components/diagnostic/copy.tsx and the tarifs / pricing / diagnostic page files.
+
+v3.0 (Dec 10 2026): owner approved the pizzeria strategy + video copy map (Claude Doc "restoboom.com copy map: pizzeria marketing and video").
+
+## Claim register (v3.1)
+
+| Claim on the site | Basis |
+|---|---|
+| RestoBoom plans, films on location and edits | 2027 plan §1–2 |
+| Strategy + Shoot: brief, hooks and shot list, shoot, captioned vertical clips, release plan | 2027 plan §2 |
+| Monthly: recurring shoots and edits, content calendar, monthly results review shaping the next shoot | 2027 plan §2 |
+| Clip count, filming time, revisions, footage rights and turnaround agreed in writing | 2027 plan §2 |
+| Posting, community management, paid media and ad spend not included unless scoped separately | 2027 plan §2 |
+| Owner approves before release; talent and music permissions confirmed before filming | 2027 plan §5 |
+| Reporting keeps reach, intent (menu clicks, confirmed calls) and matched orders separate; matched ≠ incremental | 2027 plan §2 scorecard |
+| Plans, CAD plus GST/QST: Essentiel $1,195/mo (1 shoot, 3 clips, written report), Croissance $1,895/mo (1 shoot, 6 clips, calendar, review call), Premium $3,295/mo (2 shoots, 12 clips, calendar, review call, ad-ready cuts); Lancement $1,695 one time (brief, 1 shoot, 4 clips, release plan); custom on quote; travel extra outside Laval and Greater Montréal; ad budget separate | Owner's ask Dec 11 2026; prices = 2027 plan floor formula (8 / 14 / 24 / 12 delivery hours at $60/h, $100 direct per shoot, 50% margin), rounded up to the next $95. Pending owner approval before publishing |
+| No guarantee of virality, reach, sales or payback | 2027 plan §1 |
+| Québec fast food (restauration rapide): pizzerias, casse-croûtes, restos rapides; filming starts in Laval and Greater Montréal; Québec French first | Owner's message Dec 10 2026; 2027 plan (QSR revision) §1 |
+| Form requests stored in Canada | Supabase project in ca-central-1 |
+
+Not on the public site until the owner approves: deposits, shoot length, turnaround, posting promises, the voice / missed-call pilot, the drive-through pilot, any POS integration, the campaign-tracker product, review management, customer profiles and automated follow-ups. The hero A/B test no longer varies the headline (both buckets see the same one); the experiment framework and its analytics tag are dormant.
+
+Still describing the retired texting platform, to rewrite separately: /conditions/, /en/terms/, and the texting section of /confidentialite/ and /en/privacy/.
+
+---
+
+> Everything below is copy deck v2.0 (texting platform, Oct 2026), kept for history. It no longer describes the live site.
+
 # RestoBoom Marketing Site — Copy Deck v2.0
 
 Date: 2026-10-31 · Decision: **Option B** — platform deck (Oct 18) is authoritative.

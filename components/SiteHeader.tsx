@@ -8,11 +8,11 @@ import { homeAnchor, homeHref, langSwitchHref, type Locale } from "@/lib/i18n";
 const L = {
   fr: {
     nav: [
-      { href: homeAnchor("fr", "plateforme"), label: "Plateforme" },
-      { href: "/tarifs/", label: "Tarifs" },
-      { href: homeAnchor("fr", "conformite"), label: "Conformité" },
+      { href: homeAnchor("fr", "plateforme"), label: "Marketing" },
+      { href: "/tarifs/", label: "Forfaits" },
+      { href: homeAnchor("fr", "conformite"), label: "Approbation" },
     ],
-    cta: { href: "/diagnostic/", label: "Diagnostic gratuit" },
+    cta: { href: "/diagnostic/", label: "Parlons-en" },
     skip: "Aller au contenu",
     home: "RestoBoom, accueil",
     menu: "Menu",
@@ -22,11 +22,11 @@ const L = {
   },
   en: {
     nav: [
-      { href: homeAnchor("en", "plateforme"), label: "Platform" },
-      { href: "/en/pricing/", label: "Pricing" },
-      { href: homeAnchor("en", "conformite"), label: "Compliance" },
+      { href: homeAnchor("en", "plateforme"), label: "Marketing" },
+      { href: "/en/pricing/", label: "Packages" },
+      { href: homeAnchor("en", "conformite"), label: "Approval" },
     ],
-    cta: { href: "/en/diagnostic/", label: "Free diagnostic" },
+    cta: { href: "/en/diagnostic/", label: "Let's talk" },
     skip: "Skip to content",
     home: "RestoBoom, home",
     menu: "Menu",
@@ -60,7 +60,7 @@ function LangToggle({ locale, path, label }: { locale: Locale; path: string; lab
   );
 }
 
-/** "Tarifs" is a page of its own: mark it current there. Anchors on the home page never are. */
+/** "Forfaits" is a page of its own: mark it current there. Anchors on the home page never are. */
 function currentFor(href: string, pathname: string): "page" | undefined {
   return !href.includes("#") && pathname === href ? "page" : undefined;
 }

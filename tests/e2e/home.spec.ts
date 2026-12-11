@@ -8,20 +8,17 @@ test.describe("home page", () => {
     await expect(page).toHaveTitle(/RestoBoom/);
     await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.getByRole("link", { name: /Obtenir mon diagnostic gratuit/ }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Parlons de votre resto/ }).first()).toBeVisible();
     await scrollThrough(page);
     await expect(page.getByRole("heading", { name: "Les questions qu'on nous pose." })).toBeVisible();
     expect(captured.errors).toEqual([]);
   });
 
-  test("A/B hero: forced variants show exactly one headline", async ({ page }) => {
-    await page.goto("./?ab_hero=a");
-    await expect(page.locator("h1 [data-ab-variant=a]")).toBeVisible();
-    await expect(page.locator("h1 [data-ab-variant=b]")).toBeHidden();
-    await page.goto("./?ab_hero=b");
-    await expect(page.locator("html")).toHaveAttribute("data-ab-hero", "b");
-    await expect(page.locator("h1 [data-ab-variant=b]")).toHaveText("Appel manqué ? Texto en 15 secondes.");
-    await expect(page.locator("h1 [data-ab-variant=a]")).toBeHidden();
+  test("every visitor sees the same headline, whatever their A/B bucket", async ({ page }) => {
+    for (const bucket of ["a", "b"]) {
+      await page.goto(`./?ab_hero=${bucket}`);
+      await expect(page.locator("h1")).toHaveText("Du contenu qui donne envie de commander.");
+    }
   });
 
   test("A/B assignment is sticky across visits", async ({ page }) => {
@@ -38,7 +35,7 @@ test.describe("home page", () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /og-en\.png$/);
     const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
     const types = blocks.flatMap((b) => [JSON.parse(b)].flat().map((x: { "@type": string }) => x["@type"]));
-    expect(types).toEqual(expect.arrayContaining(["Organization", "SoftwareApplication", "FAQPage"]));
+    expect(types).toEqual(expect.arrayContaining(["Organization", "Service", "FAQPage"]));
   });
 
   test("favicon and OG assets resolve under the basePath from nested pages", async ({ page, request }) => {
@@ -54,30 +51,30 @@ test.describe("home page", () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto("http://localhost:4173/restoboom-site/");
-    await expect(page.getByRole("heading", { name: "Tout ce qui répond, dans une seule boîte." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Du plan au rapport, on s'occupe de vos vidéos." })).toBeVisible();
     await ctx.close();
   });
 
   test("the hero's secondary button jumps to the prices on the same page", async ({ page }) => {
     await page.goto("./");
-    await page.getByRole("link", { name: "Voir les tarifs" }).click();
+    await page.getByRole("link", { name: "Voir les forfaits" }).click();
     await expect(page).toHaveURL(/\/restoboom-site\/#tarifs$/);
-    await expect(page.getByRole("heading", { name: "Trois tarifs. En dollars canadiens." })).toBeInViewport();
+    await expect(page.getByRole("heading", { name: "Trois forfaits vidéo. Des prix clairs." })).toBeInViewport();
   });
 });
 
 test("the hero thread plays in order: missed call, text, reply, confirmation", async ({ page }) => {
   await setConsent(page, "denied");
   await page.goto("./");
-  const phone = page.getByRole("figure", { name: "Exemple de conversation par texto après un appel manqué" });
+  const phone = page.getByRole("figure", { name: "Exemple d'échange pour approuver un clip" });
   const lines = phone.locator(".thread-step");
   await expect(lines).toHaveCount(5);
   await phone.scrollIntoViewIfNeeded();
   const delays = await lines.evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).animationDelay)));
   expect(delays).toEqual([...delays].sort((a, b) => a - b));
   await expect(lines.last()).toHaveCSS("opacity", "1", { timeout: 5_000 });
-  await expect(phone).toContainText("Répondez ARRET");
-  await expect(phone.getByText("Exemple illustratif")).toBeVisible();
+  await expect(phone).toContainText("Rien ne sort sans votre OK.");
+  await expect(phone.getByText("Exemple illustratif, pas un client réel")).toBeVisible();
 });
 
 test("on a phone the thread waits below the fold until it is scrolled into view", async ({ page, isMobile }) => {
