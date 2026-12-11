@@ -39,8 +39,8 @@ export const GUIDE_CHOICES: Record<GuideStep, readonly Choice[]> = {
 
 const RESULT: Record<string, Bilingual> = {
   video: {
-    fr: "Le volet Croissance de resto est fait pour ça : stratégie, tournage sur place et vidéos courtes, avec votre OK avant chaque sortie. Prochaine étape : le formulaire, pour un premier appel sans engagement. Le prix se fait sur soumission.",
-    en: "Restaurant growth is made for that: strategy, on-site filming and short-form video, with your OK before anything goes out. Next step: the form, for a first call with no commitment. Pricing is by quote.",
+    fr: "Le volet Croissance de resto est fait pour ça : stratégie, tournage sur place et vidéos courtes, avec votre OK avant chaque sortie. Prochaine étape : le formulaire, pour un premier appel sans engagement. Les prix sont sur la page Forfaits.",
+    en: "Restaurant growth is made for that: strategy, on-site filming and short-form video, with your OK before anything goes out. Next step: the form, for a first call with no commitment. Prices are on the Packages page.",
   },
   ai: {
     fr: "Ce volet est exploratoire : ce n'est pas une offre en service. Décrivez votre besoin dans le formulaire, sans engagement, et on vous dira franchement si on peut aider.",

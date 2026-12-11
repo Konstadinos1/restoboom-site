@@ -89,6 +89,7 @@ describe("intents: the three service lines and the guard rails", () => {
     ["Can you build a POS integration?", "software"],
     ["Combien ça coûte ?", "price"],
     ["How much for the Premium package?", "price"],
+    ["C'est quoi vos forfaits ?", "price"],
     ["Pouvez-vous me garantir plus de ventes ?", "guarantee"],
     ["When can you start?", "timing"],
     ["Répondez-vous sur Messenger ?", "channels"],
@@ -144,7 +145,7 @@ describe("language", () => {
     const turn = ask(initialState("fr"), "In English please");
     expect(turn.state.locale).toBe("en");
     expect(lastBot(turn.messages).text).toBe("Sure, let's continue in English.");
-    expect(ask(turn.state, "how much?").messages.at(-1)!.text).toMatch(/I don't give prices/);
+    expect(ask(turn.state, "how much?").messages.at(-1)!.text).toMatch(/Our prices are on the Packages page/);
   });
   it("the panel button switches too", () => {
     const turn = switchLocale(initialState("en"), "fr");
@@ -208,7 +209,19 @@ describe("fictional demos stay separate from the concierge", () => {
   it("leaving the demo returns to the concierge", () => {
     const back = pick(pick(initialState("en"), "demo-franchise").state, "demo-exit");
     expect(back.state.mode.kind).toBe("chat");
-    expect(lastBot(ask(back.state, "how much?").messages).text).toMatch(/I don't give prices/);
+    expect(lastBot(ask(back.state, "how much?").messages).text).toMatch(/Our prices are on the Packages page/);
+  });
+});
+
+describe("prices point to the Forfaits page, never into the chat", () => {
+  it("price questions, the growth line and the video guide result offer the packages page", () => {
+    expect(lastBot(ask(initialState("fr"), "Combien ça coûte ?").messages).pricingLink).toBe(true);
+    expect(lastBot(pick(initialState("fr"), "svc-growth").messages).pricingLink).toBe(true);
+    expect(lastBot(pick(initialState("fr"), "svc-ai").messages).pricingLink).toBeFalsy();
+    let state = pick(initialState("en"), "guide").state;
+    for (const id of ["guide:type:pizzeria", "guide:locations:1"]) state = pick(state, id).state;
+    expect(lastBot(pick(state, "guide:goal:video").messages).pricingLink).toBe(true);
+    expect(lastBot(pick(state, "guide:goal:ai").messages).pricingLink).toBeFalsy();
   });
 });
 
@@ -245,7 +258,7 @@ describe("privacy and bad input", () => {
   it("truncates oversized input instead of failing", () => {
     const turn = ask(initialState("en"), "price ".repeat(500));
     expect(turn.messages[0].text.length).toBeLessThanOrEqual(MAX_MESSAGE_LENGTH);
-    expect(lastBot(turn.messages).text).toMatch(/I don't give prices/);
+    expect(lastBot(turn.messages).text).toMatch(/Our prices are on the Packages page/);
   });
   it("an unknown button id gets the honest fallback", () => {
     expect(lastBot(pick(initialState("fr"), "pay-now").messages).text).toMatch(/Je n'ai pas cette réponse/);
