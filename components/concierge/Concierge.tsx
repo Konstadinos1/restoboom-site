@@ -39,7 +39,10 @@ function FailedPanel({ locale, onClose }: { locale: Locale; onClose: () => void 
     <section role="dialog" aria-modal="false" aria-label={t.title} data-testid="concierge-failed" className="concierge-panel p-5">
       <div className="flex items-start justify-between gap-4">
         <p role="alert" className="font-semibold">{t.failed}</p>
-        <button type="button" onClick={onClose} className="concierge-icon-btn" aria-label={t.close}>×</button>
+        <button type="button" onClick={onClose} className="concierge-icon-btn">
+          <span aria-hidden="true">×</span>
+          <span className="sr-only">{t.close}</span>
+        </button>
       </div>
       <Link href={ROUTES[locale].diagnostic} className="btn btn-primary mt-4 w-full" data-track="cta_click" data-track-label="concierge_fallback">
         {t.formLink}
@@ -74,9 +77,11 @@ export default function Concierge({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <button ref={launcher} type="button" hidden={open} onClick={openPanel} aria-haspopup="dialog" aria-expanded={open} aria-controls="rb-concierge" aria-label={t.launcherLabel} className="concierge-launcher" data-testid="concierge-launcher">
+      <button ref={launcher} type="button" hidden={open} onClick={openPanel} aria-haspopup="dialog" aria-expanded={open} aria-controls="rb-concierge" className="concierge-launcher" data-testid="concierge-launcher">
         <ChatIcon />
-        <span className="hidden md:inline" aria-hidden="true">{t.launcher}</span>
+        {/* The accessible name starts with the visible label (WCAG 2.5.3); phones show the icon only. */}
+        <span className="hidden md:inline">{t.launcher}</span>
+        <span className="sr-only"> {t.launcherLabel}</span>
       </button>
       {open && panel.kind === "loading" && <p className="concierge-panel p-5" role="status">{t.loading}</p>}
       {open && panel.kind === "failed" && <FailedPanel locale={locale} onClose={close} />}

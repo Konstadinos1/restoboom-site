@@ -76,7 +76,7 @@ export default function ConciergePanel({ routeLocale, open, onClose }: Concierge
   const { conversation, send, toggleLocale } = useConversation(routeLocale);
   const { state, messages } = conversation;
   const t = CONCIERGE_UI[state.locale];
-  const log = useRef<HTMLOListElement>(null);
+  const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const last = messages[messages.length - 1];
 
@@ -102,14 +102,23 @@ export default function ConciergePanel({ routeLocale, open, onClose }: Concierge
           <h2 id="rb-concierge-title" className="font-display text-lg font-extrabold">{t.title}</h2>
           <p className="text-[0.8125rem] text-muted">{t.subtitle}</p>
         </div>
-        <button type="button" onClick={toggleLocale} className="concierge-icon-btn text-sm font-bold" lang={state.locale === "fr" ? "en" : "fr"} aria-label={t.switchLabel}>{t.switchTo}</button>
-        <button type="button" onClick={onClose} className="concierge-icon-btn text-xl" aria-label={t.close}>×</button>
+        <button type="button" onClick={toggleLocale} className="concierge-icon-btn text-sm font-bold" lang={state.locale === "fr" ? "en" : "fr"}>
+          {t.switchTo}
+          <span className="sr-only"> — {t.switchLabel}</span>
+        </button>
+        <button type="button" onClick={onClose} className="concierge-icon-btn text-xl">
+          <span aria-hidden="true">×</span>
+          <span className="sr-only">{t.close}</span>
+        </button>
       </header>
-      <ol ref={log} role="log" aria-live="polite" aria-relevant="additions" className="concierge-log" data-testid="concierge-log">
-        {messages.map((m, i) => (
-          <Bubble key={i} message={m} t={t} locale={state.locale} />
-        ))}
-      </ol>
+      {/* Focusable so keyboard users can scroll back through the conversation (WCAG 2.1.1). */}
+      <div ref={log} role="log" aria-live="polite" aria-relevant="additions" aria-label={t.logLabel} tabIndex={0} className="concierge-log" data-testid="concierge-log">
+        <ol className="concierge-thread">
+          {messages.map((m, i) => (
+            <Bubble key={i} message={m} t={t} locale={state.locale} />
+          ))}
+        </ol>
+      </div>
       {last.from === "bot" && last.choices && last.choices.length > 0 && <Choices choices={last.choices} onPick={pick} />}
       <Composer t={t} onSend={(text) => send({ kind: "text", text })} inputRef={input} />
       <p id="rb-concierge-privacy" className="concierge-privacy">{t.privacy}</p>

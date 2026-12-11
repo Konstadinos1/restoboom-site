@@ -21,6 +21,7 @@ export const CONCIERGE_UI = {
     loading: "Chargement…",
     failed: "L'assistant ne répond pas pour l'instant. Le formulaire, lui, fonctionne :",
     maxLength: "280 caractères au maximum",
+    logLabel: "Conversation avec l'assistant",
   },
   en: {
     launcher: "Questions?",
@@ -41,6 +42,7 @@ export const CONCIERGE_UI = {
     loading: "Loading…",
     failed: "The assistant isn't answering right now. The form still works:",
     maxLength: "280 characters max",
+    logLabel: "Conversation with the assistant",
   },
 } as const satisfies Record<Locale, Record<string, string>>;
 
