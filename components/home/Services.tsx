@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HOME, type ServiceId } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
-import { ROUTES, SERVICES_ANCHOR } from "./shared";
+import { KeepHyphensTogether, ROUTES, SERVICES_ANCHOR } from "./shared";
 
 /** Each block links to the page that sells it: video plans live on the packages page. */
 const SERVICE_ROUTE: Record<ServiceId, keyof (typeof ROUTES)["fr"]> = { video: "pricing", aiCalls: "aiCalls", custom: "custom" };
@@ -24,8 +24,12 @@ export default function Services({ locale }: { locale: Locale }) {
               </p>
               <p className="font-semibold text-ketchup">{s.tag}</p>
             </div>
-            <h3 className="display-md mt-6">{s.h}</h3>
-            <p className="copy mt-2.5">{s.p}</p>
+            <h3 className="display-md mt-6">
+              <KeepHyphensTogether text={s.h} />
+            </h3>
+            <p className="copy mt-2.5">
+              <KeepHyphensTogether text={s.p} />
+            </p>
             <div className="mt-auto pt-8">
               <div className="border-t border-line pt-5" data-testid="service-price">
                 <p className="fine">{s.priceFrom}</p>

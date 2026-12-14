@@ -8,9 +8,9 @@ export default function OrderTicket({ ticket }: { ticket: Ticket }) {
   return (
     <figure className="mx-auto flex w-full max-w-[360px] flex-col items-center gap-4 md:mx-0" aria-label={ticket.label}>
       <div className="ticket w-full" data-testid="order-ticket">
-        <div className="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-line pb-3">
-          <p className="font-display text-[1.375rem] font-extrabold">{ticket.title}</p>
-          <p className="text-[0.875rem] font-semibold uppercase tracking-[0.08em] text-ketchup">{ticket.orderType}</p>
+        <div className="border-b-2 border-dashed border-line pb-3">
+          <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-ketchup">{ticket.orderType}</p>
+          <p className="font-display mt-1 text-[1.375rem] font-extrabold leading-tight">{ticket.title}</p>
         </div>
         <ol className="divide-y divide-dashed divide-line">
           {ticket.lines.map((line) => (

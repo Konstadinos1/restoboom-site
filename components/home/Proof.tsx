@@ -10,7 +10,7 @@ export function Proof({ locale }: { locale: Locale }) {
   const t = HOME[locale].proof;
   return (
     <section aria-labelledby="proof-h2" className="bg-ketchup text-white">
-      <div className="wrap grid gap-x-16 gap-y-12 py-20 md:py-24 lg:grid-cols-2">
+      <div className="wrap grid gap-x-16 gap-y-12 py-20 md:py-24 lg:grid-cols-2 lg:items-center">
         <div className="min-w-0">
           <h2 id="proof-h2" className="display-lg max-w-[13em]">{t.h}</h2>
           <p className="display-time mt-10">{t.years}</p>

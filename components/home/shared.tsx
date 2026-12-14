@@ -13,3 +13,25 @@ export function CheckIcon({ className = "text-ink" }: { className?: string }) {
     </svg>
   );
 }
+
+const HYPHENATED_WORD = /(\S+-\S+)/;
+
+/**
+ * Keeps hyphenated words such as « fast-food » or « sous-titrés » on one line: browsers otherwise break at the hyphen,
+ * which leaves "fast-" alone at the end of a headline on phones.
+ */
+export function KeepHyphensTogether({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(HYPHENATED_WORD).map((part, i) =>
+        HYPHENATED_WORD.test(part) ? (
+          <span key={i} className="whitespace-nowrap">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}

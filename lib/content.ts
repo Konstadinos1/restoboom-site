@@ -108,7 +108,7 @@ const fr: HomeContent = {
         priceFrom: "Prix",
         price: formatCad(PRICE_CAD.aiCalls, "fr"),
         priceUnit: "par mois, par adresse",
-        priceNote: "Aucuns frais de mise en place. Taxes en sus.",
+        priceNote: "Aucuns frais de mise en place. Taxes en\u00a0sus.",
         link: "Voir Appels IA",
       },
       {
