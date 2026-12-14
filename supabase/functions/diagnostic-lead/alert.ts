@@ -28,7 +28,7 @@ export type AlertLead = {
 
 const LOCATION_LABELS: Record<string, string> = { "1": "1 adresse", "2-5": "2 à 5 adresses", "6+": "6 adresses ou plus" };
 const WEEKLY_CALL_LABELS: Record<string, string> = { lt100: "Moins de 100", "100-300": "100 à 300", "300-700": "300 à 700", "700+": "Plus de 700", unknown: "Ne sait pas" };
-const PILOT_SOURCE = "appels-ia-pilot";
+const PILOT_SOURCE = "appels-ia";
 
 export function isPilotApplication(lead: Pick<AlertLead, "source">): boolean {
   return lead.source === PILOT_SOURCE;
@@ -79,11 +79,11 @@ function pilotLines(lead: AlertLead): [string, string][] {
 export function buildAlertEmail(lead: AlertLead, to: string, from: string): Record<string, unknown> {
   const lines = alertLines(lead);
   const pilot = isPilotApplication(lead);
-  const intro = pilot ? "Nouvelle candidature au projet pilote Appels IA sur restoboom.com" : "Nouvelle demande de diagnostic sur restoboom.com";
+  const intro = pilot ? "Nouvelle demande de démo Appels IA sur restoboom.com" : "Nouvelle demande de diagnostic sur restoboom.com";
   const text = [intro, "", ...lines.map(([k, v]) => `${k} : ${v}`), "", `Toutes les demandes : ${ADMIN_URL}`].join("\n");
   const rows = lines.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6E5E59">${escapeHtml(k)}</td><td style="padding:4px 0">${escapeHtml(v)}</td></tr>`).join("");
   const html = `<p>${escapeHtml(intro)}</p><table>${rows}</table><p><a href="${ADMIN_URL}">Toutes les demandes</a></p>`;
-  const subject = pilot ? `Pilote Appels IA : ${lead.restaurant}` : `Nouveau diagnostic : ${lead.restaurant}`;
+  const subject = pilot ? `Appels IA : ${lead.restaurant}` : `Nouveau diagnostic : ${lead.restaurant}`;
   return { from, to: [to], reply_to: lead.email, subject: subject.slice(0, 200), text, html };
 }
 

@@ -43,8 +43,8 @@ const RESULT: Record<string, Bilingual> = {
     en: "Restaurant growth is made for that: strategy, on-site filming and short-form video, with your OK before anything goes out. Next step: the form, for a first call with no commitment. Prices are on the Packages page.",
   },
   ai: {
-    fr: "Appels IA est un projet pilote sur invitation : ce n'est pas encore offert à nos clients. Si votre resto reçoit beaucoup d'appels, posez votre candidature sur la page Appels IA, sans engagement. Une candidature ne garantit pas une place.",
-    en: "AI calls is an invitation-only pilot: it isn't offered to clients yet. If your restaurant gets a lot of calls, apply on the AI calls page, with no commitment. Applying doesn't guarantee a spot.",
+    fr: "Appels IA est fait pour ça : un assistant répond aux appels quand l'équipe ne peut pas décrocher, et passe l'appel à votre équipe au besoin. Le prix est sur la page Appels IA, où vous pouvez demander une démo, sans engagement.",
+    en: "AI calls is made for that: an assistant answers calls when the team can't pick up, and hands the call to your staff when needed. The price is on the AI calls page, where you can book a demo, with no commitment.",
   },
   software: {
     fr: "Le Sur mesure se fait sur soumission : une découverte payée d'abord, puis une soumission écrite avant tout développement. Commencez par le formulaire, sans engagement.",
@@ -82,7 +82,7 @@ function goalOf(answers: GuideAnswers): string {
   return answers.goal && answers.goal in RESULT ? answers.goal : "unsure";
 }
 
-/** Buttons under the recommendation: the pilot applies on its own page, everything else through the form. */
+/** Buttons under the recommendation: Appels IA has its own demo request, everything else goes through the form. */
 export function guideLinks(answers: GuideAnswers): { formLink?: boolean; pricingLink?: boolean; pageLink?: PageLink } {
   const goal = goalOf(answers);
   if (goal === "ai") return { pageLink: "aiCalls" };

@@ -31,7 +31,7 @@ async function slowScroll(page: Page): Promise<void> {
 
 test.beforeEach(async ({ page }) => setConsent(page, "denied"));
 
-test("main flow, French: menu → Appels IA → empty submit → application sent", async ({ page }, info) => {
+test("main flow, French: menu → Appels IA → empty submit → demo request sent", async ({ page }, info) => {
   await page.goto("./");
   await page.waitForTimeout(1500);
   await shot(page, info, "01-home-header-fr");
@@ -42,7 +42,7 @@ test("main flow, French: menu → Appels IA → empty submit → application sen
   await shot(page, info, "04-appels-ia-full-fr", true);
   await slowScroll(page);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  await page.getByRole("link", { name: "Poser ma candidature" }).click();
+  await page.getByRole("link", { name: "Demander une démo" }).click();
   await page.waitForTimeout(900);
   await shot(page, info, "05-application-empty-fr");
   await page.getByTestId("lead-submit").click();
@@ -106,7 +106,7 @@ test.describe("backend down", () => {
   });
 });
 
-test("the assistant describes Appels IA as a pilot and links to it", async ({ page }, info) => {
+test("the assistant describes Appels IA and links to its page", async ({ page }, info) => {
   await page.goto("./");
   await page.getByTestId("concierge-launcher").click();
   await page.locator("#rb-concierge-input").fill("Faites-vous des appels IA ?");

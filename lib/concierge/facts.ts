@@ -2,10 +2,10 @@
  * The concierge's approved fact sheet. Every answer restates site copy that the copy deck's claim register already
  * covers (docs/copy-deck.md), or says plainly that something is not offered or not known. Rules, from the owner's
  * Dec 11 2026 brief: no prices typed in the chat (the owner chose, Dec 11, to point to the Forfaits page), never say
- * Messenger or any other channel is live, no promises of integrations, ROI, availability or dates. Dec 13 2026: the
- * owner put « Appels IA » on the site as an invitation-only pilot, sold by application with no price; the assistant
- * says it isn't live with clients, never promises orders or direct POS order entry, and sends allergy questions to
- * staff. « Sur mesure » (custom software) is quote-only, with a paid discovery first.
+ * Messenger or any other channel is live, no promises of integrations, ROI, availability or dates. Dec 14 2026: the
+ * owner sells « Appels IA » as a service with its price on its own page; the assistant points there for the price and
+ * the demo request, never claims clients already use it, never promises orders or direct POS order entry, and sends
+ * allergy questions to staff. « Sur mesure » (custom software) is quote-only, with a paid discovery first.
  */
 import type { Locale } from "../i18n";
 
@@ -47,7 +47,7 @@ export const OPTION_LABELS: Record<OptionId, Bilingual> = {
   demos: { fr: "Essayer une démo", en: "Try a demo" },
   human: { fr: "Parler à quelqu'un", en: "Talk to someone" },
   "svc-growth": { fr: "Croissance de resto", en: "Restaurant growth" },
-  "svc-ai": { fr: "Appels IA (pilote)", en: "AI calls (pilot)" },
+  "svc-ai": { fr: "Appels IA", en: "AI calls" },
   "svc-software": { fr: "Sur mesure", en: "Custom" },
   "demo-pizzeria": { fr: "Démo : menu de pizzeria", en: "Demo: pizzeria menu" },
   "demo-franchise": { fr: "Démo : débordement de franchise", en: "Demo: franchise overflow" },
@@ -66,8 +66,8 @@ export const SERVICE_ANSWERS: Record<"svc-growth" | "svc-ai" | "svc-software", B
     en: "Restaurant growth (offered): we define your audience, your signature items and the goal, film at your shop at the time that least disrupts service, then edit captioned vertical clips, Québec French first. Nothing goes out without your OK. Prices are on the Packages page.",
   },
   "svc-ai": {
-    fr: "Appels IA (projet pilote sur invitation) : on met à l'essai un assistant qui répond aux appels de votre resto en français et en anglais, et passe l'appel à votre équipe au besoin. Ce n'est pas encore offert à nos clients, et je ne peux rien promettre d'avance. Pour une place au pilote, posez votre candidature sur la page Appels IA.",
-    en: "AI calls (invitation-only pilot): we're testing an assistant that answers your restaurant's calls in French and English and hands the call to your staff when needed. It isn't offered to clients yet, and I can't promise anything up front. To apply for a pilot spot, use the AI calls page.",
+    fr: "Appels IA : un assistant répond aux appels de votre resto en français et en anglais, et passe l'appel à votre équipe au besoin. Il n'entre aucune commande dans votre caisse. Le prix est sur la page Appels IA, où vous pouvez demander une démo.",
+    en: "AI calls: an assistant answers your restaurant's calls in French and English and hands the call to your staff when needed. It doesn't enter any order into your POS. The price is on the AI calls page, where you can book a demo.",
   },
   "svc-software": {
     fr: "Sur mesure (sur soumission) : logiciels et intégrations pour votre resto. On commence par une découverte payée, puis une soumission écrite avant tout développement. On ne promet aucune intégration d'avance.",
@@ -76,8 +76,8 @@ export const SERVICE_ANSWERS: Record<"svc-growth" | "svc-ai" | "svc-software", B
 };
 
 export const SERVICES_OVERVIEW: Bilingual = {
-  fr: "RestoBoom a trois volets. La croissance de resto est offerte aujourd'hui : stratégie et vidéos courtes pour la restauration rapide au Québec. Appels IA est un projet pilote sur invitation, et le Sur mesure se fait sur soumission. Lequel voulez-vous voir ?",
-  en: "RestoBoom has three lines. Restaurant growth is offered today: strategy and short-form video for Québec fast food. AI calls is an invitation-only pilot, and Custom work is quote only. Which one do you want to see?",
+  fr: "RestoBoom a trois volets. La croissance de resto est offerte aujourd'hui : stratégie et vidéos courtes pour la restauration rapide au Québec. Appels IA répond aux appels de votre resto, et le Sur mesure se fait sur soumission. Lequel voulez-vous voir ?",
+  en: "RestoBoom has three lines. Restaurant growth is offered today: strategy and short-form video for Québec fast food. AI calls answers your restaurant's phone, and Custom work is quote only. Which one do you want to see?",
 };
 
 export const HUMAN_HANDOFF: Bilingual = {
@@ -180,7 +180,7 @@ export const INTENTS: readonly Intent[] = [
   },
   {
     id: "ai-calls",
-    keywords: ["appels ia", "appel ia", "ai calls", "ai call", "voix", "vocal", "vocale", "voice", "repondeur", "standard telephonique", "phone bot", "phone ai", "call overflow", "repondre au telephone", "repondre aux appels", "answer the phone", "answer calls", "answering calls", "projet pilote", "pilote", "pilot"],
+    keywords: ["appels ia", "appel ia", "ai calls", "ai call", "voix", "vocal", "vocale", "voice", "repondeur", "standard telephonique", "phone bot", "phone ai", "call overflow", "repondre au telephone", "repondre aux appels", "answer the phone", "answer calls", "answering calls", "demo appels", "demo ia"],
     answer: SERVICE_ANSWERS["svc-ai"],
     pageLink: "aiCalls",
   },

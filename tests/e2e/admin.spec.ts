@@ -168,12 +168,12 @@ test("no blue in the admin either: login and dashboard use only red and warm neu
   expect(await blueColours()).toEqual([]);
 });
 
-test("a pilot application shows its badge and the two pilot answers; a diagnostic request doesn't", async ({ page }) => {
-  const pilot = { ...lead("p3", "Pizzeria Test", "new", "2026-12-14T15:00:00Z"), source: "appels-ia-pilot", locations: "6+", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse et téléphone" };
+test("an Appels IA request shows its badge and the two pilot answers; a diagnostic request doesn't", async ({ page }) => {
+  const pilot = { ...lead("p3", "Pizzeria Test", "new", "2026-12-14T15:00:00Z"), source: "appels-ia", locations: "6+", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse et téléphone" };
   await mockAdmin(page, { leads: [pilot, lead("a1", "Resto du Coin", "new", "2026-12-09T20:30:00Z")] });
   await logIn(page);
   const cards = page.getByTestId("admin-lead");
-  await expect(cards.nth(0).getByTestId("admin-pilot-badge")).toHaveText("Candidature pilote Appels IA");
+  await expect(cards.nth(0).getByTestId("admin-pilot-badge")).toHaveText("Demande Appels IA");
   await expect(cards.nth(0)).toContainText("Appels par semaine300 à 700");
   await expect(cards.nth(0)).toContainText("Système de commandeCaisse et téléphone");
   await expect(cards.nth(1).getByTestId("admin-pilot-badge")).toHaveCount(0);

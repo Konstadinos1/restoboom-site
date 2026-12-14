@@ -121,7 +121,7 @@ describe("pilotApplicationSchema (« Appels IA » application)", () => {
 
   it("accepts a complete application and trims the ordering system", () => {
     const out = pilotApplicationSchema.parse(pilot);
-    expect(out).toMatchObject({ source: "appels-ia-pilot", locations: "2-5", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse Lightspeed" });
+    expect(out).toMatchObject({ source: "appels-ia", locations: "2-5", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse Lightspeed" });
   });
 
   it("requires the three pilot answers: calls a week, locations and ordering system", () => {

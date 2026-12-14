@@ -1,11 +1,11 @@
 /**
- * Copy for the two service lines beside video: « Appels IA » (an invitation-only pilot, sold by application) and
- * « Sur mesure » (custom software, quote-only). FR master / EN mirror. Owner's rules, Dec 13 2026: never say the
- * calls service is live with clients, never promise orders, ROI, availability, dates or direct POS order entry,
- * show no price for either line, and send allergy questions to staff.
+ * Copy for the two service lines beside video: « Appels IA » and « Sur mesure » (custom software, quote-only).
+ * FR master / EN mirror. Appels IA is sold as a service at the owner's price (Dec 14 2026, after a competitor check:
+ * $297 a month per location, no setup fee), with a demo request. Never claim clients already use it or quote results, never promise
+ * orders, ROI, availability, dates or direct POS order entry, and send allergy questions to staff.
  */
 import type { Locale } from "./i18n";
-import { deepMapStrings, frenchNonBreakingSpaces } from "./content";
+import { deepMapStrings, formatCad, frenchNonBreakingSpaces } from "./content";
 
 type Card = { t: string; d: string };
 type Step = { h: string; p: string };
@@ -16,7 +16,7 @@ export type AiCallsContent = {
   eyebrow: string;
   h1: string;
   lede: string;
-  status: string;
+  price: { monthly: string; monthlyUnit: string; setup: string; note: string };
   cta: string;
   audience: { h: string; items: readonly Card[] };
   does: { h: string; items: readonly string[] };
@@ -37,29 +37,36 @@ export type CustomContent = {
   closer: { h: string; cta: string };
 };
 
+/** Owner's price for Appels IA, CAD before tax, per location, no setup fee (Dec 14 2026). */
+export const AI_CALLS_MONTHLY_CAD = 297;
+
 const aiCallsFr: AiCallsContent = {
   meta: {
-    title: "Appels IA : projet pilote pour restos rapides",
+    title: "Appels IA : réponse aux appels pour restos rapides",
     description:
-      "Projet pilote sur invitation pour la restauration rapide au Québec : un assistant qui répond aux appels en français et en anglais et passe l'appel à votre équipe au besoin. Candidature en trois questions.",
+      "Un assistant qui répond aux appels de votre resto rapide en français et en anglais, et passe l'appel à votre équipe au besoin. 297\u00a0$ par mois par adresse, sans frais de mise en place.",
   },
-  eyebrow: "Appels IA · projet pilote sur invitation",
+  eyebrow: "Appels IA · réponse aux appels",
   h1: "Répondre au téléphone, même en plein rush.",
   lede:
-    "On met à l'essai un assistant qui répond aux appels de votre resto quand l'équipe ne peut pas décrocher. Il répond en français ou en anglais aux questions simples, et passe l'appel à votre équipe dès qu'il le faut.",
-  status:
-    "Projet pilote sur invitation. Ce service n'est pas encore offert à nos clients : on choisit quelques restos rapides pour l'essayer avec nous, sur candidature.",
-  cta: "Poser ma candidature",
+    "Un assistant répond aux appels de votre resto quand l'équipe ne peut pas décrocher. Il répond en français ou en anglais aux questions simples, et passe l'appel à votre équipe dès qu'il le faut.",
+  price: {
+    monthly: formatCad(AI_CALLS_MONTHLY_CAD, "fr"),
+    monthlyUnit: "par mois, par adresse",
+    setup: "Aucuns frais de mise en place.",
+    note: "Taxes en sus. La durée de l'entente et la résiliation sont écrites avant la mise en service.",
+  },
+  cta: "Demander une démo",
   audience: {
     h: "Pour qui ?",
     items: [
       { t: "Pizzerias à fort volume", d: "Le téléphone sonne sans arrêt le vendredi soir, et toute l'équipe est déjà au four et au comptoir." },
       { t: "Plusieurs adresses ou une franchise", d: "Les mêmes questions reviennent à chaque succursale : les heures, l'adresse, la zone de livraison." },
-      { t: "Le téléphone qui sonne dans le vide", d: "À l'heure de pointe, personne ne peut décrocher, et vous voulez savoir si un assistant peut aider." },
+      { t: "Le téléphone qui sonne dans le vide", d: "À l'heure de pointe, personne ne peut décrocher, et le client raccroche." },
     ],
   },
   does: {
-    h: "Ce que l'assistant fait pendant le pilote",
+    h: "Ce que l'assistant fait",
     items: [
       "Il répond en français ou en anglais, dans la langue de la personne qui appelle.",
       "Il répond aux questions simples à partir des informations que vous approuvez : heures, adresses, zone de livraison.",
@@ -72,57 +79,61 @@ const aiCallsFr: AiCallsContent = {
     items: [
       "Il n'entre aucune commande dans votre caisse.",
       "Il ne remplace pas votre équipe.",
-      "On ne promet ni plus de commandes ni un rendement : le pilote sert justement à voir ce que ça donne chez vous.",
+      "On ne promet ni un nombre de commandes ni un rendement.",
     ],
   },
   steps: {
-    h: "Comment se passe le pilote",
+    h: "Comment ça marche",
     items: [
-      { h: "Vous posez votre candidature.", p: "Trois questions : vos appels par semaine, votre nombre d'adresses et votre façon de prendre les commandes aujourd'hui." },
-      { h: "On vous rappelle.", p: "Pour voir ensemble si votre resto convient au pilote. Une candidature ne garantit pas une place." },
-      { h: "Tout est écrit avant de commencer.", p: "Si on part ensemble, la durée, le prix et les règles du pilote sont écrits dans une entente, avant le premier jour." },
+      { h: "Vous demandez une démo.", p: "Trois questions : vos appels par semaine, votre nombre d'adresses et votre façon de prendre les commandes aujourd'hui." },
+      { h: "On prépare vos réponses.", p: "Heures, adresses, zone de livraison : vous approuvez tout ce que l'assistant dira avant qu'il réponde à un seul appel." },
+      { h: "Tout est écrit avant de commencer.", p: "Le prix, la durée et le moment où l'appel passe à votre équipe sont écrits dans votre entente." },
     ],
   },
   faq: {
-    h: "Les questions sur le projet pilote.",
+    h: "Les questions sur Appels IA.",
     items: [
-      { q: "Combien ça coûte ?", a: "Pendant la phase pilote, aucun prix n'est affiché. Il se discute au premier appel et s'écrit dans l'entente, avant de commencer." },
-      { q: "Est-ce déjà en place dans d'autres restos ?", a: "Non. C'est un projet pilote : on cherche les premiers restos rapides pour l'essayer avec nous." },
-      { q: "Est-ce que ça fonctionne avec ma caisse ?", a: "Pendant le pilote, l'assistant n'entre aucune commande dans votre caisse. Dites-nous quel système vous utilisez dans la candidature : ça nous aide à voir si le pilote convient à votre resto." },
+      { q: "Combien ça coûte ?", a: "297\u00a0$ par mois, par adresse, taxes en sus. Aucuns frais de mise en place." },
+      { q: "Est-ce que ça fonctionne avec ma caisse ?", a: "L'assistant n'entre aucune commande dans votre caisse. Dites-nous quel système vous utilisez dans la demande : on en parle pendant la démo." },
       { q: "Et si un client a une allergie ?", a: "L'assistant passe l'appel à votre équipe. Il ne confirme jamais qu'un plat est sans danger." },
-      { q: "Quand est-ce que ça commence ?", a: "On ne fixe aucune date d'avance. Le calendrier du pilote se décide avec vous et s'écrit dans l'entente." },
+      { q: "Je peux arrêter quand ?", a: "La durée de l'entente et la résiliation sont écrites avant la mise en service." },
+      { q: "Quand est-ce que ça commence ?", a: "On ne fixe aucune date d'avance. Le calendrier se décide avec vous et s'écrit dans l'entente." },
     ],
   },
   apply: {
-    h: "Demander une place au projet pilote.",
-    p: "Trois questions sur votre resto, plus vos coordonnées. On lit chaque candidature et on vous écrit dans les 2 jours ouvrables.",
-    badge: "Sur candidature. Sans engagement.",
+    h: "Demander une démo.",
+    p: "Trois questions sur votre resto, plus vos coordonnées. On vous écrit dans les 2 jours ouvrables pour fixer la démo.",
+    badge: "Sans engagement.",
   },
 };
 
 const aiCallsEn: AiCallsContent = {
   meta: {
-    title: "AI calls: a pilot for fast-food restaurants",
+    title: "AI calls: call answering for fast-food restaurants",
     description:
-      "Invitation-only pilot for Québec fast-food restaurants: an assistant that answers calls in French and English and hands the call to your staff when needed. Apply in three questions.",
+      "An assistant that answers your fast-food restaurant's calls in French and English and hands the call to your staff when needed. $297 a month per location, no setup fee.",
   },
-  eyebrow: "AI calls · invitation-only pilot",
+  eyebrow: "AI calls · call answering",
   h1: "Answer the phone, even in the middle of the rush.",
   lede:
-    "We're testing an assistant that answers your restaurant's calls when the team can't pick up. It answers simple questions in French or English, and hands the call to your staff as soon as it needs to.",
-  status:
-    "Invitation-only pilot. This service isn't offered to our clients yet: we're choosing a few fast-food restaurants to try it with us, by application.",
-  cta: "Apply now",
+    "An assistant answers your restaurant's calls when the team can't pick up. It answers simple questions in French or English, and hands the call to your staff as soon as it needs to.",
+  price: {
+    monthly: formatCad(AI_CALLS_MONTHLY_CAD, "en"),
+    monthlyUnit: "a month, per location",
+    setup: "No setup fee.",
+    note: "Plus tax. The agreement's term and cancellation are written down before it goes live.",
+  },
+  cta: "Book a demo",
   audience: {
     h: "Who is it for?",
     items: [
       { t: "High-volume pizzerias", d: "The phone rings nonstop on Friday night, and the whole team is already at the oven and the counter." },
       { t: "Several locations or a franchise", d: "Every location gets the same questions: the hours, the address, the delivery area." },
-      { t: "The phone that rings out", d: "At rush hour nobody can pick up, and you want to know whether an assistant can help." },
+      { t: "The phone that rings out", d: "At rush hour nobody can pick up, and the customer hangs up." },
     ],
   },
   does: {
-    h: "What the assistant does during the pilot",
+    h: "What the assistant does",
     items: [
       "It answers in French or English, in the caller's language.",
       "It answers simple questions from information you approve: hours, addresses, delivery area.",
@@ -132,34 +143,30 @@ const aiCallsEn: AiCallsContent = {
   },
   doesNot: {
     h: "What it doesn't do",
-    items: [
-      "It doesn't enter any order into your POS.",
-      "It doesn't replace your team.",
-      "We don't promise more orders or any return: the pilot is there to see what it does at your restaurant.",
-    ],
+    items: ["It doesn't enter any order into your POS.", "It doesn't replace your team.", "We don't promise a number of orders or any return."],
   },
   steps: {
-    h: "How the pilot works",
+    h: "How it works",
     items: [
-      { h: "You apply.", p: "Three questions: your calls per week, your number of locations and how you take orders today." },
-      { h: "We call you back.", p: "To see together whether your restaurant fits the pilot. Applying doesn't guarantee a spot." },
-      { h: "Everything is in writing first.", p: "If we go ahead, the pilot's length, price and rules are written into an agreement before day one." },
+      { h: "You book a demo.", p: "Three questions: your calls per week, your number of locations and how you take orders today." },
+      { h: "We prepare your answers.", p: "Hours, addresses, delivery area: you approve everything the assistant will say before it answers a single call." },
+      { h: "Everything is in writing first.", p: "The price, the term and when a call goes to your staff are written into your agreement." },
     ],
   },
   faq: {
-    h: "Pilot questions.",
+    h: "AI calls questions.",
     items: [
-      { q: "How much does it cost?", a: "No price is shown during the pilot phase. It's discussed on the first call and written into the agreement before we start." },
-      { q: "Is it already running at other restaurants?", a: "No. It's a pilot: we're looking for the first fast-food restaurants to try it with us." },
-      { q: "Does it work with my POS?", a: "During the pilot, the assistant doesn't enter any order into your POS. Tell us which system you use in the application: it helps us see whether the pilot fits your restaurant." },
+      { q: "How much does it cost?", a: "$297 a month, per location, plus tax. No setup fee." },
+      { q: "Does it work with my POS?", a: "The assistant doesn't enter any order into your POS. Tell us which system you use in the request: we'll go over it in the demo." },
       { q: "What if a customer has an allergy?", a: "The assistant hands the call to your staff. It never confirms that a dish is safe." },
-      { q: "When does it start?", a: "We don't set any date up front. The pilot's schedule is decided with you and written into the agreement." },
+      { q: "Can I stop anytime?", a: "The agreement's term and cancellation are written down before it goes live." },
+      { q: "When does it start?", a: "We don't set any date up front. The schedule is decided with you and written into the agreement." },
     ],
   },
   apply: {
-    h: "Apply for a pilot spot.",
-    p: "Three questions about your restaurant, plus your contact details. We read every application and write back within 2 business days.",
-    badge: "By application. No commitment.",
+    h: "Book a demo.",
+    p: "Three questions about your restaurant, plus your contact details. We write back within 2 business days to set up the demo.",
+    badge: "No commitment.",
   },
 };
 

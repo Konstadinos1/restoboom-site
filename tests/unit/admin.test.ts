@@ -130,7 +130,7 @@ describe("admin display", () => {
 
 describe("« Appels IA » pilot applications in /admin", () => {
   it("tells a pilot application apart from a diagnostic request by its source", () => {
-    expect(isPilotLead(lead({ source: "appels-ia-pilot" }))).toBe(true);
+    expect(isPilotLead(lead({ source: "appels-ia" }))).toBe(true);
     expect(isPilotLead(lead())).toBe(false);
   });
   it("labels the weekly call bucket in French, with a dash when empty", () => {
@@ -140,7 +140,7 @@ describe("« Appels IA » pilot applications in /admin", () => {
     expect(formatWeeklyCalls(null)).toBe("—");
   });
   it("exports the pilot answers as the last two CSV columns", () => {
-    const csv = leadsToCsv([lead({ source: "appels-ia-pilot", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse, papier" })]);
+    const csv = leadsToCsv([lead({ source: "appels-ia", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse, papier" })]);
     const [header, row] = csv.replace(/^﻿/, "").split("\r\n");
     expect(header.endsWith("Appels par semaine (pilote),Système de commande (pilote)")).toBe(true);
     expect(row.endsWith(`300-700,"Caisse, papier"`)).toBe(true);

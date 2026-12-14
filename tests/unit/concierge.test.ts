@@ -128,16 +128,19 @@ describe("intents: the three service lines and the guard rails", () => {
     }
   });
 
-  it("describes Appels IA as an invitation-only pilot by application, not live with clients", () => {
-    expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/projet pilote sur invitation/);
-    expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/pas encore offert à nos clients/);
-    expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/candidature/);
-    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/invitation-only pilot/);
-    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/isn't offered to clients yet/);
+  it("describes Appels IA as a service and points to its page for the price and the demo", () => {
+    expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/Le prix est sur la page Appels IA/);
+    expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/démo/);
+    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/The price is on the AI calls page/);
+    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/doesn't enter any order into your POS/);
+  });
+
+  it("never claims Appels IA is already used by clients", () => {
+    for (const s of Object.values(SERVICE_ANSWERS["svc-ai"])) expect(s.toLowerCase(), s).not.toMatch(/nos clients l'utilisent|déjà utilisé|already used|our clients use|restaurants use it/);
   });
 
   it("never promises orders, a return or orders typed into the POS for Appels IA", () => {
-    for (const s of Object.values(SERVICE_ANSWERS["svc-ai"])) expect(s.toLowerCase(), s).not.toMatch(/commandes? (?:entrées?|dans votre caisse)|plus de commandes|more orders|into your pos|roi|rendement/);
+    for (const s of Object.values(SERVICE_ANSWERS["svc-ai"])) expect(s.toLowerCase(), s).not.toMatch(/prend (?:vos|les) commandes|takes (?:your )?orders|plus de commandes|more orders|\broi\b|rendement/);
   });
 
   it("describes Sur mesure as quote only, with a paid discovery first", () => {
@@ -194,9 +197,9 @@ describe("guided path: three questions, then one next step", () => {
     expect(turn.state.mode.kind).toBe("chat");
     expect(GUIDE_STEPS).toHaveLength(3);
   });
-  it("the AI goal gets the pilot answer, the software goal the quote-only answer", () => {
+  it("the AI goal gets the Appels IA answer, the software goal the quote-only answer", () => {
     expect(guideRecommendation({ type: "casse-croute", locations: "1", goal: "software" }, "en")).toMatch(/quote only/);
-    expect(guideRecommendation({ type: "pizzeria", locations: "6+", goal: "ai" }, "fr")).toMatch(/projet pilote sur invitation/);
+    expect(guideRecommendation({ type: "pizzeria", locations: "6+", goal: "ai" }, "fr")).toMatch(/Appels IA est fait pour ça/);
     expect(guideRecommendation({ type: "other", locations: "1", goal: "ai" }, "fr")).toMatch(/restauration rapide/);
   });
   it("the AI goal links to the Appels IA page; the software goal to Sur mesure and the form", () => {

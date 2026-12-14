@@ -21,12 +21,17 @@ function Intro({ locale }: { locale: Locale }) {
       <p className="font-semibold text-ketchup">{t.eyebrow}</p>
       <h1 id="ai-calls-h1" className="display-xl mt-4 max-w-[12em]">{t.h1}</h1>
       <p className="lede mt-7 max-w-[34em]">{t.lede}</p>
-      <p className="mt-8 max-w-[40em] rounded-2xl border-l-[6px] border-ketchup bg-surface px-5 py-4 font-semibold" data-testid="pilot-status">
-        {t.status}
-      </p>
-      <a href={`#${APPLY_ANCHOR}`} className="btn btn-primary btn-lg mt-8" data-track="cta_click" data-track-label="ai_calls_hero">
-        {t.cta}
-      </a>
+      <div className="mt-10 flex max-w-[40em] flex-wrap items-center gap-x-10 gap-y-6 rounded-[28px] border-2 border-ink p-6 md:p-8" data-testid="ai-calls-price">
+        <div>
+          <p className="display-price">{t.price.monthly}</p>
+          <p className="mt-2 font-semibold">{t.price.monthlyUnit}</p>
+          <p className="mt-1 font-semibold text-ketchup">{t.price.setup}</p>
+          <p className="fine mt-3 max-w-[24em]">{t.price.note}</p>
+        </div>
+        <a href={`#${APPLY_ANCHOR}`} className="btn btn-primary btn-lg" data-track="cta_click" data-track-label="ai_calls_hero">
+          {t.cta}
+        </a>
+      </div>
     </section>
   );
 }

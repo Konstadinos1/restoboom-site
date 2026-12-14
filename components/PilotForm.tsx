@@ -7,8 +7,8 @@ import { StatusLine, SuccessPanel } from "./diagnostic/states";
 import { useLeadSubmission } from "./diagnostic/useLeadSubmission";
 
 /**
- * The « Appels IA » pilot application. Same endpoint, queue and validation path as the diagnostic form; the three
- * pilot questions (calls a week, locations, ordering system) are required here and stored with the lead.
+ * The « Appels IA » demo request. Same endpoint, queue and validation path as the diagnostic form; its three
+ * questions (calls a week, locations, ordering system) are required here and stored with the lead.
  */
 export default function PilotForm({ locale }: { locale: Locale }) {
   const copy = PILOT_FORM_COPY[locale];

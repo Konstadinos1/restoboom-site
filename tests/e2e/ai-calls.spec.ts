@@ -2,8 +2,8 @@ import { expect, isLeadRequest, setConsent, test } from "./fixtures";
 
 test.beforeEach(async ({ page }) => setConsent(page, "denied"));
 
-/** Claims the owner ruled out for « Appels IA » (Dec 13 2026): live with clients, orders, ROI, prices, dates. */
-const FORBIDDEN_PILOT_CLAIM = /\$|déjà offert|déjà en service|already live|nos clients l'utilisent|plus de commandes garanties|guaranteed|commandes? (?:directement )?dans votre caisse via|service au volant/i;
+/** Claims « Appels IA » must never make: clients already using it, guaranteed results, orders into the POS, old wording. */
+const FORBIDDEN_CLAIM = /nos clients l'utilisent|déjà utilisé par|already used by|our clients use|garantis|guaranteed|commandes? (?:directement )?dans votre caisse via|service au volant|projet pilote|pilot/i;
 
 test("the menu lists Vidéo, Forfaits, Appels IA and Sur mesure, and marks the service page as current @desktop-only", async ({ page }) => {
   await page.goto("appels-ia/");
@@ -30,16 +30,18 @@ test("the home page still leads with video", async ({ page }) => {
   await expect(page.locator("[data-tier]")).toHaveCount(3);
 });
 
-for (const [path, status, faqPrice] of [
-  ["appels-ia/", "Projet pilote sur invitation. Ce service n'est pas encore offert à nos clients", "aucun prix n'est affiché"],
-  ["en/ai-calls/", "Invitation-only pilot. This service isn't offered to our clients yet", "No price is shown"],
+for (const [path, price, unit, setup] of [
+  ["appels-ia/", /^297\s\$$/, "par mois, par adresse", "Aucuns frais de mise en place."],
+  ["en/ai-calls/", /^\$297$/, "a month, per location", "No setup fee."],
 ] as const) {
-  test(`${path} says it's a pilot by application, shows no price and makes no ruled-out claim`, async ({ page }) => {
+  test(`${path} shows $297 a month with no setup fee and makes no ruled-out claim`, async ({ page }) => {
     await page.goto(path);
-    await expect(page.getByTestId("pilot-status")).toContainText(status);
-    await expect(page.locator("main")).toContainText(faqPrice);
-    await expect(page.locator("main")).not.toContainText(FORBIDDEN_PILOT_CLAIM);
-    await expect(page.locator("main")).not.toContainText(/\b(?:497|950|3[\s ,]?500)\b/);
+    const box = page.getByTestId("ai-calls-price");
+    await expect(box.locator(".display-price")).toHaveText(price);
+    await expect(box).toContainText(unit);
+    await expect(box).toContainText(setup);
+    await expect(page.locator("main")).not.toContainText(FORBIDDEN_CLAIM);
+    await expect(page.locator("main")).not.toContainText(/\b(?:497|950)\b/);
   });
 }
 
@@ -59,14 +61,14 @@ test("Sur mesure is quote only, with a paid discovery first and no build price",
   await expect(page).toHaveURL(/\/diagnostic\/$/);
 });
 
-test("the hero button jumps to the pilot application", async ({ page }) => {
+test("the demo button jumps to the request form", async ({ page }) => {
   await page.goto("appels-ia/");
-  await page.getByRole("link", { name: "Poser ma candidature" }).click();
+  await page.getByRole("link", { name: "Demander une démo" }).click();
   await expect(page).toHaveURL(/#candidature$/);
   await expect(page.getByTestId("pilot-form")).toBeInViewport();
 });
 
-test("empty pilot application: the three pilot questions and contact fields are flagged, nothing is sent", async ({ page, captured }) => {
+test("empty demo request: the three call questions and contact fields are flagged, nothing is sent", async ({ page, captured }) => {
   await page.goto("appels-ia/");
   await page.getByTestId("lead-submit").click();
   await expect(page.locator("form [role=alert]")).toHaveText("Corrigez les champs indiqués.");
@@ -78,7 +80,7 @@ test("empty pilot application: the three pilot questions and contact fields are 
   expect(captured.leads).toHaveLength(0);
 });
 
-test("happy path: the application posts the pilot answers with the pilot source, then confirms", async ({ page, captured }) => {
+test("happy path: the demo request posts the three answers with the Appels IA source, then confirms", async ({ page, captured }) => {
   await page.goto("appels-ia/");
   await page.selectOption("#df-pilot_weekly_calls", "300-700");
   await page.selectOption("#df-locations", "2-5");
@@ -89,10 +91,10 @@ test("happy path: the application posts the pilot answers with the pilot source,
   await page.fill("#df-phone", "(450) 555-0199");
   await page.check("#df-consent");
   await Promise.all([page.waitForRequest(isLeadRequest), page.getByTestId("lead-submit").click()]);
-  await expect(page.getByTestId("lead-success")).toContainText("Merci, votre candidature est reçue.");
+  await expect(page.getByTestId("lead-success")).toContainText("On vous écrit dans les 2 jours ouvrables pour fixer la démo d'Appels IA.");
   expect(captured.leads).toHaveLength(1);
   expect(captured.leads[0]).toMatchObject({
-    source: "appels-ia-pilot",
+    source: "appels-ia",
     pilot_weekly_calls: "300-700",
     locations: "2-5",
     pilot_ordering_system: "Caisse et commandes au téléphone",
@@ -103,7 +105,7 @@ test("happy path: the application posts the pilot answers with the pilot source,
   });
 });
 
-test("the diagnostic form still sends no pilot answers", async ({ page, captured }) => {
+test("the diagnostic form still sends no Appels IA answers", async ({ page, captured }) => {
   await page.goto("diagnostic/");
   await page.fill("#df-name", "Julie Tremblay");
   await page.fill("#df-email", "julie@resto.ca");
@@ -116,7 +118,7 @@ test("the diagnostic form still sends no pilot answers", async ({ page, captured
 
 test.describe("when the lead backend fails", () => {
   test.use({ leadStatus: { code: 500 } });
-  test("the English application shows the failure line with the email fallback", async ({ page }) => {
+  test("the English demo request shows the failure line with the email fallback", async ({ page }) => {
     await page.goto("en/ai-calls/");
     await page.selectOption("#df-pilot_weekly_calls", "unknown");
     await page.selectOption("#df-locations", "6+");
@@ -127,6 +129,6 @@ test.describe("when the lead backend fails", () => {
     await page.check("#df-consent");
     await page.getByTestId("lead-submit").click();
     await expect(page.getByTestId("lead-status")).toContainText("Something went wrong. Try again or write to us:");
-    await expect(page.getByTestId("lead-status").getByRole("link")).toHaveAttribute("href", /subject=Application%20for%20the%20AI%20calls%20pilot/);
+    await expect(page.getByTestId("lead-status").getByRole("link")).toHaveAttribute("href", /subject=AI%20calls%20demo/);
   });
 });

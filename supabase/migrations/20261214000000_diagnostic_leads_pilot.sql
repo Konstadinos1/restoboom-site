@@ -1,5 +1,5 @@
--- « Appels IA » pilot application: two answers stored with the lead, in the same table and queue as the
--- diagnostic form (source = 'appels-ia-pilot'). Additive and nullable: existing rows and the diagnostic form
+-- « Appels IA » demo request: two answers stored with the lead, in the same table and queue as the
+-- diagnostic form (source = 'appels-ia'). Columns keep the pilot_ prefix from the first draft of the page. Additive and nullable: existing rows and the diagnostic form
 -- are unaffected. Run before deploying the diagnostic-lead and restoboom-admin functions that read them.
 alter table public.diagnostic_leads
   add column if not exists pilot_weekly_calls text,

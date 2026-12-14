@@ -101,7 +101,7 @@ function respondToChoice(state: ConciergeState, id: string): Turn {
   switch (id) {
     case "services": return chatReply(state, bot(SERVICES_OVERVIEW[locale], { choices: optionChoices(["svc-growth", "svc-ai", "svc-software"], locale) }));
     case "svc-growth": return chatReply(state, bot(SERVICE_ANSWERS[id][locale], { formLink: true, pricingLink: true }));
-    // The pilot has its own application on the Appels IA page, so the diagnostic form isn't offered for it.
+    // Appels IA has its own demo request on its page, so the diagnostic form isn't offered for it.
     case "svc-ai": return chatReply(state, bot(SERVICE_ANSWERS[id][locale], { pageLink: "aiCalls" }));
     case "svc-software": return chatReply(state, bot(SERVICE_ANSWERS[id][locale], { formLink: true, pageLink: "custom" }));
     case "guide": return { state: { ...state, mode: { kind: "guide", answers: {} } }, messages: [guideQuestion("type", locale)] };

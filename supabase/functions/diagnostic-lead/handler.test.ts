@@ -165,11 +165,11 @@ Deno.test("diagnostic-lead handler", async (t) => {
       Deno.env.set("RESEND_API_URL", `${fake.url}/emails`);
       try {
         const before = fake.rows.length;
-        const pilot = { ...validLead, source: "appels-ia-pilot", locations: "6+", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse et papier" };
+        const pilot = { ...validLead, source: "appels-ia", locations: "6+", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse et papier" };
         assertEquals((await handleLeadRequest(post(pilot, "192.0.2.161"))).status, 201);
-        assertEquals([fake.rows[before].source, fake.rows[before].pilot_weekly_calls, fake.rows[before].pilot_ordering_system], ["appels-ia-pilot", "300-700", "Caisse et papier"]);
+        assertEquals([fake.rows[before].source, fake.rows[before].pilot_weekly_calls, fake.rows[before].pilot_ordering_system], ["appels-ia", "300-700", "Caisse et papier"]);
         const { body } = fake.emails.at(-1)!;
-        assertEquals(body.subject, "Pilote Appels IA : Resto du Coin");
+        assertEquals(body.subject, "Appels IA : Resto du Coin");
         assert(String(body.text).includes("Appels par semaine : 300 à 700") && String(body.text).includes("Système de commande : Caisse et papier"));
       } finally {
         for (const k of ["RESEND_API_KEY", "LEAD_ALERT_TO", "RESEND_API_URL"]) Deno.env.delete(k);

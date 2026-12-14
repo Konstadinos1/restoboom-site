@@ -45,7 +45,7 @@ function LeadCard({ lead, onChange }: { lead: AdminLead; onChange: (id: string, 
           <p className="text-[18px] font-bold text-[#1F1411]">{lead.restaurant}</p>
           {isPilotLead(lead) && (
             <p className="mt-1 inline-block rounded-full bg-[#1F1411] px-3 py-0.5 text-[13px] font-semibold text-white" data-testid="admin-pilot-badge">
-              Candidature pilote Appels IA
+              Demande Appels IA
             </p>
           )}
           <p className="text-[14px] text-[#6E5E59]">Reçue le {formatAdminDate(lead.created_at)}</p>

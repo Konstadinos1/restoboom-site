@@ -9,7 +9,7 @@ export const LOCATION_BUCKETS = ["1", "2-5", "6+"] as const;
 /** Calls a week, as the owner estimates them on the « Appels IA » pilot application. */
 export const WEEKLY_CALL_BUCKETS = ["lt100", "100-300", "300-700", "700+", "unknown"] as const;
 /** `source` of a lead sent from the « Appels IA » pilot application (the diagnostic form sends "marketing-site"). */
-export const PILOT_SOURCE = "appels-ia-pilot";
+export const PILOT_SOURCE = "appels-ia";
 export const MAX_ORDERING_SYSTEM_LENGTH = 100;
 export const MAX_TEXT_LENGTH = 200;
 export const MAX_URL_LENGTH = 500;

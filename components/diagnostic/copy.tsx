@@ -129,16 +129,16 @@ function pilotCopy(locale: Locale, overrides: Pick<FormCopy, "submit" | "success
   return { ...base, ...overrides, fields: { ...base.fields, ...PILOT_FIELDS[locale] } };
 }
 
-/** « Appels IA » pilot application strings: the diagnostic form's, plus the pilot questions and its own outcome. */
+/** « Appels IA » demo request strings: the diagnostic form's, plus the three call questions and its own outcome. */
 export const PILOT_FORM_COPY: Record<Locale, PilotFormCopy> = {
   fr: pilotCopy("fr", {
-    submit: "Envoyer ma candidature",
-    success: { h: "Merci, votre candidature est reçue.", p: "On la lit et on vous écrit dans les 2 jours ouvrables. Une candidature ne garantit pas une place au pilote." },
-    mailSubject: "Candidature au projet pilote Appels IA",
+    submit: "Demander ma démo",
+    success: { h: "Merci, c'est reçu.", p: "On vous écrit dans les 2 jours ouvrables pour fixer la démo d'Appels IA." },
+    mailSubject: "Démo Appels IA",
   }),
   en: pilotCopy("en", {
-    submit: "Send my application",
-    success: { h: "Thanks, your application is in.", p: "We'll read it and write back within 2 business days. Applying doesn't guarantee a pilot spot." },
-    mailSubject: "Application for the AI calls pilot",
+    submit: "Request my demo",
+    success: { h: "Thanks, it's in.", p: "We'll write back within 2 business days to set up your AI calls demo." },
+    mailSubject: "AI calls demo",
   }),
 };
