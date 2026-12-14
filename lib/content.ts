@@ -132,7 +132,7 @@ const fr: HomeContent = {
     p: "RestoBoom vient du plancher, pas d'une agence. Son fondateur a passé trente ans dans la restauration rapide : le rush du vendredi soir, le téléphone qui sonne quand tout le monde est au four, le temps qui manque pour le reste. Chaque service est bâti pour ce quotidien-là.",
     honest: "Pas de faux témoignages ici. Regardez plutôt un appel.",
     demo: {
-      h: "Un appel Appels IA, en 30 secondes.",
+      h: "Un appel de démo, en 30 secondes.",
       p: "Un appel scénarisé à une pizzéria inventée pour la démo. Ensuite, posez vos propres questions.",
       link: "Tout sur Appels IA",
     },
@@ -251,7 +251,7 @@ const en: HomeContent = {
     p: "RestoBoom comes from the floor, not from an agency. Its founder has spent thirty years in fast food: the Friday-night rush, the phone ringing while everyone is at the oven, the time that's never there for everything else. Every service is built for that day-to-day.",
     honest: "No made-up testimonials here. Watch a call instead.",
     demo: {
-      h: "An AI calls call, in 30 seconds.",
+      h: "A 30-second demo call.",
       p: "A scripted call to a pizzeria made up for the demo. Then ask your own questions.",
       link: "All about AI calls",
     },
