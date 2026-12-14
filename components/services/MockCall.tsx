@@ -83,6 +83,8 @@ export default function MockCall({ locale }: { locale: Locale }) {
 
   function ask(q: string, a: string) {
     setExtra((lines) => [...lines, { who: "caller", text: q }]);
+    // The questions sit under the call screen; bring the screen back into view so the answer isn't missed.
+    scroller.current?.scrollIntoView({ block: "nearest", behavior: reducedMotion.current ? "auto" : "smooth" });
     const answer = () => {
       setExtra((lines) => [...lines, { who: "assistant", text: a }]);
       setAnswering(false);
@@ -117,7 +119,7 @@ export default function MockCall({ locale }: { locale: Locale }) {
         tabIndex={0}
         role="region"
         aria-label={t.mock.status}
-        className={`mt-4 overflow-y-auto pr-1 ${phase === "static" ? "" : "h-[24rem]"}`}
+        className={`mt-4 overflow-y-auto pr-1 [scrollbar-color:rgb(255_255_255/0.35)_transparent] [scrollbar-width:thin] ${phase === "static" ? "" : "h-[22rem]"}`}
         data-testid="mock-call-screen"
       >
         <ol className="space-y-3" aria-live="polite" data-testid="mock-call-lines">
