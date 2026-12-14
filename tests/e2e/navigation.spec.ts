@@ -52,12 +52,13 @@ test("skip link moves focus to main content", async ({ page }) => {
 
 test("FAQ items expand and collapse", async ({ page }) => {
   await page.goto("./");
-  const q = page.getByText("Qui filme et qui monte ?");
+  const q = page.getByText("Dois-je prendre les trois services ?");
+  const answer = page.getByText("Non. Chaque service se prend seul, avec sa propre entente.", { exact: false });
   await q.scrollIntoViewIfNeeded();
   await q.click();
-  await expect(page.getByText("RestoBoom. On vient filmer chez vous et on fait le montage.", { exact: false })).toBeVisible();
+  await expect(answer).toBeVisible();
   await q.click();
-  await expect(page.getByText("RestoBoom. On vient filmer chez vous et on fait le montage.", { exact: false })).toBeHidden();
+  await expect(answer).toBeHidden();
 });
 
 test("the pricing link is marked as the current page on the pricing page @desktop-only", async ({ page }) => {

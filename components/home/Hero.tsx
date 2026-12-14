@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { HOME } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
-import HeroPhone from "./HeroPhone";
-import { CheckIcon, ROUTES } from "./shared";
+import OrderTicket from "./OrderTicket";
+import { CheckIcon, ROUTES, SERVICES_ANCHOR } from "./shared";
 
+/** One outcome up top (more orders), with the three services right below as the ways to get there. */
 export default function Hero({ locale }: { locale: Locale }) {
   const t = HOME[locale].hero;
   return (
@@ -12,12 +13,12 @@ export default function Hero({ locale }: { locale: Locale }) {
         <h1 id="hero-h1" className="display-xl max-w-[12em]">
           {t.h1}
         </h1>
-        <p className="lede mt-7 max-w-[30em]">{t.sub}</p>
+        <p className="lede mt-7 max-w-[32em]">{t.sub}</p>
         <div className="mt-9 flex flex-wrap items-center gap-3.5">
           <Link href={ROUTES[locale].diagnostic} className="btn btn-primary btn-lg" data-track="cta_click" data-track-label="hero_primary">
             {t.ctaPrimary}
           </Link>
-          <Link href="#tarifs" className="btn btn-outline btn-lg" data-track="cta_click" data-track-label="hero_secondary">
+          <Link href={`#${SERVICES_ANCHOR}`} className="btn btn-outline btn-lg" data-track="cta_click" data-track-label="hero_secondary">
             {t.ctaSecondary}
           </Link>
         </div>
@@ -30,7 +31,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </div>
-      <HeroPhone thread={t.thread} />
+      <OrderTicket ticket={t.ticket} />
     </section>
   );
 }

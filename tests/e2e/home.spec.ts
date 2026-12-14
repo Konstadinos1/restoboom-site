@@ -17,7 +17,7 @@ test.describe("home page", () => {
   test("every visitor sees the same headline, whatever their A/B bucket", async ({ page }) => {
     for (const bucket of ["a", "b"]) {
       await page.goto(`./?ab_hero=${bucket}`);
-      await expect(page.locator("h1")).toHaveText("Du contenu qui donne envie de commander.");
+      await expect(page.locator("h1")).toHaveText("Plus de commandes pour votre resto rapide.");
     }
   });
 
@@ -51,52 +51,74 @@ test.describe("home page", () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto("http://localhost:4173/restoboom-site/");
-    await expect(page.getByRole("heading", { name: "Du plan au rapport, on s'occupe de vos vidéos." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Trois façons d'aller chercher plus de commandes." })).toBeVisible();
+    await expect(page.getByTestId("mock-call-lines").locator("li")).toHaveCount(7);
     await ctx.close();
   });
 
-  test("the hero's secondary button jumps to the prices on the same page", async ({ page }) => {
+  test("the hero's secondary button jumps to the three services on the same page", async ({ page }) => {
     await page.goto("./");
-    await page.getByRole("link", { name: "Voir les forfaits" }).click();
-    await expect(page).toHaveURL(/\/restoboom-site\/#tarifs$/);
-    await expect(page.getByRole("heading", { name: "Trois forfaits vidéo. Des prix clairs." })).toBeInViewport();
+    await page.getByRole("link", { name: "Voir les trois services" }).click();
+    await expect(page).toHaveURL(/\/restoboom-site\/#services$/);
+    await expect(page.getByRole("heading", { name: "Trois façons d'aller chercher plus de commandes." })).toBeInViewport();
   });
 });
 
-test("the hero thread plays in order: missed call, text, reply, confirmation", async ({ page }) => {
+const SERVICE_LINKS = {
+  fr: [
+    ["Vidéo", /1\s195\s\$/, "Voir les forfaits vidéo", /\/tarifs\/$/],
+    ["Appels IA", /297\s\$/, "Voir Appels IA", /\/appels-ia\/$/],
+    ["Sur mesure", /Sur soumission/, "Voir Sur mesure", /\/sur-mesure\/$/],
+  ],
+  en: [
+    ["Video", /\$1,195/, "See the video packages", /\/en\/pricing\/$/],
+    ["AI calls", /\$297/, "See AI calls", /\/en\/ai-calls\/$/],
+    ["Custom", /Quoted/, "See Custom", /\/en\/custom\/$/],
+  ],
+} as const;
+
+for (const [locale, path] of [["fr", "./"], ["en", "en/"]] as const) {
+  test(`${locale} home: three numbered services, each with its price and a link to its own page`, async ({ page }) => {
+    await setConsent(page, "denied");
+    const blocks = page.locator("[data-service]");
+    for (const [i, [tag, price, link, url]] of SERVICE_LINKS[locale].entries()) {
+      await page.goto(path);
+      await expect(blocks).toHaveCount(3);
+      const block = blocks.nth(i);
+      await expect(block).toContainText(tag);
+      await expect(block.getByTestId("service-price")).toContainText(price);
+      await block.getByRole("link", { name: link }).click();
+      await expect(page).toHaveURL(url);
+    }
+  });
+}
+
+test("the order ticket lists the three services as plain text", async ({ page }) => {
   await setConsent(page, "denied");
   await page.goto("./");
-  const phone = page.getByRole("figure", { name: "Exemple d'échange pour approuver un clip" });
-  const lines = phone.locator(".thread-step");
-  await expect(lines).toHaveCount(5);
-  await phone.scrollIntoViewIfNeeded();
-  const delays = await lines.evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).animationDelay)));
-  expect(delays).toEqual([...delays].sort((a, b) => a - b));
-  await expect(lines.last()).toHaveCSS("opacity", "1", { timeout: 5_000 });
-  await expect(phone).toContainText("Rien ne sort sans votre OK.");
-  await expect(phone.getByText("Exemple illustratif, pas un client réel")).toBeVisible();
+  const ticket = page.getByRole("figure", { name: /bon de commande/ });
+  await expect(ticket.locator("li")).toHaveText([/Vidéo/, /Appels IA/, /Sur mesure/]);
+  await expect(ticket).toContainText("Prenez un service, deux ou les trois.");
 });
 
-test("on a phone the thread waits below the fold until it is scrolled into view", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "the phone is above the fold on desktop");
+test("the proof band plays the Appels IA demo call and links to the full demo", async ({ page }) => {
   await setConsent(page, "denied");
   await page.goto("./");
-  const phone = page.locator("figure:has(.thread-step)");
-  await expect(phone).toHaveAttribute("data-waiting");
-  await page.waitForTimeout(3_500);
-  await expect(phone.locator(".thread-step").first()).toHaveCSS("opacity", "0");
-  await phone.scrollIntoViewIfNeeded();
-  await expect(phone).not.toHaveAttribute("data-waiting", /.*/);
-  await expect(phone.locator(".thread-step").last()).toHaveCSS("opacity", "1", { timeout: 5_000 });
+  const demo = page.getByTestId("home-demo");
+  await demo.scrollIntoViewIfNeeded();
+  await expect(page.getByText("Pas de faux témoignages ici. Regardez plutôt un appel.")).toBeVisible();
+  await demo.getByTestId("mock-call-play").click();
+  await expect(demo.getByTestId("mock-call")).toHaveAttribute("data-phase", "playing");
+  await expect(demo.getByTestId("mock-call-lines").locator("li").first()).toContainText("Pizzéria Boom");
+  await demo.getByRole("link", { name: "Tout sur Appels IA" }).click();
+  await expect(page).toHaveURL(/\/appels-ia\/#demo$/);
 });
 
-test("with reduced motion the whole thread is there from the first frame", async ({ browser }) => {
-  const ctx = await browser.newContext({ reducedMotion: "reduce" });
-  const page = await ctx.newPage();
-  await page.goto("http://localhost:4173/restoboom-site/");
-  const opacities = await page.locator(".thread-step").evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
-  expect(opacities).toEqual(["1", "1", "1", "1", "1"]);
-  await ctx.close();
+test("the header's Vidéo link still lands on the video service", async ({ page }) => {
+  await setConsent(page, "denied");
+  await page.goto("./#plateforme");
+  await expect(page.locator("#plateforme")).toHaveAttribute("data-service", "video");
+  await expect(page.locator("#plateforme")).toBeInViewport();
 });
 
 test("unknown routes get the branded 404", async ({ page }) => {

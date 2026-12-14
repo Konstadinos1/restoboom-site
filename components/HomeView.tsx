@@ -3,8 +3,9 @@ import { HOME } from "@/lib/content";
 import { faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import JsonLd from "./JsonLd";
 import Hero from "./home/Hero";
-import { Compliance, Platform, SceneBand, Samples, Steps } from "./home/Product";
-import { Closer, FaqSection, Pricing } from "./home/Closing";
+import Services from "./home/Services";
+import { Proof, Trust } from "./home/Proof";
+import { Closer, FaqSection } from "./home/Closing";
 
 export default function HomeView({ locale }: { locale: Locale }) {
   const c = HOME[locale];
@@ -12,12 +13,9 @@ export default function HomeView({ locale }: { locale: Locale }) {
     <>
       <JsonLd data={[serviceJsonLd(locale, c.meta.title, c.meta.description), faqJsonLd(c.faq.items)]} />
       <Hero locale={locale} />
-      <SceneBand locale={locale} />
-      <Platform locale={locale} />
-      <Steps locale={locale} />
-      <Samples locale={locale} />
-      <Compliance locale={locale} />
-      <Pricing locale={locale} />
+      <Services locale={locale} />
+      <Proof locale={locale} />
+      <Trust locale={locale} />
       <FaqSection locale={locale} />
       <Closer locale={locale} />
     </>

@@ -111,9 +111,9 @@ test("no blue anywhere: every painted colour is red, warm neutral, black or whit
   }
 });
 
-test("every package card's price line sits at the same height, on home and on the packages page", async ({ page, isMobile }) => {
+test("every package card's price line sits at the same height on the packages pages", async ({ page, isMobile }) => {
   test.skip(isMobile, "cards stack on phones; this checks the three-across layout");
-  for (const path of ["./", "tarifs/", "en/pricing/"]) {
+  for (const path of ["tarifs/", "en/pricing/"]) {
     await page.goto(path);
     const tops = await page.locator("[data-tier] .display-price").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
     expect(new Set(tops).size, `${path} ${tops}`).toBe(1);

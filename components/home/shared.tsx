@@ -1,3 +1,6 @@
+/** The home page section that lists the three services (the hero's second button jumps here). */
+export const SERVICES_ANCHOR = "services";
+
 export const ROUTES = {
   fr: { diagnostic: "/diagnostic/", pricing: "/tarifs/", aiCalls: "/appels-ia/", custom: "/sur-mesure/" },
   en: { diagnostic: "/en/diagnostic/", pricing: "/en/pricing/", aiCalls: "/en/ai-calls/", custom: "/en/custom/" },

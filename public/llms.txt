@@ -1,6 +1,6 @@
 # RestoBoom
 
-> RestoBoom plans, films and edits short-form video for Québec fast-food restaurants (restauration rapide: pizzerias, casse-croûtes and similar counter-service spots), filming first in Laval and Greater Montréal, Québec French first, English when needed. Three monthly video plans in CAD, plus tax: Essential $1,195 (1 shoot, 3 clips), Growth $1,895 (1 shoot, 6 clips, content calendar, review call), Premium $3,295 (2 shoots, 12 clips, ad-ready cuts). One-time Launch package: $1,695.
+> RestoBoom helps Québec fast-food restaurants bring in more orders without taking the owner's time, through three services: short-form video, AI call answering (Appels IA) and AI consulting (Sur mesure). For video, RestoBoom plans, films and edits short-form video for Québec fast-food restaurants (restauration rapide: pizzerias, casse-croûtes and similar counter-service spots), filming first in Laval and Greater Montréal, Québec French first, English when needed. Three monthly video plans in CAD, plus tax: Essential $1,195 (1 shoot, 3 clips), Growth $1,895 (1 shoot, 6 clips, content calendar, review call), Premium $3,295 (2 shoots, 12 clips, ad-ready cuts). One-time Launch package: $1,695.
 
 ## Key facts
 - Every plan: a strategy brief (audience, signature items, goal), hooks and a shot list, on-site shoots by RestoBoom, captioned vertical clips edited by RestoBoom, and a monthly report. Launch (one time): brief, one shoot, 4 clips and a release plan.
@@ -14,7 +14,7 @@
 - Sur mesure (Custom): AI consulting and implementation (AI agents, large language models), quote only. A paid discovery comes first, then a written quote before any implementation.
 
 ## Pages
-- [Accueil (FR)](https://restoboom.com/): marketing, étapes, approbation, forfaits, FAQ
+- [Accueil (FR)](https://restoboom.com/): les trois services et leurs prix, démo d'appel Appels IA, approbation, FAQ
 - [Home (EN)](https://restoboom.com/en/)
 - [Forfaits (FR)](https://restoboom.com/tarifs/) · [Packages (EN)](https://restoboom.com/en/pricing/)
 - [Appels IA (FR)](https://restoboom.com/appels-ia/) · [AI calls (EN)](https://restoboom.com/en/ai-calls/)
