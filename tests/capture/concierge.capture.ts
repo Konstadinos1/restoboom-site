@@ -77,7 +77,7 @@ test("English, language switch, unknown question, contact details, rate limit", 
 
 test("button placement against the inquiry buttons, and the failure fallback", async ({ page }, info) => {
   await page.goto("./");
-  await page.locator("section.bg-ketchup .btn").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.locator("section[aria-labelledby=closer-h2] .btn").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   await shot(page, info, "16-launcher-near-closing-cta");
   await page.goto("diagnostic/");
   await page.getByTestId("lead-submit").evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
