@@ -62,7 +62,9 @@ the pricing pillars, the bistro, the vault. The live 3D only runs on the home pa
   publishes it to `https://konstadinos1.github.io/restoboom-site/preview/pr-<number>/` (the PR shows a
   "View deployment" button). Previews are `noindex` with canonical URLs on production, and are removed when the
   PR closes. A deploy from `main` republishes gh-pages from scratch, so open PRs get their preview back on their
-  next push.
+  next push. Preview jobs publish with `scripts/preview-pages.sh`, in a concurrency group per PR and never in
+  the deploy's group (GitHub keeps one pending job per group, so sharing it once let preview clean-ups cancel a
+  deploy of `main`); each push starts from the current gh-pages and retries if another job got there first.
 - **Production health** (`site-health.yml`, Mondays): every sitemap URL must return 200, and Lighthouse
   budgets are checked against the live site.
 - **Dependabot**: weekly npm (grouped minor/patch), monthly Actions.
