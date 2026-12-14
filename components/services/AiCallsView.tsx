@@ -1,5 +1,6 @@
 import Faq from "@/components/Faq";
 import PilotForm from "@/components/PilotForm";
+import DemoCall from "@/components/services/DemoCall";
 import { CheckIcon } from "@/components/home/shared";
 import type { Locale } from "@/lib/i18n";
 import { AI_CALLS } from "@/lib/services";
@@ -118,6 +119,7 @@ export default function AiCallsView({ locale }: { locale: Locale }) {
   return (
     <>
       <Intro locale={locale} />
+      <DemoCall locale={locale} />
       <Audience locale={locale} />
       <Scope locale={locale} />
       <PilotSteps locale={locale} />

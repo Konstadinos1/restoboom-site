@@ -132,3 +132,29 @@ test.describe("when the lead backend fails", () => {
     await expect(page.getByTestId("lead-status").getByRole("link")).toHaveAttribute("href", /subject=AI%20calls%20demo/);
   });
 });
+
+for (const [path, h2, soon, firstLine] of [
+  ["appels-ia/", "Appelez la démo.", "Le numéro de démo arrive bientôt.", /assistant démo de RestoBoom, la pizzeria est inventée/],
+  ["en/ai-calls/", "Call the demo.", "The demo number is coming soon.", /RestoBoom's demo assistant, and the pizzeria is made up/],
+] as const) {
+  test(`${path}: with no demo number set, the demo section says the number is coming and shows the sample exchange`, async ({ page }) => {
+    await page.goto(path);
+    const demo = page.locator("section#demo");
+    await expect(demo.getByRole("heading", { level: 2 })).toHaveText(h2);
+    await expect(demo.getByTestId("demo-number-soon")).toContainText(soon);
+    await expect(demo.locator('a[href^="tel:"]')).toHaveCount(0);
+    await expect(demo.getByTestId("demo-audio")).toHaveCount(0);
+    await expect(demo.getByTestId("demo-audio-soon")).toBeVisible();
+    const transcript = demo.getByTestId("demo-transcript");
+    await expect(transcript).toHaveAttribute("open", "");
+    await expect(transcript.locator("dd").first()).toHaveText(firstLine);
+    await expect(transcript.locator("dd").last()).toContainText(path === "appels-ia/" ? "sans danger" : "safe");
+    await expect(demo).not.toContainText(FORBIDDEN_CLAIM);
+  });
+}
+
+test("the demo section sits right under the price, before « Pour qui ? »", async ({ page }) => {
+  await page.goto("appels-ia/");
+  const order = await page.locator("main section").evaluateAll((els) => els.map((el) => el.getAttribute("aria-labelledby")));
+  expect(order.slice(0, 3)).toEqual(["ai-calls-h1", "ai-calls-demo-h2", "ai-calls-audience-h2"]);
+});
