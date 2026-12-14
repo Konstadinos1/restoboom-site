@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { DEMO_CALL, formatCallTime, mockCallDelays, type Line } from "@/lib/demoCall";
 
@@ -38,6 +38,7 @@ export default function MockCall({ locale }: { locale: Locale }) {
   const [elapsed, setElapsed] = useState(0);
   const timers = useRef<number[]>([]);
   const reducedMotion = useRef(false);
+  const scroller = useRef<HTMLDivElement>(null);
 
   function clearTimers() {
     for (const id of timers.current) window.clearTimeout(id);
@@ -93,6 +94,14 @@ export default function MockCall({ locale }: { locale: Locale }) {
 
   const lines = [...t.lines.slice(0, shown), ...extra];
   const typing = (phase === "playing" && shown < t.lines.length) || answering;
+  // The next speaker "types": the assistant while a tapped question waits, otherwise whoever speaks the next scripted line.
+  const typingWho = answering ? "assistant" : t.lines[shown]?.who ?? "assistant";
+
+  // Keep the newest line in view inside the fixed-height screen (the page itself never moves).
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (el && phase !== "static") el.scrollTop = el.scrollHeight;
+  }, [lines.length, typing, phase]);
 
   return (
     <div className="mt-5 rounded-[24px] bg-ink p-5 text-white" data-testid="mock-call" data-phase={phase}>
@@ -103,23 +112,33 @@ export default function MockCall({ locale }: { locale: Locale }) {
           {phase !== "static" && phase !== "idle" ? <span aria-hidden="true"> · {formatCallTime(elapsed)}</span> : null}
         </p>
       </div>
-      <ol className="mt-4 space-y-3" aria-live="polite" data-testid="mock-call-lines">
-        {lines.map((line, i) => (
-          <Bubble key={i} line={line} label={t.speakers[line.who]} />
-        ))}
-      </ol>
-      {typing ? (
-        <p aria-hidden="true" className="mt-3 inline-block rounded-2xl bg-white/15 px-4 py-2 tracking-[0.3em]">
-          •••
-        </p>
-      ) : null}
-      {phase === "done" ? <p className="mt-4 text-[0.9375rem] text-white/80">{t.mock.ended}</p> : null}
-      {phase === "idle" || phase === "done" ? (
+      <div
+        ref={scroller}
+        tabIndex={0}
+        role="region"
+        aria-label={t.mock.status}
+        className={`mt-4 overflow-y-auto pr-1 ${phase === "static" ? "" : "h-[24rem]"}`}
+        data-testid="mock-call-screen"
+      >
+        <ol className="space-y-3" aria-live="polite" data-testid="mock-call-lines">
+          {lines.map((line, i) => (
+            <Bubble key={i} line={line} label={t.speakers[line.who]} />
+          ))}
+        </ol>
+        {phase === "idle" && lines.length === 0 ? <p className="grid h-full place-items-center text-center text-white/80">{t.mock.idle}</p> : null}
+        {phase === "done" && extra.length === 0 ? <p className="mt-4 text-[0.9375rem] text-white/80">{t.mock.ended}</p> : null}
+        {typing ? (
+          <p aria-hidden="true" className={`mt-3 flex ${typingWho === "caller" ? "justify-end" : "justify-start"}`}>
+            <span className="rounded-2xl bg-white/15 px-4 py-2 tracking-[0.3em]">•••</span>
+          </p>
+        ) : null}
+      </div>
+      {phase !== "static" ? (
         <button type="button" onClick={play} className="btn btn-primary mt-5" data-track="demo_mock_call" data-track-label={`play_${locale}`} data-testid="mock-call-play">
-          {phase === "idle" ? t.mock.play : t.mock.replay}
+          {phase === "idle" ? t.mock.play : phase === "playing" ? t.mock.restart : t.mock.replay}
         </button>
       ) : null}
-      {phase === "done" ? (
+      {phase !== "static" ? (
         <div className="mt-6 border-t border-white/20 pt-4">
           <p className="font-semibold">{t.mock.askH}</p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -127,7 +146,7 @@ export default function MockCall({ locale }: { locale: Locale }) {
               <button
                 key={item.q}
                 type="button"
-                disabled={answering}
+                disabled={answering || phase === "playing"}
                 onClick={() => ask(item.q, item.a)}
                 className="btn border-2 border-white/60 text-white hover:border-white disabled:opacity-60"
                 data-track="demo_mock_ask"

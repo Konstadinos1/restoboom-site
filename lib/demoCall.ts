@@ -79,7 +79,7 @@ export type DemoCallContent = {
   listen: { h: string; caption: string; soon: string; transcript: string };
   speakers: { assistant: string; caller: string };
   lines: readonly Line[];
-  mock: { title: string; status: string; play: string; replay: string; ended: string; askH: string; asks: readonly Ask[] };
+  mock: { title: string; status: string; idle: string; play: string; restart: string; replay: string; ended: string; askH: string; asks: readonly Ask[] };
 };
 
 const fr: DemoCallContent = {
@@ -107,7 +107,9 @@ const fr: DemoCallContent = {
   mock: {
     title: "Pizzéria Boom",
     status: "Appel démo",
+    idle: "La Pizzéria Boom répond dès que vous appuyez sur « Voir l'appel ».",
     play: "Voir l'appel (30 s)",
+    restart: "Recommencer",
     replay: "Revoir l'appel",
     ended: "Fin de l'appel démo.",
     askH: "À votre tour : posez une question",
@@ -146,7 +148,9 @@ const en: DemoCallContent = {
   mock: {
     title: "Pizzéria Boom",
     status: "Demo call",
+    idle: "Pizzéria Boom answers as soon as you press \u201cWatch the call.\u201d",
     play: "Watch the call (30 s)",
+    restart: "Start over",
     replay: "Watch again",
     ended: "End of the demo call.",
     askH: "Your turn: ask a question",
