@@ -35,15 +35,20 @@ function Bubble({ message, t, locale, onNavigate }: { message: ChatMessage; t: C
       <span className="sr-only">{`${mine ? t.you : t.assistant}${locale === "fr" ? "\u00a0:" : ":"} `}</span>
       {!mine && bot.demo && <span className="concierge-demo-badge">{t.demoBadge}</span>}
       <p>{mine || locale !== "fr" ? message.text : frenchNonBreakingSpaces(message.text)}</p>
-      {!mine && (bot.formLink || bot.pricingLink) && (
+      {!mine && (bot.formLink || bot.pricingLink || bot.pageLink) && (
         <div className="concierge-links">
+          {bot.pageLink && (
+            <Link href={ROUTES[locale][bot.pageLink]} className="btn btn-outline concierge-form-link" onClick={onNavigate} data-track="cta_click" data-track-label={`concierge_${bot.pageLink}`}>
+              {bot.pageLink === "aiCalls" ? t.aiCallsLink : t.customLink}
+            </Link>
+          )}
           {bot.pricingLink && (
             <Link href={ROUTES[locale].pricing} className="btn btn-outline concierge-form-link" onClick={onNavigate} data-track="cta_click" data-track-label="concierge_pricing">
               {t.pricingLink}
             </Link>
           )}
           {bot.formLink && (
-        <Link href={ROUTES[locale].diagnostic} className="btn btn-primary concierge-form-link" onClick={onNavigate} data-track="cta_click" data-track-label="concierge_form">
+            <Link href={ROUTES[locale].diagnostic} className="btn btn-primary concierge-form-link" onClick={onNavigate} data-track="cta_click" data-track-label="concierge_form">
               {t.formLink}
             </Link>
           )}

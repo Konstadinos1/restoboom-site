@@ -9,8 +9,9 @@ A small « Questions ? » button (bottom right) that opens a French-first chat p
 
 1. explains RestoBoom's three lines from an approved fact sheet (`lib/concierge/facts.ts`):
    - **Croissance de resto / Restaurant growth** — offered (strategy, on-site filming, short-form video);
-   - **IA gérée / Managed AI** — *exploratory inquiry*, not a live offer;
-   - **Logiciels et intégrations / Custom software & integrations** — *exploratory inquiry*, not a live offer;
+   - **Appels IA / AI calls** — *invitation-only pilot*, by application on `/appels-ia/` (`/en/ai-calls/`); not
+     offered to clients yet, no price, no promise of orders or POS order entry (owner, Dec 13 2026);
+   - **Sur mesure / Custom** — quote only, paid discovery first (`/sur-mesure/`, `/en/custom/`);
 2. guides the visitor to a next step with at most three questions (restaurant type, locations, goal);
 3. hands off to the existing inquiry form (`/diagnostic/`, `/en/diagnostic/`);
 4. offers two clearly labelled **fictional** demos (`lib/concierge/demos.ts`, kept apart from the fact sheet):
@@ -22,7 +23,7 @@ Language follows the route (`/` French, `/en/` English) and switches when the vi
 ## Guard rails (tested in `tests/unit/concierge.test.ts`)
 
 - Answers only from the fact sheet; anything else gets "I don't have that answer… ask the team in the form".
-- No prices typed in the chat: price questions point to the Forfaits / Packages page (owner, Dec 11 2026), plus the form for several locations or special requests. No dollar amounts, no voice AI, never says Messenger or any channel is live,
+- No prices typed in the chat: price questions point to the Forfaits / Packages page (owner, Dec 11 2026), plus the form for several locations or special requests. No dollar amounts, never says Messenger or any channel is live, describes Appels IA only as a pilot by application,
   no promises of integrations, ROI, availability, delivery or start dates.
 - Visitor text is matched against keyword lists only. It is never executed, never treated as an instruction,
   and rendered as plain text (React escapes it).
@@ -75,7 +76,7 @@ desktop and mobile, to `evidence/concierge/`, and a video per flow to `evidence/
 ## Before real traffic (owner approvals)
 
 1. **Copy**: approve the fact sheet wording (`lib/concierge/facts.ts`), the demo wording (`lib/concierge/demos.ts`) and
-   the names "IA gérée" / "Logiciels et intégrations" as exploratory lines. Confirm the franchise demo stays text-only.
+   the « Appels IA (pilote) » and « Sur mesure » answers (Dec 13 2026). Confirm the franchise demo stays text-only.
 2. **Pricing**: resolved Dec 11 2026 — the owner chose to point price questions to the Forfaits page.
 3. **Privacy notice** (Loi 25): done Dec 11 2026 — section 8 of `/confidentialite` and `/en/privacy` says the assistant
    answers in the browser and keeps no conversation. Lawyer review is still pending on those pages.

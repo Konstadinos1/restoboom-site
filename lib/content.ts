@@ -320,7 +320,7 @@ export function frenchNonBreakingSpaces(text: string): string {
   return text.replace(/ ([?!:;»])/g, `${NBSP}$1`).replace(/« /g, `«${NBSP}`);
 }
 
-function deepMapStrings<T>(value: T, fn: (s: string) => string): T {
+export function deepMapStrings<T>(value: T, fn: (s: string) => string): T {
   if (typeof value === "string") return fn(value) as T;
   if (Array.isArray(value)) return value.map((v) => deepMapStrings(v, fn)) as T;
   if (value && typeof value === "object") {

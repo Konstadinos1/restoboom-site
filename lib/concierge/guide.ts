@@ -3,7 +3,7 @@
  * The answers only shape the wording; nothing is stored or sent, and the form is never pre-filled or submitted.
  */
 import type { Locale } from "../i18n";
-import type { Bilingual } from "./facts";
+import type { Bilingual, PageLink } from "./facts";
 
 export type GuideStep = "type" | "locations" | "goal";
 export type GuideAnswers = { type?: string; locations?: string; goal?: string };
@@ -31,7 +31,7 @@ export const GUIDE_CHOICES: Record<GuideStep, readonly Choice[]> = {
   ],
   goal: [
     { id: "video", label: { fr: "Plus de commandes avec des vidéos", en: "More orders with video" } },
-    { id: "ai", label: { fr: "Automatiser avec l'IA", en: "Automate with AI" } },
+    { id: "ai", label: { fr: "Répondre aux appels avec l'IA", en: "Answer calls with AI" } },
     { id: "software", label: { fr: "Un logiciel ou une intégration", en: "Software or an integration" } },
     { id: "unsure", label: { fr: "Je ne sais pas encore", en: "Not sure yet" } },
   ],
@@ -43,8 +43,12 @@ const RESULT: Record<string, Bilingual> = {
     en: "Restaurant growth is made for that: strategy, on-site filming and short-form video, with your OK before anything goes out. Next step: the form, for a first call with no commitment. Prices are on the Packages page.",
   },
   ai: {
-    fr: "Ce volet est exploratoire : ce n'est pas une offre en service. Décrivez votre besoin dans le formulaire, sans engagement, et on vous dira franchement si on peut aider.",
-    en: "That line is exploratory: it isn't a live offer. Describe what you need in the form, with no commitment, and we'll tell you honestly whether we can help.",
+    fr: "Appels IA est un projet pilote sur invitation : ce n'est pas encore offert à nos clients. Si votre resto reçoit beaucoup d'appels, posez votre candidature sur la page Appels IA, sans engagement. Une candidature ne garantit pas une place.",
+    en: "AI calls is an invitation-only pilot: it isn't offered to clients yet. If your restaurant gets a lot of calls, apply on the AI calls page, with no commitment. Applying doesn't guarantee a spot.",
+  },
+  software: {
+    fr: "Le Sur mesure se fait sur soumission : une découverte payée d'abord, puis une soumission écrite avant tout développement. Commencez par le formulaire, sans engagement.",
+    en: "Custom work is quote only: a paid discovery first, then a written quote before any build. Start with the form, with no commitment.",
   },
   unsure: {
     fr: "Pas de souci. Commencez par le formulaire : on en parle au premier appel, sans engagement.",
@@ -74,8 +78,20 @@ export function nextGuideStep(answers: GuideAnswers): GuideStep | null {
   return GUIDE_STEPS.find((step) => !answers[step]) ?? null;
 }
 
+function goalOf(answers: GuideAnswers): string {
+  return answers.goal && answers.goal in RESULT ? answers.goal : "unsure";
+}
+
+/** Buttons under the recommendation: the pilot applies on its own page, everything else through the form. */
+export function guideLinks(answers: GuideAnswers): { formLink?: boolean; pricingLink?: boolean; pageLink?: PageLink } {
+  const goal = goalOf(answers);
+  if (goal === "ai") return { pageLink: "aiCalls" };
+  if (goal === "software") return { formLink: true, pageLink: "custom" };
+  return { formLink: true, pricingLink: goal === "video" };
+}
+
 export function guideRecommendation(answers: GuideAnswers, locale: Locale): string {
-  const goal = answers.goal === "software" ? "ai" : answers.goal || "unsure";
+  const goal = goalOf(answers);
   const parts = [RESULT[goal][locale]];
   if (answers.locations === "6+" || answers.locations === "2-5") parts.push(MULTI_LOCATION[locale]);
   if (answers.type === "other") parts.push(OUTSIDE_FOCUS[locale]);

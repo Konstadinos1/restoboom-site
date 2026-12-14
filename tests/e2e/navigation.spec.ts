@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => setConsent(page, "denied"));
 
 test("english nav anchors stay on the english page (regression) @desktop-only", async ({ page }) => {
   await page.goto("en/pricing/");
-  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Marketing" }).click();
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Video" }).click();
   await expect(page).toHaveURL(/\/restoboom-site\/en\/#plateforme$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en-CA");
 });
@@ -14,6 +14,8 @@ test("language toggle maps each page to its counterpart", async ({ page }) => {
     ["tarifs/", /\/en\/pricing\/$/],
     ["diagnostic/", /\/en\/diagnostic\/$/],
     ["confidentialite/", /\/en\/privacy\/$/],
+    ["appels-ia/", /\/en\/ai-calls\/$/],
+    ["sur-mesure/", /\/en\/custom\/$/],
   ];
   for (const [fr, en] of pairs) {
     await page.goto(fr);
@@ -62,5 +64,5 @@ test("the pricing link is marked as the current page on the pricing page @deskto
   await page.goto("tarifs/");
   const nav = page.getByRole("navigation", { name: "Navigation principale" });
   await expect(nav.getByRole("link", { name: "Forfaits" })).toHaveAttribute("aria-current", "page");
-  await expect(nav.getByRole("link", { name: "Marketing" })).not.toHaveAttribute("aria-current", /.*/);
+  await expect(nav.getByRole("link", { name: "Vidéo" })).not.toHaveAttribute("aria-current", /.*/);
 });

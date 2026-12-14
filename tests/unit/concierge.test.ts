@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { demoReply, greeting, initialState, matchIntent, requestedLocale, respond, switchLocale, type BotMessage, type ConciergeState, type VisitorInput } from "@/lib/concierge/engine";
 import { DEMOS } from "@/lib/concierge/demos";
 import { GREETING, INTENTS, OPTION_LABELS, SERVICE_ANSWERS, type Bilingual } from "@/lib/concierge/facts";
-import { GUIDE_STEPS, guideRecommendation } from "@/lib/concierge/guide";
+import { GUIDE_STEPS, guideLinks, guideRecommendation } from "@/lib/concierge/guide";
 import { isConciergeEnabled } from "@/lib/concierge/flag";
 import { checkRateLimit, MAX_MESSAGES_PER_SESSION, MAX_MESSAGES_PER_WINDOW, RATE_WINDOW_MS } from "@/lib/concierge/rateLimit";
 import { clampMessage, containsContactDetails, maskContactDetails, MAX_MESSAGE_LENGTH, normalizeForMatching } from "@/lib/concierge/text";
@@ -93,7 +93,10 @@ describe("intents: the three service lines and the guard rails", () => {
     ["Pouvez-vous me garantir plus de ventes ?", "guarantee"],
     ["When can you start?", "timing"],
     ["Répondez-vous sur Messenger ?", "channels"],
-    ["Do you have a voice agent for phone calls?", "channels"],
+    ["Do you have a voice agent for phone calls?", "ai-calls"],
+    ["C'est quoi vos Appels IA ?", "ai-calls"],
+    ["Pouvez-vous répondre au téléphone pour moi ?", "ai-calls"],
+    ["Faites-vous du sur mesure ?", "software"],
     ["Je veux parler à un humain", "human"],
     ["Publiez-vous pour moi ?", "posting"],
     ["Comment j'approuve les montages ?", "approval"],
@@ -125,11 +128,32 @@ describe("intents: the three service lines and the guard rails", () => {
     }
   });
 
-  it("describes AI and software as exploratory, not live offers", () => {
-    expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/exploratoire/);
-    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/isn't a live offer/);
-    expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/exploratoire/);
-    expect(SERVICE_ANSWERS["svc-software"].en).toMatch(/isn't a live offer/);
+  it("describes Appels IA as an invitation-only pilot by application, not live with clients", () => {
+    expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/projet pilote sur invitation/);
+    expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/pas encore offert à nos clients/);
+    expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/candidature/);
+    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/invitation-only pilot/);
+    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/isn't offered to clients yet/);
+  });
+
+  it("never promises orders, a return or orders typed into the POS for Appels IA", () => {
+    for (const s of Object.values(SERVICE_ANSWERS["svc-ai"])) expect(s.toLowerCase(), s).not.toMatch(/commandes? (?:entrées?|dans votre caisse)|plus de commandes|more orders|into your pos|roi|rendement/);
+  });
+
+  it("describes Sur mesure as quote only, with a paid discovery first", () => {
+    expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/sur soumission/);
+    expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/découverte payée/);
+    expect(SERVICE_ANSWERS["svc-software"].en).toMatch(/quote only/);
+  });
+
+  it("sends the pilot to the Appels IA page and custom work to the Sur mesure page", () => {
+    const pilot = lastBot(pick(initialState("fr"), "svc-ai").messages);
+    expect(pilot.pageLink).toBe("aiCalls");
+    expect(pilot.formLink).toBeFalsy();
+    expect(lastBot(ask(initialState("en"), "Do you have a voice agent?").messages).pageLink).toBe("aiCalls");
+    const custom = lastBot(pick(initialState("en"), "svc-software").messages);
+    expect(custom.pageLink).toBe("custom");
+    expect(custom.formLink).toBe(true);
   });
 });
 
@@ -170,9 +194,16 @@ describe("guided path: three questions, then one next step", () => {
     expect(turn.state.mode.kind).toBe("chat");
     expect(GUIDE_STEPS).toHaveLength(3);
   });
-  it("AI and software goals get the exploratory answer", () => {
-    expect(guideRecommendation({ type: "casse-croute", locations: "1", goal: "software" }, "en")).toMatch(/exploratory/);
+  it("the AI goal gets the pilot answer, the software goal the quote-only answer", () => {
+    expect(guideRecommendation({ type: "casse-croute", locations: "1", goal: "software" }, "en")).toMatch(/quote only/);
+    expect(guideRecommendation({ type: "pizzeria", locations: "6+", goal: "ai" }, "fr")).toMatch(/projet pilote sur invitation/);
     expect(guideRecommendation({ type: "other", locations: "1", goal: "ai" }, "fr")).toMatch(/restauration rapide/);
+  });
+  it("the AI goal links to the Appels IA page; the software goal to Sur mesure and the form", () => {
+    expect(guideLinks({ goal: "ai" })).toEqual({ pageLink: "aiCalls" });
+    expect(guideLinks({ goal: "software" })).toEqual({ formLink: true, pageLink: "custom" });
+    expect(guideLinks({ goal: "video" })).toEqual({ formLink: true, pricingLink: true });
+    expect(guideLinks({ goal: "forged" })).toEqual({ formLink: true, pricingLink: false });
   });
   it("a forged guide answer falls back to 'I don't know'", () => {
     const turn = pick(pick(initialState("en"), "guide").state, "guide:type:spaceship");

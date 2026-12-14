@@ -23,6 +23,8 @@ export const ROUTE_PAIRS: readonly RoutePair[] = [
   { fr: "/", en: "/en/", priority: 1 },
   { fr: "/tarifs/", en: "/en/pricing/", priority: 0.9 },
   { fr: "/diagnostic/", en: "/en/diagnostic/", priority: 0.9 },
+  { fr: "/appels-ia/", en: "/en/ai-calls/", priority: 0.7 },
+  { fr: "/sur-mesure/", en: "/en/custom/", priority: 0.6 },
   { fr: "/confidentialite/", en: "/en/privacy/", priority: 0.3 },
   { fr: "/conditions/", en: "/en/terms/", priority: 0.3 },
 ];
