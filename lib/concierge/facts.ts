@@ -108,6 +108,18 @@ export const LANGUAGE_SWITCHED: Bilingual = {
 export const MASK: Bilingual = { fr: "[coordonnées masquées]", en: "[details masked]" };
 
 /** Ordered: when two intents score the same, the first one wins. */
+/** A price question about Appels IA: the price lives on the Appels IA page, never in the chat. */
+export const AI_CALLS_PRICE_INTENT: Intent = {
+  id: "ai-calls-price",
+  keywords: [],
+  answer: {
+    fr: "Le prix d'Appels IA est sur la page Appels IA, où vous pouvez aussi demander une démo. Les forfaits vidéo sont sur la page Forfaits.",
+    en: "The AI calls price is on the AI calls page, where you can also book a demo. The video plans are on the Packages page.",
+  },
+  pageLink: "aiCalls",
+  pricingLink: true,
+};
+
 export const INTENTS: readonly Intent[] = [
   {
     id: "bot",
@@ -180,7 +192,7 @@ export const INTENTS: readonly Intent[] = [
   },
   {
     id: "ai-calls",
-    keywords: ["appels ia", "appel ia", "ai calls", "ai call", "voix", "vocal", "vocale", "voice", "repondeur", "standard telephonique", "phone bot", "phone ai", "call overflow", "repondre au telephone", "repondre aux appels", "answer the phone", "answer calls", "answering calls", "demo appels", "demo ia"],
+    keywords: ["appels ia", "appel ia", "ai calls", "ai call", "voix", "vocal", "vocale", "voice", "repondeur", "standard telephonique", "phone bot", "phone ai", "call overflow", "repondre au telephone", "repondre aux appels", "answer the phone", "answer calls", "answering calls", "demo appels", "demo ia", "ai phone", "ia telephone", "appels telephoniques ia"],
     answer: SERVICE_ANSWERS["svc-ai"],
     pageLink: "aiCalls",
   },

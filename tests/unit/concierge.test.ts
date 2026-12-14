@@ -94,6 +94,9 @@ describe("intents: the three service lines and the guard rails", () => {
     ["When can you start?", "timing"],
     ["Répondez-vous sur Messenger ?", "channels"],
     ["Do you have a voice agent for phone calls?", "ai-calls"],
+    ["How much do AI phone calls cost?", "ai-calls-price"],
+    ["Combien coûtent les Appels IA ?", "ai-calls-price"],
+    ["What's the price of your AI?", "ai-calls-price"],
     ["C'est quoi vos Appels IA ?", "ai-calls"],
     ["Pouvez-vous répondre au téléphone pour moi ?", "ai-calls"],
     ["Faites-vous du sur mesure ?", "software"],
@@ -133,6 +136,17 @@ describe("intents: the three service lines and the guard rails", () => {
     expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/démo/);
     expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/The price is on the AI calls page/);
     expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/doesn't enter any order into your POS/);
+  });
+
+  it("sends an Appels IA price question to the Appels IA page, with no amount in the chat", () => {
+    const reply = lastBot(ask(initialState("en"), "How much do AI phone calls cost?").messages);
+    expect(reply.text).toMatch(/The AI calls price is on the AI calls page/);
+    expect(reply.text).not.toMatch(/\$|\d/);
+    expect(reply.pageLink).toBe("aiCalls");
+    expect(reply.pricingLink).toBe(true);
+    const fr = lastBot(ask(initialState("fr"), "Combien coûtent les Appels IA ?").messages);
+    expect(fr.text).toMatch(/Le prix d'Appels IA est sur la page Appels IA/);
+    expect(lastBot(ask(initialState("en"), "how much?").messages).text).toMatch(/Our prices are on the Packages page/);
   });
 
   it("never claims Appels IA is already used by clients", () => {

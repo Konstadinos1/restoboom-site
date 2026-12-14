@@ -23,7 +23,7 @@ Language follows the route (`/` French, `/en/` English) and switches when the vi
 ## Guard rails (tested in `tests/unit/concierge.test.ts`)
 
 - Answers only from the fact sheet; anything else gets "I don't have that answer… ask the team in the form".
-- No prices typed in the chat: price questions point to the Forfaits / Packages page (owner, Dec 11 2026), plus the form for several locations or special requests. No dollar amounts, never says Messenger or any channel is live, points to the Appels IA page for its price,
+- No prices typed in the chat: price questions point to the Forfaits / Packages page (owner, Dec 11 2026); a price question that names Appels IA or AI points to the Appels IA page instead (with the Forfaits button too), plus the form for several locations or special requests. No dollar amounts, never says Messenger or any channel is live, points to the Appels IA page for its price,
   no promises of integrations, ROI, availability, delivery or start dates.
 - Visitor text is matched against keyword lists only. It is never executed, never treated as an instruction,
   and rendered as plain text (React escapes it).

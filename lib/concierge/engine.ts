@@ -5,7 +5,7 @@
  */
 import type { Locale } from "../i18n";
 import {
-  CONTACT_DETAILS_REFUSED, GREETING, HUMAN_HANDOFF, INTENTS, LANGUAGE_SWITCHED, MASK, OPTION_LABELS, RATE_LIMITED,
+  AI_CALLS_PRICE_INTENT, CONTACT_DETAILS_REFUSED, GREETING, HUMAN_HANDOFF, INTENTS, LANGUAGE_SWITCHED, MASK, OPTION_LABELS, RATE_LIMITED,
   SERVICE_ANSWERS, SERVICES_OVERVIEW, START_OPTIONS, UNKNOWN, type Intent, type OptionId, type PageLink,
 } from "./facts";
 import { DEMO_EXITED, DEMO_MENU, DEMOS, type DemoId } from "./demos";
@@ -47,13 +47,23 @@ export function greeting(locale: Locale): BotMessage {
   return bot(GREETING[locale], { choices: optionChoices(START_OPTIONS, locale) });
 }
 
-/** Highest keyword score wins; a phrase counts for its number of words, so "call overflow" beats "call". */
+const AI_INTENT_IDS = new Set(["ai-calls", "ai"]);
+
+/**
+ * Highest keyword score wins; a phrase counts for its number of words, so "call overflow" beats "call".
+ * A price question that also names Appels IA goes to the Appels IA price answer, not the video packages.
+ */
 export function matchIntent(text: string): Intent | null {
   const normalized = normalizeForMatching(text);
   let best: { intent: Intent; score: number } | null = null;
+  const hits = new Set<string>();
   for (const intent of INTENTS) {
     const score = intent.keywords.filter((k) => hasKeyword(normalized, k)).reduce((sum, k) => sum + k.split(" ").length, 0);
+    if (score > 0) hits.add(intent.id);
     if (score > 0 && (!best || score > best.score)) best = { intent, score };
+  }
+  if (best && (best.intent.id === "price" || AI_INTENT_IDS.has(best.intent.id)) && hits.has("price") && [...AI_INTENT_IDS].some((id) => hits.has(id))) {
+    return AI_CALLS_PRICE_INTENT;
   }
   return best?.intent ?? null;
 }
