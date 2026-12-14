@@ -6,6 +6,11 @@
 import { z } from "zod";
 
 export const LOCATION_BUCKETS = ["1", "2-5", "6+"] as const;
+/** Calls a week, as the owner estimates them on the « Appels IA » pilot application. */
+export const WEEKLY_CALL_BUCKETS = ["lt100", "100-300", "300-700", "700+", "unknown"] as const;
+/** `source` of a lead sent from the « Appels IA » pilot application (the diagnostic form sends "marketing-site"). */
+export const PILOT_SOURCE = "appels-ia-pilot";
+export const MAX_ORDERING_SYSTEM_LENGTH = 100;
 export const MAX_TEXT_LENGTH = 200;
 export const MAX_URL_LENGTH = 500;
 /** NANP numbers: 10 digits, optional leading country code 1. */
@@ -71,12 +76,29 @@ export const leadSchema = z.object({
   utm_medium: optionalText(100),
   utm_campaign: optionalText(100),
   ab_variant: optionalText(20),
+  /** « Appels IA » pilot application only; null on a diagnostic request. */
+  pilot_weekly_calls: z.enum(WEEKLY_CALL_BUCKETS).nullish().transform((v) => v ?? null),
+  pilot_ordering_system: optionalText(MAX_ORDERING_SYSTEM_LENGTH),
   /** Honeypot: must stay empty. Humans never see the field. */
   company_website: z.string().max(0).optional(),
 });
 
 export type LeadInput = z.input<typeof leadSchema>;
 export type Lead = z.output<typeof leadSchema>;
+
+/**
+ * The « Appels IA » pilot application: the lead schema with the three pilot questions required (calls a week,
+ * locations, current ordering system). The browser validates with this one; the Edge Function re-validates with
+ * leadSchema, where the pilot answers are optional, so one endpoint and one table take both forms.
+ */
+export const pilotApplicationSchema = leadSchema.extend({
+  locations: z.enum(LOCATION_BUCKETS),
+  pilot_weekly_calls: z.enum(WEEKLY_CALL_BUCKETS),
+  pilot_ordering_system: trimmed(MAX_ORDERING_SYSTEM_LENGTH),
+  source: z.literal(PILOT_SOURCE),
+});
+
+export type PilotApplicationInput = z.input<typeof pilotApplicationSchema>;
 
 /** Field name → first error code, so the UI can show per-field messages. */
 export function leadFieldErrors(error: z.ZodError): Record<string, string> {

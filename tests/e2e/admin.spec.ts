@@ -11,7 +11,7 @@ type Lead = Record<string, unknown> & { id: string; status: string };
 const lead = (id: string, restaurant: string, status: string, created_at: string): Lead => ({
   id, created_at, name: "Julie Tremblay", email: `julie@${restaurant.toLowerCase().replace(/\W+/g, "")}.ca`, restaurant, phone: "+14505550199",
   locations: "2-5", website_url: "https://resto.ca", locale: "fr", source: "marketing-site", utm_source: "facebook", utm_medium: null,
-  utm_campaign: null, status, status_updated_at: null,
+  utm_campaign: null, pilot_weekly_calls: null, pilot_ordering_system: null, status, status_updated_at: null,
 });
 
 type Admin = { leads: Lead[]; patches: { id: string; body: unknown }[]; failPatch: boolean; expireLeads: boolean; configured: boolean; failures: number };
@@ -166,4 +166,17 @@ test("no blue in the admin either: login and dashboard use only red and warm neu
   expect(await blueColours()).toEqual([]);
   await logIn(page);
   expect(await blueColours()).toEqual([]);
+});
+
+test("a pilot application shows its badge and the two pilot answers; a diagnostic request doesn't", async ({ page }) => {
+  const pilot = { ...lead("p3", "Pizzeria Test", "new", "2026-12-14T15:00:00Z"), source: "appels-ia-pilot", locations: "6+", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse et téléphone" };
+  await mockAdmin(page, { leads: [pilot, lead("a1", "Resto du Coin", "new", "2026-12-09T20:30:00Z")] });
+  await logIn(page);
+  const cards = page.getByTestId("admin-lead");
+  await expect(cards.nth(0).getByTestId("admin-pilot-badge")).toHaveText("Candidature pilote Appels IA");
+  await expect(cards.nth(0)).toContainText("Appels par semaine300 à 700");
+  await expect(cards.nth(0)).toContainText("Système de commandeCaisse et téléphone");
+  await expect(cards.nth(1).getByTestId("admin-pilot-badge")).toHaveCount(0);
+  await expect(cards.nth(1)).not.toContainText("Appels par semaine");
+  await page.screenshot({ path: "evidence/appels-ia/admin-pilot-card.png", fullPage: true }).catch(() => undefined);
 });

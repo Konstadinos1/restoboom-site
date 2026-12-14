@@ -8,7 +8,7 @@
  * - Optional email alert to the owner (alert.ts: RESEND_API_KEY + LEAD_ALERT_TO)
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { leadSchema } from "../_shared/lead-schema.ts";
+import { leadSchema, type Lead } from "../_shared/lead-schema.ts";
 import { sendLeadAlert } from "./alert.ts";
 
 const RATE_LIMIT_WINDOW_MINUTES = 60;
@@ -85,6 +85,18 @@ async function isRateLimited(supabase: SupabaseClient, ipHash: string): Promise<
   return (count ?? 0) >= RATE_LIMIT_MAX;
 }
 
+type ParsedLead = Omit<Lead, "company_website" | "consent">;
+
+/**
+ * Pilot answers go in the row only when given, so a diagnostic request inserts the same columns as before the
+ * « Appels IA » migration: deploying this function ahead of that migration can't break the existing form.
+ */
+export function leadRow(lead: ParsedLead): Record<string, unknown> {
+  const { pilot_weekly_calls, pilot_ordering_system, ...base } = lead;
+  const pilot = { pilot_weekly_calls, pilot_ordering_system };
+  return { ...base, ...Object.fromEntries(Object.entries(pilot).filter(([, v]) => v !== null)) };
+}
+
 export async function handleLeadRequest(req: Request): Promise<Response> {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
@@ -99,7 +111,7 @@ export async function handleLeadRequest(req: Request): Promise<Response> {
   const ipHash = await hashIp(req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown");
   try {
     if (await isRateLimited(supabase, ipHash)) return json(429, { error: "rate_limited" }, origin);
-    const row = { ...lead, source: lead.source ?? "marketing-site", ip_hash: ipHash, consent_at: new Date().toISOString() };
+    const row = { ...leadRow(lead), source: lead.source ?? "marketing-site", ip_hash: ipHash, consent_at: new Date().toISOString() };
     const { error } = await supabase.from("diagnostic_leads").insert(row);
     if (error) throw error;
     // Both swallow their own errors; run together so the visitor waits for the slower one only.
