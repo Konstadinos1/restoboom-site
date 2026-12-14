@@ -51,19 +51,28 @@ const AI_INTENT_IDS = new Set(["ai-calls", "ai"]);
 
 /**
  * Highest keyword score wins; a phrase counts for its number of words, so "call overflow" beats "call".
- * A price question that also names Appels IA goes to the Appels IA price answer, not the video packages.
+ * A price question that also names Appels IA goes to the Appels IA price answer, not the video packages;
+ * one about AI agents, LLMs or AI consulting goes to the quote-only Sur mesure answer.
  */
 export function matchIntent(text: string): Intent | null {
   const normalized = normalizeForMatching(text);
   let best: { intent: Intent; score: number } | null = null;
   const hits = new Set<string>();
+  const scores = new Map<string, number>();
   for (const intent of INTENTS) {
     const score = intent.keywords.filter((k) => hasKeyword(normalized, k)).reduce((sum, k) => sum + k.split(" ").length, 0);
-    if (score > 0) hits.add(intent.id);
+    if (score > 0) {
+      hits.add(intent.id);
+      scores.set(intent.id, score);
+    }
     if (score > 0 && (!best || score > best.score)) best = { intent, score };
   }
-  if (best && (best.intent.id === "price" || AI_INTENT_IDS.has(best.intent.id)) && hits.has("price") && [...AI_INTENT_IDS].some((id) => hits.has(id))) {
-    return AI_CALLS_PRICE_INTENT;
+  if (best && hits.has("price")) {
+    const aiScore = Math.max(...[...AI_INTENT_IDS].map((id) => scores.get(id) ?? 0));
+    const customScore = scores.get("software") ?? 0;
+    // "How much for AI agents?" is custom work (quote only); "How much are AI calls?" is Appels IA.
+    if (customScore > 0 && customScore >= aiScore) return INTENTS.find((i) => i.id === "software") ?? best.intent;
+    if (aiScore > 0 && (best.intent.id === "price" || AI_INTENT_IDS.has(best.intent.id))) return AI_CALLS_PRICE_INTENT;
   }
   return best?.intent ?? null;
 }

@@ -100,6 +100,10 @@ describe("intents: the three service lines and the guard rails", () => {
     ["C'est quoi vos Appels IA ?", "ai-calls"],
     ["Pouvez-vous répondre au téléphone pour moi ?", "ai-calls"],
     ["Faites-vous du sur mesure ?", "software"],
+    ["Pouvez-vous implanter des agents IA ?", "software"],
+    ["Do you do AI consulting?", "software"],
+    ["Can you connect an LLM to our tools?", "software"],
+    ["How much for AI agents?", "software"],
     ["Je veux parler à un humain", "human"],
     ["Publiez-vous pour moi ?", "posting"],
     ["Comment j'approuve les montages ?", "approval"],
@@ -161,6 +165,8 @@ describe("intents: the three service lines and the guard rails", () => {
     expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/sur soumission/);
     expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/découverte payée/);
     expect(SERVICE_ANSWERS["svc-software"].en).toMatch(/quote only/);
+    expect(SERVICE_ANSWERS["svc-software"].en).toMatch(/AI consulting and implementation of AI agents/);
+    expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/conseil en IA/);
   });
 
   it("sends the pilot to the Appels IA page and custom work to the Sur mesure page", () => {

@@ -70,8 +70,8 @@ export const SERVICE_ANSWERS: Record<"svc-growth" | "svc-ai" | "svc-software", B
     en: "AI calls: an assistant answers your restaurant's calls in French and English and hands the call to your staff when needed. It doesn't enter any order into your POS. The price is on the AI calls page, where you can book a demo.",
   },
   "svc-software": {
-    fr: "Sur mesure (sur soumission) : logiciels et intégrations pour votre resto. On commence par une découverte payée, puis une soumission écrite avant tout développement. On ne promet aucune intégration d'avance.",
-    en: "Custom (quote only): software and integrations for your restaurant. We start with a paid discovery, then a written quote before any build. We don't promise any integration up front.",
+    fr: "Sur mesure (sur soumission) : conseil en IA et implantation d'agents IA et de modèles de langage (LLM) pour votre resto. On commence par une découverte payée, puis une soumission écrite avant toute implantation. On ne promet aucun résultat ni aucune intégration d'avance.",
+    en: "Custom (quote only): AI consulting and implementation of AI agents and large language models (LLMs) for your restaurant. We start with a paid discovery, then a written quote before any implementation. We don't promise any result or integration up front.",
   },
 };
 
@@ -198,13 +198,13 @@ export const INTENTS: readonly Intent[] = [
   },
   {
     id: "ai",
-    keywords: ["ia", "ai", "intelligence artificielle", "artificial intelligence", "chatbot", "agent", "agents", "ia geree", "managed ai"],
+    keywords: ["ia", "ai", "intelligence artificielle", "artificial intelligence", "ia geree", "managed ai"],
     answer: SERVICE_ANSWERS["svc-ai"],
     pageLink: "aiCalls",
   },
   {
     id: "software",
-    keywords: ["logiciel", "logiciels", "integration", "integrations", "pos", "caisse", "api", "application", "app", "site web", "software", "website", "custom", "sur mesure", "automatisation", "automatiser", "automation", "automate"],
+    keywords: ["logiciel", "logiciels", "integration", "integrations", "pos", "caisse", "api", "application", "app", "site web", "software", "website", "custom", "sur mesure", "automatisation", "automatiser", "automation", "automate", "agent", "agents", "chatbot", "agent ia", "agents ia", "ai agent", "ai agents", "llm", "llms", "modele de langage", "modeles de langage", "language model", "chatgpt", "gpt", "conseil ia", "conseil en ia", "consultation ia", "ai consulting", "consulting", "implantation ia", "ai implementation"],
     answer: SERVICE_ANSWERS["svc-software"],
     formLink: true,
     pageLink: "custom",

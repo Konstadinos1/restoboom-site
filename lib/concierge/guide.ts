@@ -32,7 +32,7 @@ export const GUIDE_CHOICES: Record<GuideStep, readonly Choice[]> = {
   goal: [
     { id: "video", label: { fr: "Plus de commandes avec des vidéos", en: "More orders with video" } },
     { id: "ai", label: { fr: "Répondre aux appels avec l'IA", en: "Answer calls with AI" } },
-    { id: "software", label: { fr: "Un logiciel ou une intégration", en: "Software or an integration" } },
+    { id: "software", label: { fr: "Conseil ou implantation IA", en: "AI consulting or implementation" } },
     { id: "unsure", label: { fr: "Je ne sais pas encore", en: "Not sure yet" } },
   ],
 };
@@ -47,8 +47,8 @@ const RESULT: Record<string, Bilingual> = {
     en: "AI calls is made for that: an assistant answers calls when the team can't pick up, and hands the call to your staff when needed. The price is on the AI calls page, where you can book a demo, with no commitment.",
   },
   software: {
-    fr: "Le Sur mesure se fait sur soumission : une découverte payée d'abord, puis une soumission écrite avant tout développement. Commencez par le formulaire, sans engagement.",
-    en: "Custom work is quote only: a paid discovery first, then a written quote before any build. Start with the form, with no commitment.",
+    fr: "Le Sur mesure (conseil et implantation IA : agents IA, modèles de langage) se fait sur soumission : une découverte payée d'abord, puis une soumission écrite avant toute implantation. Commencez par le formulaire, sans engagement.",
+    en: "Custom work (AI consulting and implementation: AI agents, LLMs) is quote only: a paid discovery first, then a written quote before any implementation. Start with the form, with no commitment.",
   },
   unsure: {
     fr: "Pas de souci. Commencez par le formulaire : on en parle au premier appel, sans engagement.",

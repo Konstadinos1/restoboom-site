@@ -77,7 +77,7 @@ test("the three service lines: video and Appels IA point to their pages for pric
   await expect(lastBot(page).getByRole("link", { name: "Voir Appels IA" })).toHaveAttribute("href", /\/appels-ia\/$/);
   await expect(lastBot(page).getByRole("link", { name: "Remplir le formulaire" })).toHaveCount(0);
   await ask(page, "Et une intégration avec ma caisse ?");
-  await expect(lastBot(page)).toContainText("On ne promet aucune intégration");
+  await expect(lastBot(page)).toContainText("ni aucune intégration");
   await expect(lastBot(page).getByRole("link", { name: "Voir Sur mesure" })).toHaveAttribute("href", /\/sur-mesure\/$/);
   await ask(page, "Combien ça coûte ?");
   await expect(lastBot(page)).toContainText("Nos prix sont sur la page Forfaits");

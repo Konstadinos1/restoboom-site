@@ -172,56 +172,59 @@ const aiCallsEn: AiCallsContent = {
 
 const customFr: CustomContent = {
   meta: {
-    title: "Sur mesure : logiciels et intégrations pour restos",
+    title: "Sur mesure : conseil et implantation IA pour restos",
     description:
-      "Logiciels et intégrations sur mesure pour la restauration rapide au Québec : une découverte payée d'abord, puis une soumission écrite avant tout développement. Sur soumission seulement.",
+      "Conseil en IA et implantation d'agents IA et de modèles de langage (LLM) pour la restauration rapide au Québec : une découverte payée d'abord, puis une soumission écrite. Sur soumission seulement.",
   },
-  eyebrow: "Sur mesure · sur soumission",
-  h1: "Un besoin qui ne rentre pas dans un forfait ?",
-  lede: "Un outil interne, un lien entre deux systèmes, une tâche à automatiser dans votre resto : on en parle, et chaque projet est sur soumission.",
+  eyebrow: "Sur mesure · conseil et implantation IA",
+  h1: "L'IA dans votre resto, là où elle vaut la peine.",
+  lede: "On vous aide à voir où l'IA peut servir dans vos opérations, puis on implante les agents IA et les modèles de langage (LLM) qui s'y prêtent. Chaque projet est sur soumission.",
   examples: {
-    h: "Le genre de besoin dont on parle",
+    h: "Le genre de projet dont on parle",
     items: [
-      "Relier deux systèmes qui ne se parlent pas.",
-      "Un petit outil interne pour l'équipe ou les succursales.",
-      "Automatiser une tâche faite à la main chaque semaine.",
+      "Un plan IA : où l'IA vaut la peine dans votre resto, et où elle ne la vaut pas.",
+      "Un agent IA qui répond aux questions de l'équipe à partir de vos procédures et de vos menus.",
+      "Relier un modèle de langage (LLM) à vos outils pour automatiser une tâche faite à la main.",
     ],
   },
   steps: {
     h: "Comment ça marche",
     items: [
-      { h: "Vous nous écrivez.", p: "Remplissez le formulaire, puis on parle de votre besoin et de vos systèmes au premier appel." },
-      { h: "Une découverte payée d'abord.", p: "On clarifie le besoin, ce qui est en place et ce qui est faisable. Le prix de cette étape est fixé par écrit avant de commencer." },
-      { h: "Une soumission écrite.", p: "Avant tout développement, vous recevez une soumission : ce qu'on construit, le prix et les étapes." },
+      { h: "Vous nous écrivez.", p: "Remplissez le formulaire, puis on parle de vos opérations et de vos outils au premier appel." },
+      { h: "Une découverte payée d'abord.", p: "On regarde vos opérations, vos outils et vos données, et ce que l'IA peut faire ou non. Le prix de cette étape est fixé par écrit avant de commencer." },
+      { h: "Une soumission écrite.", p: "Avant toute implantation, vous recevez une soumission : ce qu'on met en place, le prix et les étapes." },
     ],
   },
-  note: "Aucun prix de développement n'est affiché : chaque projet est sur soumission. On ne promet aucune intégration d'avance.",
-  closer: { h: "Parlons de votre projet.", cta: "Parlons-en" },
+  note: "Aucun prix d'implantation n'est affiché : chaque projet est sur soumission. On ne promet aucun résultat ni aucune intégration d'avance, et vous approuvez ce qu'un agent IA dit ou fait avant sa mise en service.",
+  closer: { h: "Parlons de votre projet IA.", cta: "Parlons-en" },
 };
-
 const customEn: CustomContent = {
   meta: {
-    title: "Custom: software and integrations for restaurants",
+    title: "Custom: AI consulting and implementation for restaurants",
     description:
-      "Custom software and integrations for Québec fast-food restaurants: a paid discovery first, then a written quote before any build. Quote only.",
+      "AI consulting and implementation of AI agents and large language models (LLMs) for Québec fast-food restaurants: a paid discovery first, then a written quote. Quote only.",
   },
-  eyebrow: "Custom · quote only",
-  h1: "A need that doesn't fit a package?",
-  lede: "An internal tool, a link between two systems, a task to automate at your restaurant: let's talk, and every project is quoted.",
+  eyebrow: "Custom · AI consulting and implementation",
+  h1: "AI in your restaurant, where it's worth it.",
+  lede: "We help you see where AI can help in your operations, then we implement the AI agents and large language models (LLMs) that fit. Every project is quoted.",
   examples: {
-    h: "The kind of need we talk about",
-    items: ["Connecting two systems that don't talk to each other.", "A small internal tool for the team or the locations.", "Automating a task done by hand every week."],
+    h: "The kind of project we talk about",
+    items: [
+      "An AI plan: where AI is worth it in your restaurant, and where it isn't.",
+      "An AI agent that answers your team's questions from your procedures and menus.",
+      "Connecting a large language model (LLM) to your tools to automate a task done by hand.",
+    ],
   },
   steps: {
     h: "How it works",
     items: [
-      { h: "You write to us.", p: "Fill in the form, then we talk about your need and your systems on the first call." },
-      { h: "A paid discovery first.", p: "We clarify the need, what's in place and what's doable. The price of this step is set in writing before we start." },
-      { h: "A written quote.", p: "Before any build, you get a quote: what we build, the price and the steps." },
+      { h: "You write to us.", p: "Fill in the form, then we talk about your operations and your tools on the first call." },
+      { h: "A paid discovery first.", p: "We look at your operations, tools and data, and at what AI can and can't do. The price of this step is set in writing before we start." },
+      { h: "A written quote.", p: "Before any implementation, you get a quote: what we set up, the price and the steps." },
     ],
   },
-  note: "No build price is shown: every project is quoted. We don't promise any integration up front.",
-  closer: { h: "Let's talk about your project.", cta: "Let's talk" },
+  note: "No implementation price is shown: every project is quoted. We don't promise any result or integration up front, and you approve what an AI agent says or does before it goes live.",
+  closer: { h: "Let's talk about your AI project.", cta: "Let's talk" },
 };
 
 export const AI_CALLS: Record<Locale, AiCallsContent> = { fr: deepMapStrings(aiCallsFr, frenchNonBreakingSpaces), en: aiCallsEn };

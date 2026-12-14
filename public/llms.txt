@@ -11,7 +11,7 @@
 - Reporting keeps three layers separate: local reach and shares; menu clicks and calls; orders matched to a tagged link or code. A matched order is not necessarily an extra sale.
 - No guarantee of views, virality, orders or return. Shoots in Laval and Greater Montréal; elsewhere in Québec, travel extra.
 - Appels IA (AI calls): an assistant answers a restaurant's calls in French or English, answers simple questions from information the owner approves, and hands the call to staff; allergy questions always go to staff. It enters no order into the POS. $297 a month per location, plus tax, no setup fee. Demo by request.
-- Sur mesure (Custom): software and integrations, quote only. A paid discovery comes first, then a written quote before any build.
+- Sur mesure (Custom): AI consulting and implementation (AI agents, large language models), quote only. A paid discovery comes first, then a written quote before any implementation.
 
 ## Pages
 - [Accueil (FR)](https://restoboom.com/): marketing, étapes, approbation, forfaits, FAQ
