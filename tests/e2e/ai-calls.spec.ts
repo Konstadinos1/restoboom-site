@@ -132,3 +132,61 @@ test.describe("when the lead backend fails", () => {
     await expect(page.getByTestId("lead-status").getByRole("link")).toHaveAttribute("href", /subject=AI%20calls%20demo/);
   });
 });
+
+for (const [path, h2, soon, firstLine] of [
+  ["appels-ia/", "Appelez la démo.", "Le numéro de démo arrive bientôt.", /assistant démo de RestoBoom, la pizzeria est inventée/],
+  ["en/ai-calls/", "Call the demo.", "The demo number is coming soon.", /RestoBoom's demo assistant, and the pizzeria is made up/],
+] as const) {
+  test(`${path}: with no demo number set, the demo section says the number is coming and shows the sample exchange`, async ({ page }) => {
+    await page.goto(path);
+    const demo = page.locator("section#demo");
+    await expect(demo.getByRole("heading", { level: 2 })).toHaveText(h2);
+    await expect(demo.getByTestId("demo-number-soon")).toContainText(soon);
+    await expect(demo.locator('a[href^="tel:"]')).toHaveCount(0);
+    await expect(demo.getByTestId("demo-audio")).toHaveCount(0);
+    await expect(demo.getByTestId("demo-audio-soon")).toBeVisible();
+    const transcript = demo.getByTestId("demo-transcript");
+    await transcript.locator("summary").click();
+    await expect(transcript.locator("dd").first()).toHaveText(firstLine);
+    await expect(transcript.locator("dd").last()).toContainText(path === "appels-ia/" ? "sans danger" : "safe");
+    await expect(demo).not.toContainText(FORBIDDEN_CLAIM);
+  });
+}
+
+test("the demo section sits right under the price, before « Pour qui ? »", async ({ page }) => {
+  await page.goto("appels-ia/");
+  const order = await page.locator("main section").evaluateAll((els) => els.map((el) => el.getAttribute("aria-labelledby")));
+  expect(order.slice(0, 3)).toEqual(["ai-calls-h1", "ai-calls-demo-h2", "ai-calls-audience-h2"]);
+});
+
+test("mock call: plays line by line with a running timer, nothing shown before Play", async ({ page }) => {
+  await page.goto("appels-ia/");
+  const call = page.getByTestId("mock-call");
+  await expect(call).toHaveAttribute("data-phase", "idle");
+  await expect(call.getByTestId("mock-call-lines").locator("li")).toHaveCount(0);
+  await call.getByRole("button", { name: "Voir l'appel (30 s)" }).click();
+  await expect(call).toHaveAttribute("data-phase", "playing");
+  await expect(call.locator("li").first()).toContainText("assistant démo de RestoBoom");
+  await expect(call).toContainText(/Appel démo · 0:0\d/);
+});
+
+for (const [path, play, ask, answer] of [
+  ["appels-ia/", "Voir l'appel (30 s)", "J'aimerais commander.", "je ne prends pas de vraie commande"],
+  ["en/ai-calls/", "Watch the call (30 s)", "Vous parlez français?", "Je réponds en français ou en anglais"],
+] as const) {
+  test(`${path} mock call with reduced motion: whole call at once, then a tapped question gets its written answer`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    const call = page.getByTestId("mock-call");
+    await call.getByRole("button", { name: play }).click();
+    await expect(call).toHaveAttribute("data-phase", "done");
+    const lines = call.getByTestId("mock-call-lines").locator("li");
+    await expect(lines).toHaveCount(7);
+    await expect(lines.last()).toHaveAttribute("data-who", "assistant");
+    await call.getByRole("button", { name: ask }).click();
+    await expect(lines).toHaveCount(9);
+    await expect(lines.nth(7)).toHaveAttribute("data-who", "caller");
+    await expect(lines.last()).toContainText(answer);
+    await expect(call).not.toContainText(FORBIDDEN_CLAIM);
+  });
+}
