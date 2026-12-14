@@ -23,8 +23,9 @@ export type ServiceBlock = {
   link: string;
 };
 
-/** The hero illustration: the three services written as a fast-food order ticket. */
+/** The hero illustration: an owner's phone showing the three services as a fast-food order ticket. */
 export type Ticket = {
+  screenTitle: string;
   title: string;
   orderType: string;
   lines: readonly { item: string; detail: string }[];
@@ -70,6 +71,7 @@ const fr: HomeContent = {
     ctaSecondary: "Voir les trois services",
     proof: ["Pizzerias, casse-croûtes, restos rapides", `${FOUNDER_YEARS} ans sur le plancher d'un resto rapide`, "Français québécois d'abord"],
     ticket: {
+      screenTitle: "Votre resto",
       title: "Votre commande",
       orderType: "Pour emporter",
       lines: [
@@ -80,7 +82,7 @@ const fr: HomeContent = {
       partLabel: "Votre part",
       partValue: "Dire OK",
       caption: "Prenez un service, deux ou les trois.",
-      label: "Les trois services de RestoBoom, présentés comme un bon de commande",
+      label: "Un téléphone qui montre les trois services de RestoBoom comme un bon de commande",
     },
   },
   services: {
@@ -189,6 +191,7 @@ const en: HomeContent = {
     ctaSecondary: "See the three services",
     proof: ["Pizzerias, casse-croûtes, fast food", `${FOUNDER_YEARS} years on a fast-food floor`, "Québec French first"],
     ticket: {
+      screenTitle: "Your restaurant",
       title: "Your order",
       orderType: "To go",
       lines: [
@@ -199,7 +202,7 @@ const en: HomeContent = {
       partLabel: "Your part",
       partValue: "Say OK",
       caption: "Take one service, two or all three.",
-      label: "RestoBoom's three services, shown as an order ticket",
+      label: "A phone showing RestoBoom's three services as an order ticket",
     },
   },
   services: {

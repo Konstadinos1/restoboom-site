@@ -242,16 +242,56 @@ a {
   border-bottom-color: var(--color-ketchup);
 }
 
-/* ---------- The order ticket: the hero's one illustration ---------- */
+/* ---------- The phone: one orchestrated moment ---------- */
 
+.phone {
+  width: min(340px, 100%);
+  border-radius: 44px;
+  background: var(--color-ink);
+  padding: 14px;
+  transform: rotate(2deg);
+}
+
+.phone-screen {
+  background: var(--color-surface);
+  border-radius: 32px;
+  padding: 22px 18px 26px;
+  min-height: 31rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The order ticket on the phone's screen: the three services as a fast-food order. */
 .ticket {
   background: #fff;
   border: 2px solid var(--color-ink);
   border-radius: 6px;
-  padding: 22px 24px 24px;
-  box-shadow: 10px 10px 0 var(--color-ketchup);
-  transform: rotate(-2deg);
+  padding: 18px 18px 20px;
+  box-shadow: 6px 6px 0 var(--color-ketchup);
 }
+
+/*
+ * The order prints once on load, line by line, the way a kitchen ticket comes out.
+ * Transform and opacity only, never on the headline, so it can't delay the largest paint.
+ */
+.thread-step {
+  animation: thread-in 0.45s var(--ease-out-quart) both;
+  animation-delay: calc(var(--step, 0) * 0.55s + 0.35s);
+}
+}
+
+/* Held back until the phone scrolls into view (see HeroPhone); removing the attribute replays it. */
+[data-waiting] .thread-step {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes thread-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
 }
 
 @layer components {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HOME } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
-import OrderTicket from "./OrderTicket";
+import HeroPhone from "./HeroPhone";
 import { CheckIcon, KeepHyphensTogether, ROUTES, SERVICES_ANCHOR } from "./shared";
 
 /** One outcome up top (more orders), with the three services right below as the ways to get there. */
@@ -31,7 +31,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </div>
-      <OrderTicket ticket={t.ticket} />
+      <HeroPhone ticket={t.ticket} />
     </section>
   );
 }

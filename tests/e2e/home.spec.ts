@@ -101,6 +101,41 @@ test("the order ticket lists the three services as plain text", async ({ page })
   await expect(ticket).toContainText("Prenez un service, deux ou les trois.");
 });
 
+test("the hero phone prints the order once, line by line", async ({ page }) => {
+  await setConsent(page, "denied");
+  await page.goto("./");
+  const phone = page.getByRole("figure", { name: /bon de commande/ });
+  const lines = phone.locator(".thread-step");
+  await expect(lines).toHaveCount(5);
+  await phone.scrollIntoViewIfNeeded();
+  const delays = await lines.evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).animationDelay)));
+  expect(delays).toEqual([...delays].sort((a, b) => a - b));
+  await expect(lines.last()).toHaveCSS("opacity", "1", { timeout: 5_000 });
+  await expect(phone.locator(".phone-screen")).toContainText("Votre resto");
+});
+
+test("on a phone the order waits below the fold until it is scrolled into view", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the phone is above the fold on desktop");
+  await setConsent(page, "denied");
+  await page.goto("./");
+  const phone = page.locator("figure:has(.thread-step)");
+  await expect(phone).toHaveAttribute("data-waiting");
+  await page.waitForTimeout(3_500);
+  await expect(phone.locator(".thread-step").first()).toHaveCSS("opacity", "0");
+  await phone.scrollIntoViewIfNeeded();
+  await expect(phone).not.toHaveAttribute("data-waiting", /.*/);
+  await expect(phone.locator(".thread-step").last()).toHaveCSS("opacity", "1", { timeout: 5_000 });
+});
+
+test("with reduced motion the whole order is there from the first frame", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("http://localhost:4173/restoboom-site/");
+  const opacities = await page.locator(".thread-step").evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+  expect(opacities).toEqual(["1", "1", "1", "1", "1"]);
+  await ctx.close();
+});
+
 test("the proof band plays the Appels IA demo call and links to the full demo", async ({ page }) => {
   await setConsent(page, "denied");
   await page.goto("./");
