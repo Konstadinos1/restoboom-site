@@ -31,8 +31,8 @@ test("main flow, French: services, guided path, demo, then the form", async ({ p
   await shot(page, info, "02-open-greeting-fr");
   await chip(page, "Vos services");
   await shot(page, info, "03-services-fr");
-  await chip(page, "IA gérée");
-  await shot(page, info, "04-ai-exploratory-fr");
+  await chip(page, "Appels IA (pilote)");
+  await shot(page, info, "04-ai-calls-pilot-fr");
   await ask(page, "Combien ça coûte ?");
   await shot(page, info, "05-price-by-quote-fr");
   await ask(page, "bonjour");
