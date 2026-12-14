@@ -16,7 +16,7 @@ type Fake = { rows: Row[]; locks: Map<string, Lock>; failRpc: boolean; url: stri
 const lead = (id: string, created_at: string, extra: Row = {}): Row => ({
   id, created_at, name: "Julie Tremblay", email: "julie@resto.ca", restaurant: "Resto du Coin", phone: "+14505550199",
   locations: "2-5", website_url: null, locale: "fr", source: "marketing-site", utm_source: null, utm_medium: null,
-  utm_campaign: null, status: "new", status_updated_at: null, ip_hash: "secret-hash", ...extra,
+  utm_campaign: null, pilot_weekly_calls: null, pilot_ordering_system: null, status: "new", status_updated_at: null, ip_hash: "secret-hash", ...extra,
 });
 
 function rpc(fake: Fake, name: string, args: Row): Response {
@@ -153,7 +153,7 @@ Deno.test("restoboom-admin", async (t) => {
     const bytes = new Uint8Array(await res.arrayBuffer());
     assertEquals([...bytes.slice(0, 3)], [0xef, 0xbb, 0xbf]);
     const lines = new TextDecoder("utf-8", { ignoreBOM: true }).decode(bytes).slice(1).split("\r\n");
-    assertEquals(lines[0], "Date,Statut,Nom,Restaurant,Courriel,Téléphone,Adresses,Site ou fiche Google,Langue,Source,utm_source,utm_medium,utm_campaign");
+    assertEquals(lines[0], "Date,Statut,Nom,Restaurant,Courriel,Téléphone,Adresses,Site ou fiche Google,Langue,Source,utm_source,utm_medium,utm_campaign,Appels par semaine (pilote),Système de commande (pilote)");
     assertEquals(lines[1].split(",").slice(0, 3), ["2026-12-09 15:30", "Nouveau", "\"'=HYPERLINK(\"\"x\"\")\""]);
     assertMatch(lines[1], /"Chez ""Paul"", Laval"/);
     assertMatch(lines[2], /^2026-12-01 10:00,Contacté,Julie Tremblay,/);

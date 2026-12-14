@@ -1,6 +1,6 @@
 export const ROUTES = {
-  fr: { diagnostic: "/diagnostic/", pricing: "/tarifs/" },
-  en: { diagnostic: "/en/diagnostic/", pricing: "/en/pricing/" },
+  fr: { diagnostic: "/diagnostic/", pricing: "/tarifs/", aiCalls: "/appels-ia/", custom: "/sur-mesure/" },
+  en: { diagnostic: "/en/diagnostic/", pricing: "/en/pricing/", aiCalls: "/en/ai-calls/", custom: "/en/custom/" },
 } as const;
 
 export function CheckIcon({ className = "text-ink" }: { className?: string }) {

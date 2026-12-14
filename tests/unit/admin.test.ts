@@ -2,13 +2,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { csvCell, formatCsvDate, isLeadStatus, leadsToCsv, type AdminLead } from "@/supabase/functions/_shared/admin-contract";
 import { AdminSessionExpiredError, adminLogin, downloadLeadsCsv, fetchLeads, loginMessage, resolveAdminEndpoint, updateLeadStatus } from "@/lib/admin/api";
 import { clearAdminSession, loadAdminSession, saveAdminSession } from "@/lib/admin/session";
-import { countByStatus, filterLeads, formatAdminDate, formatAdminPhone, formatLocations } from "@/lib/admin/format";
+import { countByStatus, filterLeads, formatAdminDate, formatAdminPhone, formatLocations, formatWeeklyCalls, isPilotLead } from "@/lib/admin/format";
 
 const EP = "https://abc.supabase.co/functions/v1/restoboom-admin";
 const lead = (over: Partial<AdminLead> = {}): AdminLead => ({
   id: "11111111-1111-4111-8111-111111111111", created_at: "2026-12-09T20:30:00Z", name: "Julie", email: "julie@resto.ca", restaurant: "Resto du Coin",
   phone: "+14505550199", locations: "2-5", website_url: null, locale: "fr", source: "marketing-site", utm_source: null, utm_medium: null,
-  utm_campaign: null, status: "new", status_updated_at: null, ...over,
+  utm_campaign: null, pilot_weekly_calls: null, pilot_ordering_system: null, status: "new", status_updated_at: null, ...over,
 });
 
 function reply(status: number, body: unknown, headers: Record<string, string> = {}) {
@@ -125,5 +125,24 @@ describe("admin display", () => {
     expect(countByStatus(rows)).toEqual({ all: 3, new: 1, contacted: 0, client: 2, not_interested: 0 });
     expect(filterLeads(rows, "client").map((l) => l.id)).toEqual(["2", "3"]);
     expect(filterLeads(rows, "all")).toHaveLength(3);
+  });
+});
+
+describe("« Appels IA » pilot applications in /admin", () => {
+  it("tells a pilot application apart from a diagnostic request by its source", () => {
+    expect(isPilotLead(lead({ source: "appels-ia" }))).toBe(true);
+    expect(isPilotLead(lead())).toBe(false);
+  });
+  it("labels the weekly call bucket in French, with a dash when empty", () => {
+    expect(formatWeeklyCalls("lt100")).toBe("Moins de 100");
+    expect(formatWeeklyCalls("700+")).toBe("Plus de 700");
+    expect(formatWeeklyCalls("unknown")).toBe("Ne sait pas");
+    expect(formatWeeklyCalls(null)).toBe("—");
+  });
+  it("exports the pilot answers as the last two CSV columns", () => {
+    const csv = leadsToCsv([lead({ source: "appels-ia", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse, papier" })]);
+    const [header, row] = csv.replace(/^﻿/, "").split("\r\n");
+    expect(header.endsWith("Appels par semaine (pilote),Système de commande (pilote)")).toBe(true);
+    expect(row.endsWith(`300-700,"Caisse, papier"`)).toBe(true);
   });
 });

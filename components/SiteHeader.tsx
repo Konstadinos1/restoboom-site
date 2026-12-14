@@ -8,9 +8,10 @@ import { homeAnchor, homeHref, langSwitchHref, type Locale } from "@/lib/i18n";
 const L = {
   fr: {
     nav: [
-      { href: homeAnchor("fr", "plateforme"), label: "Marketing" },
+      { href: homeAnchor("fr", "plateforme"), label: "Vidéo" },
       { href: "/tarifs/", label: "Forfaits" },
-      { href: homeAnchor("fr", "conformite"), label: "Approbation" },
+      { href: "/appels-ia/", label: "Appels IA" },
+      { href: "/sur-mesure/", label: "Sur mesure" },
     ],
     cta: { href: "/diagnostic/", label: "Parlons-en" },
     skip: "Aller au contenu",
@@ -22,9 +23,10 @@ const L = {
   },
   en: {
     nav: [
-      { href: homeAnchor("en", "plateforme"), label: "Marketing" },
+      { href: homeAnchor("en", "plateforme"), label: "Video" },
       { href: "/en/pricing/", label: "Packages" },
-      { href: homeAnchor("en", "conformite"), label: "Approval" },
+      { href: "/en/ai-calls/", label: "AI calls" },
+      { href: "/en/custom/", label: "Custom" },
     ],
     cta: { href: "/en/diagnostic/", label: "Let's talk" },
     skip: "Skip to content",
@@ -60,14 +62,14 @@ function LangToggle({ locale, path, label }: { locale: Locale; path: string; lab
   );
 }
 
-/** "Forfaits" is a page of its own: mark it current there. Anchors on the home page never are. */
+/** Forfaits, Appels IA and Sur mesure are pages of their own: mark them current there. Anchors on the home page never are. */
 function currentFor(href: string, pathname: string): "page" | undefined {
   return !href.includes("#") && pathname === href ? "page" : undefined;
 }
 
 function DesktopNav({ t, pathname, toggle }: { t: HeaderCopy; pathname: string; toggle: React.ReactNode }) {
   return (
-    <nav aria-label={t.navLabel} className="hidden md:block">
+    <nav aria-label={t.navLabel} className="hidden lg:block">
       <ul className="flex items-center gap-7">
         {t.nav.map((item) => (
           <li key={item.href}>
@@ -89,7 +91,7 @@ function DesktopNav({ t, pathname, toggle }: { t: HeaderCopy; pathname: string; 
 
 function MobileNav({ t, onNavigate }: { t: HeaderCopy; onNavigate: () => void }) {
   return (
-    <nav id="mobile-nav" aria-label={t.navLabel} className="wrap pb-6 md:hidden">
+    <nav id="mobile-nav" aria-label={t.navLabel} className="wrap pb-6 lg:hidden">
       <ul className="rounded-3xl bg-surface p-5">
         {t.nav.map((item) => (
           <li key={item.href}>
@@ -123,7 +125,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           RestoBoom
         </Link>
         <DesktopNav t={t} pathname={pathname} toggle={toggle} />
-        <div className="flex items-center gap-5 md:hidden">
+        <div className="flex items-center gap-5 lg:hidden">
           {toggle}
           <button type="button" className="btn btn-outline min-h-11 px-5 py-2 text-base" aria-expanded={menu.open} aria-controls="mobile-nav" onClick={menu.toggle}>
             {menu.open ? t.close : t.menu}

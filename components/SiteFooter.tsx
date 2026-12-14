@@ -7,8 +7,10 @@ const L = {
   fr: {
     madeIn: ", fait au Québec.",
     links: [
-      { href: homeAnchor("fr", "plateforme"), label: "Marketing" },
+      { href: homeAnchor("fr", "plateforme"), label: "Vidéo" },
       { href: "/tarifs/", label: "Forfaits" },
+      { href: "/appels-ia/", label: "Appels IA" },
+      { href: "/sur-mesure/", label: "Sur mesure" },
       { href: "/diagnostic/", label: "Parlons de votre resto" },
       { href: "/confidentialite/", label: "Confidentialité" },
       { href: "/conditions/", label: "Conditions" },
@@ -20,8 +22,10 @@ const L = {
   en: {
     madeIn: ", made in Québec.",
     links: [
-      { href: homeAnchor("en", "plateforme"), label: "Marketing" },
+      { href: homeAnchor("en", "plateforme"), label: "Video" },
       { href: "/en/pricing/", label: "Packages" },
+      { href: "/en/ai-calls/", label: "AI calls" },
+      { href: "/en/custom/", label: "Custom" },
       { href: "/en/diagnostic/", label: "Let's talk about your restaurant" },
       { href: "/en/privacy/", label: "Privacy" },
       { href: "/en/terms/", label: "Terms" },

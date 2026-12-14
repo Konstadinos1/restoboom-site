@@ -5,16 +5,16 @@
  */
 import type { Locale } from "../i18n";
 import {
-  CONTACT_DETAILS_REFUSED, GREETING, HUMAN_HANDOFF, INTENTS, LANGUAGE_SWITCHED, MASK, OPTION_LABELS, RATE_LIMITED,
-  SERVICE_ANSWERS, SERVICES_OVERVIEW, START_OPTIONS, UNKNOWN, type Intent, type OptionId,
+  AI_CALLS_PRICE_INTENT, CONTACT_DETAILS_REFUSED, GREETING, HUMAN_HANDOFF, INTENTS, LANGUAGE_SWITCHED, MASK, OPTION_LABELS, RATE_LIMITED,
+  SERVICE_ANSWERS, SERVICES_OVERVIEW, START_OPTIONS, UNKNOWN, type Intent, type OptionId, type PageLink,
 } from "./facts";
 import { DEMO_EXITED, DEMO_MENU, DEMOS, type DemoId } from "./demos";
-import { GUIDE_CHOICES, GUIDE_QUESTIONS, guideRecommendation, isGuideChoice, nextGuideStep, type GuideAnswers, type GuideStep } from "./guide";
+import { GUIDE_CHOICES, GUIDE_QUESTIONS, guideLinks, guideRecommendation, isGuideChoice, nextGuideStep, type GuideAnswers, type GuideStep } from "./guide";
 import { checkRateLimit } from "./rateLimit";
 import { clampMessage, containsContactDetails, hasKeyword, maskContactDetails, normalizeForMatching } from "./text";
 
 export type Choice = { id: string; label: string };
-export type BotMessage = { from: "bot"; text: string; choices?: readonly Choice[]; formLink?: boolean; pricingLink?: boolean; demo?: DemoId };
+export type BotMessage = { from: "bot"; text: string; choices?: readonly Choice[]; formLink?: boolean; pricingLink?: boolean; pageLink?: PageLink; demo?: DemoId };
 export type VisitorMessage = { from: "visitor"; text: string };
 export type ChatMessage = BotMessage | VisitorMessage;
 
@@ -47,13 +47,32 @@ export function greeting(locale: Locale): BotMessage {
   return bot(GREETING[locale], { choices: optionChoices(START_OPTIONS, locale) });
 }
 
-/** Highest keyword score wins; a phrase counts for its number of words, so "call overflow" beats "call". */
+const AI_INTENT_IDS = new Set(["ai-calls", "ai"]);
+
+/**
+ * Highest keyword score wins; a phrase counts for its number of words, so "call overflow" beats "call".
+ * A price question that also names Appels IA goes to the Appels IA price answer, not the video packages;
+ * one about AI agents, LLMs or AI consulting goes to the quote-only Sur mesure answer.
+ */
 export function matchIntent(text: string): Intent | null {
   const normalized = normalizeForMatching(text);
   let best: { intent: Intent; score: number } | null = null;
+  const hits = new Set<string>();
+  const scores = new Map<string, number>();
   for (const intent of INTENTS) {
     const score = intent.keywords.filter((k) => hasKeyword(normalized, k)).reduce((sum, k) => sum + k.split(" ").length, 0);
+    if (score > 0) {
+      hits.add(intent.id);
+      scores.set(intent.id, score);
+    }
     if (score > 0 && (!best || score > best.score)) best = { intent, score };
+  }
+  if (best && hits.has("price")) {
+    const aiScore = Math.max(...[...AI_INTENT_IDS].map((id) => scores.get(id) ?? 0));
+    const customScore = scores.get("software") ?? 0;
+    // "How much for AI agents?" is custom work (quote only); "How much are AI calls?" is Appels IA.
+    if (customScore > 0 && customScore >= aiScore) return INTENTS.find((i) => i.id === "software") ?? best.intent;
+    if (aiScore > 0 && (best.intent.id === "price" || AI_INTENT_IDS.has(best.intent.id))) return AI_CALLS_PRICE_INTENT;
   }
   return best?.intent ?? null;
 }
@@ -81,7 +100,7 @@ function answerGuide(state: ConciergeState, answers: GuideAnswers, choiceId: str
   const next = { ...answers, [step]: value };
   const nextStep = nextGuideStep(next);
   if (nextStep) return { state: { ...state, mode: { kind: "guide", answers: next } }, messages: [guideQuestion(nextStep, state.locale)] };
-  const done = bot(guideRecommendation(next, state.locale), { formLink: true, pricingLink: next.goal === "video", choices: optionChoices(["restart"], state.locale) });
+  const done = bot(guideRecommendation(next, state.locale), { ...guideLinks(next), choices: optionChoices(["restart"], state.locale) });
   return { state: { ...state, mode: CHAT }, messages: [done] };
 }
 
@@ -100,7 +119,10 @@ function respondToChoice(state: ConciergeState, id: string): Turn {
   if (id.startsWith(GUIDE_PREFIX) && state.mode.kind === "guide") return answerGuide(state, state.mode.answers, id);
   switch (id) {
     case "services": return chatReply(state, bot(SERVICES_OVERVIEW[locale], { choices: optionChoices(["svc-growth", "svc-ai", "svc-software"], locale) }));
-    case "svc-growth": case "svc-ai": case "svc-software": return chatReply(state, bot(SERVICE_ANSWERS[id][locale], { formLink: true, pricingLink: id === "svc-growth" }));
+    case "svc-growth": return chatReply(state, bot(SERVICE_ANSWERS[id][locale], { formLink: true, pricingLink: true }));
+    // Appels IA has its own demo request on its page, so the diagnostic form isn't offered for it.
+    case "svc-ai": return chatReply(state, bot(SERVICE_ANSWERS[id][locale], { pageLink: "aiCalls" }));
+    case "svc-software": return chatReply(state, bot(SERVICE_ANSWERS[id][locale], { formLink: true, pageLink: "custom" }));
     case "guide": return { state: { ...state, mode: { kind: "guide", answers: {} } }, messages: [guideQuestion("type", locale)] };
     case "demos": return chatReply(state, bot(DEMO_MENU[locale], { choices: optionChoices(["demo-pizzeria", "demo-franchise"], locale) }));
     case "demo-pizzeria": return startDemo(state, "pizzeria");
@@ -117,7 +139,7 @@ function respondToText(state: ConciergeState, text: string): BotMessage {
   if (mode.kind === "demo") return bot(demoReply(mode.demo, text, locale), { demo: mode.demo, choices: optionChoices(["demo-exit"], locale) });
   const intent = matchIntent(text);
   if (!intent) return bot(UNKNOWN[locale], { formLink: true, choices: optionChoices(["services", "human"], locale) });
-  return bot(intent.answer[locale], { formLink: intent.formLink, pricingLink: intent.pricingLink, choices: intent.options ? optionChoices(intent.options, locale) : undefined });
+  return bot(intent.answer[locale], { formLink: intent.formLink, pricingLink: intent.pricingLink, pageLink: intent.pageLink, choices: intent.options ? optionChoices(intent.options, locale) : undefined });
 }
 
 function handleText(state: ConciergeState, text: string, visitor: VisitorMessage): Turn {

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, scrollThrough, setConsent, test } from "./fixtures";
 
-const PAGES = ["", "tarifs/", "diagnostic/", "confidentialite/", "conditions/", "en/", "en/pricing/", "en/diagnostic/", "en/privacy/", "en/terms/"];
+const PAGES = ["", "tarifs/", "diagnostic/", "appels-ia/", "sur-mesure/", "confidentialite/", "conditions/", "en/", "en/pricing/", "en/diagnostic/", "en/ai-calls/", "en/custom/", "en/privacy/", "en/terms/"];
 
 for (const path of PAGES) {
   test(`no serious accessibility violations on /${path}`, async ({ page }) => {

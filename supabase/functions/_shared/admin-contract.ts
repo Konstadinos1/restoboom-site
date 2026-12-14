@@ -32,6 +32,8 @@ export const ADMIN_LEAD_COLUMNS = [
   "utm_source",
   "utm_medium",
   "utm_campaign",
+  "pilot_weekly_calls",
+  "pilot_ordering_system",
   "status",
   "status_updated_at",
 ] as const;
@@ -50,6 +52,8 @@ export type AdminLead = {
   utm_source: string | null;
   utm_medium: string | null;
   utm_campaign: string | null;
+  pilot_weekly_calls: string | null;
+  pilot_ordering_system: string | null;
   status: LeadStatus;
   status_updated_at: string | null;
 };
@@ -94,6 +98,8 @@ const CSV_COLUMNS: readonly { header: string; value: (lead: AdminLead) => string
   { header: "utm_source", value: (l) => l.utm_source },
   { header: "utm_medium", value: (l) => l.utm_medium },
   { header: "utm_campaign", value: (l) => l.utm_campaign },
+  { header: "Appels par semaine (pilote)", value: (l) => l.pilot_weekly_calls },
+  { header: "Système de commande (pilote)", value: (l) => l.pilot_ordering_system },
 ];
 
 /** UTF-8 BOM first, so Excel shows the accents; CRLF line ends per RFC 4180. */

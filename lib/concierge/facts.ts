@@ -1,13 +1,17 @@
 /**
  * The concierge's approved fact sheet. Every answer restates site copy that the copy deck's claim register already
  * covers (docs/copy-deck.md), or says plainly that something is not offered or not known. Rules, from the owner's
- * Dec 11 2026 brief: no prices typed in the chat (the owner chose, Dec 11, to point to the Forfaits page), no voice AI, never say Messenger or any other channel is live, no
- * promises of integrations, ROI, availability or dates. "Managed Restaurant AI" and "Custom Software & Integrations"
- * are not approved offers yet, so they are described as exploratory inquiries only.
+ * Dec 11 2026 brief: no prices typed in the chat (the owner chose, Dec 11, to point to the Forfaits page), never say
+ * Messenger or any other channel is live, no promises of integrations, ROI, availability or dates. Dec 14 2026: the
+ * owner sells « Appels IA » as a service with its price on its own page; the assistant points there for the price and
+ * the demo request, never claims clients already use it, never promises orders or direct POS order entry, and sends
+ * allergy questions to staff. « Sur mesure » (custom software) is quote-only, with a paid discovery first.
  */
 import type { Locale } from "../i18n";
 
 export type Bilingual = Record<Locale, string>;
+/** Service pages the assistant can send a visitor to (routes in components/home/shared.tsx). */
+export type PageLink = "aiCalls" | "custom";
 
 export type OptionId =
   | "services"
@@ -30,6 +34,8 @@ export type Intent = {
   formLink?: boolean;
   /** Adds a "See the packages" button to the pricing page: prices live there, never in the chat. */
   pricingLink?: boolean;
+  /** Adds a button to a service page of its own. */
+  pageLink?: PageLink;
   options?: readonly OptionId[];
 };
 
@@ -41,8 +47,8 @@ export const OPTION_LABELS: Record<OptionId, Bilingual> = {
   demos: { fr: "Essayer une démo", en: "Try a demo" },
   human: { fr: "Parler à quelqu'un", en: "Talk to someone" },
   "svc-growth": { fr: "Croissance de resto", en: "Restaurant growth" },
-  "svc-ai": { fr: "IA gérée", en: "Managed AI" },
-  "svc-software": { fr: "Logiciels et intégrations", en: "Software and integrations" },
+  "svc-ai": { fr: "Appels IA", en: "AI calls" },
+  "svc-software": { fr: "Sur mesure", en: "Custom" },
   "demo-pizzeria": { fr: "Démo : menu de pizzeria", en: "Demo: pizzeria menu" },
   "demo-franchise": { fr: "Démo : débordement de franchise", en: "Demo: franchise overflow" },
   "demo-exit": { fr: "Quitter la démo", en: "Leave the demo" },
@@ -60,18 +66,18 @@ export const SERVICE_ANSWERS: Record<"svc-growth" | "svc-ai" | "svc-software", B
     en: "Restaurant growth (offered): we define your audience, your signature items and the goal, film at your shop at the time that least disrupts service, then edit captioned vertical clips, Québec French first. Nothing goes out without your OK. Prices are on the Packages page.",
   },
   "svc-ai": {
-    fr: "IA gérée pour restos (exploratoire) : ce n'est pas une offre en service présentement. Si vous avez une idée, décrivez-la dans le formulaire et on vous dira franchement si on peut aider. Je ne peux rien promettre d'avance.",
-    en: "Managed AI for restaurants (exploratory): this isn't a live offer right now. If you have an idea, describe it in the form and we'll tell you honestly whether we can help. I can't promise anything up front.",
+    fr: "Appels IA : un assistant répond aux appels de votre resto en français et en anglais, et passe l'appel à votre équipe au besoin. Il n'entre aucune commande dans votre caisse. Le prix est sur la page Appels IA, où vous pouvez demander une démo.",
+    en: "AI calls: an assistant answers your restaurant's calls in French and English and hands the call to your staff when needed. It doesn't enter any order into your POS. The price is on the AI calls page, where you can book a demo.",
   },
   "svc-software": {
-    fr: "Logiciels et intégrations sur mesure (exploratoire) : ce n'est pas une offre en service non plus, et on ne promet aucune intégration d'avance. Décrivez votre besoin dans le formulaire et on en discute.",
-    en: "Custom software and integrations (exploratory): this isn't a live offer either, and we don't promise any integration up front. Describe what you need in the form and we'll talk it through.",
+    fr: "Sur mesure (sur soumission) : conseil en IA et implantation d'agents IA et de modèles de langage (LLM) pour votre resto. On commence par une découverte payée, puis une soumission écrite avant toute implantation. On ne promet aucun résultat ni aucune intégration d'avance.",
+    en: "Custom (quote only): AI consulting and implementation of AI agents and large language models (LLMs) for your restaurant. We start with a paid discovery, then a written quote before any implementation. We don't promise any result or integration up front.",
   },
 };
 
 export const SERVICES_OVERVIEW: Bilingual = {
-  fr: "RestoBoom a trois volets. Un seul est offert aujourd'hui : la croissance de resto, avec stratégie et vidéos courtes pour la restauration rapide au Québec. L'IA gérée et les logiciels sur mesure sont exploratoires. Lequel voulez-vous voir ?",
-  en: "RestoBoom has three lines. Only one is offered today: restaurant growth, with strategy and short-form video for Québec fast food. Managed AI and custom software are exploratory. Which one do you want to see?",
+  fr: "RestoBoom a trois volets. La croissance de resto est offerte aujourd'hui : stratégie et vidéos courtes pour la restauration rapide au Québec. Appels IA répond aux appels de votre resto, et le Sur mesure se fait sur soumission. Lequel voulez-vous voir ?",
+  en: "RestoBoom has three lines. Restaurant growth is offered today: strategy and short-form video for Québec fast food. AI calls answers your restaurant's phone, and Custom work is quote only. Which one do you want to see?",
 };
 
 export const HUMAN_HANDOFF: Bilingual = {
@@ -102,6 +108,18 @@ export const LANGUAGE_SWITCHED: Bilingual = {
 export const MASK: Bilingual = { fr: "[coordonnées masquées]", en: "[details masked]" };
 
 /** Ordered: when two intents score the same, the first one wins. */
+/** A price question about Appels IA: the price lives on the Appels IA page, never in the chat. */
+export const AI_CALLS_PRICE_INTENT: Intent = {
+  id: "ai-calls-price",
+  keywords: [],
+  answer: {
+    fr: "Le prix d'Appels IA est sur la page Appels IA, où vous pouvez aussi demander une démo. Les forfaits vidéo sont sur la page Forfaits.",
+    en: "The AI calls price is on the AI calls page, where you can also book a demo. The video plans are on the Packages page.",
+  },
+  pageLink: "aiCalls",
+  pricingLink: true,
+};
+
 export const INTENTS: readonly Intent[] = [
   {
     id: "bot",
@@ -114,7 +132,7 @@ export const INTENTS: readonly Intent[] = [
   },
   {
     id: "channels",
-    keywords: ["messenger", "facebook", "whatsapp", "instagram dm", "texto", "sms", "voix", "vocal", "vocale", "voice", "repondeur", "standard telephonique", "phone bot", "phone ai", "call overflow"],
+    keywords: ["messenger", "facebook", "whatsapp", "instagram dm", "texto", "sms"],
     answer: {
       fr: "Ce n'est pas offert présentement. Pour joindre RestoBoom, le formulaire du site est le bon chemin.",
       en: "That isn't offered right now. To reach RestoBoom, the website form is the way to go.",
@@ -173,16 +191,23 @@ export const INTENTS: readonly Intent[] = [
     },
   },
   {
-    id: "ai",
-    keywords: ["ia", "ai", "intelligence artificielle", "artificial intelligence", "chatbot", "automatisation", "automatiser", "automation", "automate", "agent", "agents", "ia geree", "managed ai"],
+    id: "ai-calls",
+    keywords: ["appels ia", "appel ia", "ai calls", "ai call", "voix", "vocal", "vocale", "voice", "repondeur", "standard telephonique", "phone bot", "phone ai", "call overflow", "repondre au telephone", "repondre aux appels", "answer the phone", "answer calls", "answering calls", "demo appels", "demo ia", "ai phone", "ia telephone", "appels telephoniques ia"],
     answer: SERVICE_ANSWERS["svc-ai"],
-    formLink: true,
+    pageLink: "aiCalls",
+  },
+  {
+    id: "ai",
+    keywords: ["ia", "ai", "intelligence artificielle", "artificial intelligence", "ia geree", "managed ai"],
+    answer: SERVICE_ANSWERS["svc-ai"],
+    pageLink: "aiCalls",
   },
   {
     id: "software",
-    keywords: ["logiciel", "logiciels", "integration", "integrations", "pos", "caisse", "api", "application", "app", "site web", "software", "website", "custom"],
+    keywords: ["logiciel", "logiciels", "integration", "integrations", "pos", "caisse", "api", "application", "app", "site web", "software", "website", "custom", "sur mesure", "automatisation", "automatiser", "automation", "automate", "agent", "agents", "chatbot", "agent ia", "agents ia", "ai agent", "ai agents", "llm", "llms", "modele de langage", "modeles de langage", "language model", "chatgpt", "gpt", "conseil ia", "conseil en ia", "consultation ia", "ai consulting", "consulting", "implantation ia", "ai implementation"],
     answer: SERVICE_ANSWERS["svc-software"],
     formLink: true,
+    pageLink: "custom",
   },
   {
     id: "growth",

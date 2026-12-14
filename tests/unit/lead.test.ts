@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { captureUtm, forgetUtm, formatNanpPhone, leadFieldErrors, leadSchema, normalizeNanpPhone, parseUtm } from "@/lib/lead";
+import { captureUtm, forgetUtm, formatNanpPhone, leadFieldErrors, leadSchema, MAX_ORDERING_SYSTEM_LENGTH, normalizeNanpPhone, parseUtm, PILOT_SOURCE, pilotApplicationSchema, WEEKLY_CALL_BUCKETS } from "@/lib/lead";
 
 const valid = { name: "Julie Tremblay", email: "Julie@Resto.ca", restaurant: "Resto du Coin", locale: "fr" as const, consent: true as const };
 
@@ -113,5 +113,47 @@ describe("UTM attribution", () => {
     const s = memoryStorage();
     s.setItem("rb_utm", "{not json");
     expect(captureUtm(s, "")).toEqual({});
+  });
+});
+
+describe("pilotApplicationSchema (« Appels IA » application)", () => {
+  const pilot = { ...valid, source: PILOT_SOURCE, locations: "2-5" as const, pilot_weekly_calls: "300-700" as const, pilot_ordering_system: "  Caisse Lightspeed  " };
+
+  it("accepts a complete application and trims the ordering system", () => {
+    const out = pilotApplicationSchema.parse(pilot);
+    expect(out).toMatchObject({ source: "appels-ia", locations: "2-5", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse Lightspeed" });
+  });
+
+  it("requires the three pilot answers: calls a week, locations and ordering system", () => {
+    const result = pilotApplicationSchema.safeParse({ ...valid, source: PILOT_SOURCE });
+    expect(result.success).toBe(false);
+    if (!result.success) expect(Object.keys(leadFieldErrors(result.error)).sort()).toEqual(["locations", "pilot_ordering_system", "pilot_weekly_calls"]);
+  });
+
+  it("rejects a blank ordering system, an unknown call bucket and an over-long answer", () => {
+    expect(pilotApplicationSchema.safeParse({ ...pilot, pilot_ordering_system: "   " }).success).toBe(false);
+    expect(pilotApplicationSchema.safeParse({ ...pilot, pilot_weekly_calls: "a lot" }).success).toBe(false);
+    expect(pilotApplicationSchema.safeParse({ ...pilot, pilot_ordering_system: "x".repeat(MAX_ORDERING_SYSTEM_LENGTH + 1) }).success).toBe(false);
+  });
+
+  it("only takes the pilot source, so a diagnostic request can't pass as an application", () => {
+    expect(pilotApplicationSchema.safeParse({ ...pilot, source: "marketing-site" }).success).toBe(false);
+  });
+
+  it("offers every call bucket, including 'I don't know'", () => {
+    expect(WEEKLY_CALL_BUCKETS).toEqual(["lt100", "100-300", "300-700", "700+", "unknown"]);
+  });
+});
+
+describe("leadSchema with the pilot answers (what the Edge Function validates)", () => {
+  it("keeps a diagnostic request valid with no pilot answers, stored as null", () => {
+    const out = leadSchema.parse(valid);
+    expect(out.pilot_weekly_calls).toBeNull();
+    expect(out.pilot_ordering_system).toBeNull();
+  });
+
+  it("re-validates an already parsed application unchanged (browser output → Edge Function input)", () => {
+    const parsed = pilotApplicationSchema.parse({ ...valid, source: PILOT_SOURCE, locations: "6+", pilot_weekly_calls: "700+", pilot_ordering_system: "Papier" });
+    expect(leadSchema.parse(parsed)).toMatchObject({ pilot_weekly_calls: "700+", pilot_ordering_system: "Papier", source: PILOT_SOURCE });
   });
 });

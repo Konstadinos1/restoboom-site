@@ -152,6 +152,30 @@ Deno.test("diagnostic-lead handler", async (t) => {
       }
     });
 
+    await t.step("a diagnostic request inserts no pilot columns, so it works before the pilot migration", async () => {
+      const before = fake.rows.length;
+      assertEquals((await handleLeadRequest(post(validLead, "192.0.2.160"))).status, 201);
+      const row = fake.rows[before];
+      assert(!("pilot_weekly_calls" in row) && !("pilot_ordering_system" in row), "no pilot keys on a diagnostic row");
+    });
+
+    await t.step("stores a pilot application's answers and alerts the owner with them", async () => {
+      Deno.env.set("RESEND_API_KEY", "re_test_key");
+      Deno.env.set("LEAD_ALERT_TO", "owner@example.com");
+      Deno.env.set("RESEND_API_URL", `${fake.url}/emails`);
+      try {
+        const before = fake.rows.length;
+        const pilot = { ...validLead, source: "appels-ia", locations: "6+", pilot_weekly_calls: "300-700", pilot_ordering_system: "Caisse et papier" };
+        assertEquals((await handleLeadRequest(post(pilot, "192.0.2.161"))).status, 201);
+        assertEquals([fake.rows[before].source, fake.rows[before].pilot_weekly_calls, fake.rows[before].pilot_ordering_system], ["appels-ia", "300-700", "Caisse et papier"]);
+        const { body } = fake.emails.at(-1)!;
+        assertEquals(body.subject, "Appels IA : Resto du Coin");
+        assert(String(body.text).includes("Appels par semaine : 300 à 700") && String(body.text).includes("Système de commande : Caisse et papier"));
+      } finally {
+        for (const k of ["RESEND_API_KEY", "LEAD_ALERT_TO", "RESEND_API_URL"]) Deno.env.delete(k);
+      }
+    });
+
     await t.step("a refused or unreachable alert still saves the lead (201)", async () => {
       Deno.env.set("RESEND_API_KEY", "re_test_key");
       Deno.env.set("LEAD_ALERT_TO", "owner@example.com");

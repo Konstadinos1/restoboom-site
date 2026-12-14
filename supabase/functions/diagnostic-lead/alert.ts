@@ -20,10 +20,19 @@ export type AlertLead = {
   locations?: string | null;
   website_url?: string | null;
   locale?: string | null;
+  source?: string | null;
+  pilot_weekly_calls?: string | null;
+  pilot_ordering_system?: string | null;
   created_at: string;
 };
 
 const LOCATION_LABELS: Record<string, string> = { "1": "1 adresse", "2-5": "2 à 5 adresses", "6+": "6 adresses ou plus" };
+const WEEKLY_CALL_LABELS: Record<string, string> = { lt100: "Moins de 100", "100-300": "100 à 300", "300-700": "300 à 700", "700+": "Plus de 700", unknown: "Ne sait pas" };
+const PILOT_SOURCE = "appels-ia";
+
+export function isPilotApplication(lead: Pick<AlertLead, "source">): boolean {
+  return lead.source === PILOT_SOURCE;
+}
 
 /** DD/MM/YYYY HH:mm, Montréal time (Quebec display convention). */
 export function displayDate(iso: string): string {
@@ -53,16 +62,29 @@ function alertLines(lead: AlertLead): [string, string][] {
     ["Adresses", lead.locations ? (LOCATION_LABELS[lead.locations] ?? lead.locations) : "—"],
     ["Site ou fiche Google", lead.website_url ?? "—"],
     ["Langue", lead.locale === "en" ? "Anglais" : "Français"],
+    ...pilotLines(lead),
     ["Reçue le", `${displayDate(lead.created_at)} (heure de Montréal)`],
+  ];
+}
+
+function pilotLines(lead: AlertLead): [string, string][] {
+  if (!isPilotApplication(lead)) return [];
+  const calls = lead.pilot_weekly_calls ? (WEEKLY_CALL_LABELS[lead.pilot_weekly_calls] ?? lead.pilot_weekly_calls) : "—";
+  return [
+    ["Appels par semaine", calls],
+    ["Système de commande", lead.pilot_ordering_system ?? "—"],
   ];
 }
 
 export function buildAlertEmail(lead: AlertLead, to: string, from: string): Record<string, unknown> {
   const lines = alertLines(lead);
-  const text = ["Nouvelle demande de diagnostic sur restoboom.com", "", ...lines.map(([k, v]) => `${k} : ${v}`), "", `Toutes les demandes : ${ADMIN_URL}`].join("\n");
+  const pilot = isPilotApplication(lead);
+  const intro = pilot ? "Nouvelle demande de démo Appels IA sur restoboom.com" : "Nouvelle demande de diagnostic sur restoboom.com";
+  const text = [intro, "", ...lines.map(([k, v]) => `${k} : ${v}`), "", `Toutes les demandes : ${ADMIN_URL}`].join("\n");
   const rows = lines.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6E5E59">${escapeHtml(k)}</td><td style="padding:4px 0">${escapeHtml(v)}</td></tr>`).join("");
-  const html = `<p>Nouvelle demande de diagnostic sur restoboom.com</p><table>${rows}</table><p><a href="${ADMIN_URL}">Toutes les demandes</a></p>`;
-  return { from, to: [to], reply_to: lead.email, subject: `Nouveau diagnostic : ${lead.restaurant}`.slice(0, 200), text, html };
+  const html = `<p>${escapeHtml(intro)}</p><table>${rows}</table><p><a href="${ADMIN_URL}">Toutes les demandes</a></p>`;
+  const subject = pilot ? `Appels IA : ${lead.restaurant}` : `Nouveau diagnostic : ${lead.restaurant}`;
+  return { from, to: [to], reply_to: lead.email, subject: subject.slice(0, 200), text, html };
 }
 
 /** Never throws: the lead is already saved, and a failed alert must not fail the visitor's request. */

@@ -64,7 +64,7 @@ test("English route opens in English; the visitor can switch language by asking 
   await expect(lastBot(page)).toHaveText(/let's continue in English/);
 });
 
-test("the three service lines: one offered, two exploratory, no prices", async ({ page }) => {
+test("the three service lines: video and Appels IA point to their pages for prices, Sur mesure quote only", async ({ page }) => {
   await page.goto("./");
   await openConcierge(page);
   await chip(page, "Vos services");
@@ -73,9 +73,12 @@ test("the three service lines: one offered, two exploratory, no prices", async (
   await expect(lastBot(page).getByRole("link", { name: "Voir les forfaits" })).toHaveAttribute("href", /\/tarifs\/$/);
   await expect(lastBot(page).getByRole("link", { name: "Remplir le formulaire" })).toHaveAttribute("href", /\/diagnostic\/$/);
   await ask(page, "Faites-vous de l'IA ?");
-  await expect(lastBot(page)).toContainText("exploratoire");
+  await expect(lastBot(page)).toContainText("Le prix est sur la page Appels IA");
+  await expect(lastBot(page).getByRole("link", { name: "Voir Appels IA" })).toHaveAttribute("href", /\/appels-ia\/$/);
+  await expect(lastBot(page).getByRole("link", { name: "Remplir le formulaire" })).toHaveCount(0);
   await ask(page, "Et une intégration avec ma caisse ?");
-  await expect(lastBot(page)).toContainText("on ne promet aucune intégration");
+  await expect(lastBot(page)).toContainText("ni aucune intégration");
+  await expect(lastBot(page).getByRole("link", { name: "Voir Sur mesure" })).toHaveAttribute("href", /\/sur-mesure\/$/);
   await ask(page, "Combien ça coûte ?");
   await expect(lastBot(page)).toContainText("Nos prix sont sur la page Forfaits");
   await expect(log(page)).not.toContainText("$");

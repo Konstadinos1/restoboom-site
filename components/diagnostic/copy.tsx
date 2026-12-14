@@ -1,7 +1,38 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import type { Locale } from "@/lib/i18n";
+import type { LOCATION_BUCKETS, WEEKLY_CALL_BUCKETS } from "@/lib/lead";
+
+type FieldCopy = { label: string; ph: string };
+type SelectCopy<K extends string> = { label: string; options: Record<K, string>; ph: string };
+export type TextFieldName = "name" | "email" | "restaurant" | "phone" | "website_url" | "pilot_ordering_system";
+
+export type FormCopy = {
+  fields: Record<Exclude<TextFieldName, "phone" | "pilot_ordering_system">, FieldCopy> & {
+    phone: FieldCopy & { hint: string };
+    locations: SelectCopy<(typeof LOCATION_BUCKETS)[number]>;
+  };
+  consent: ReactNode;
+  errors: { required: string; email: string; phone: string; url: string; consent: string; summary: string };
+  submit: string;
+  sending: string;
+  success: { h: string; p: string };
+  failure: { rate_limited: string; generic: string; not_configured: string };
+  mailSubject: string;
+  note: string;
+  requiredLegend: string;
+};
+
+/** The « Appels IA » application adds two questions to the diagnostic form's fields. */
+export type PilotFormCopy = FormCopy & {
+  fields: FormCopy["fields"] & {
+    pilot_weekly_calls: SelectCopy<(typeof WEEKLY_CALL_BUCKETS)[number]>;
+    pilot_ordering_system: FieldCopy & { hint: string };
+  };
+};
 
 /** All diagnostic-form strings, FR master / EN mirror. */
-export const FORM_COPY = {
+export const FORM_COPY: Record<Locale, FormCopy> = {
   fr: {
     fields: {
       name: { label: "Nom complet", ph: "Ex. Julie Tremblay" },
@@ -72,6 +103,42 @@ export const FORM_COPY = {
     note: "Your data stays in Canada. It's used to answer your request, nothing else.",
     requiredLegend: "* required field",
   },
-} as const;
+};
 
-export type FormCopy = (typeof FORM_COPY)[keyof typeof FORM_COPY];
+const PILOT_FIELDS: Record<Locale, Pick<PilotFormCopy["fields"], "pilot_weekly_calls" | "pilot_ordering_system">> = {
+  fr: {
+    pilot_weekly_calls: {
+      label: "Appels par semaine, environ",
+      options: { lt100: "Moins de 100", "100-300": "100 à 300", "300-700": "300 à 700", "700+": "Plus de 700", unknown: "Je ne sais pas" },
+      ph: "Choisir…",
+    },
+    pilot_ordering_system: { label: "Comment prenez-vous les commandes aujourd'hui ?", ph: "Ex. le nom de votre caisse, ou papier et téléphone", hint: "Votre caisse ou votre système de commande." },
+  },
+  en: {
+    pilot_weekly_calls: {
+      label: "Calls per week, roughly",
+      options: { lt100: "Fewer than 100", "100-300": "100 to 300", "300-700": "300 to 700", "700+": "More than 700", unknown: "I don't know" },
+      ph: "Choose…",
+    },
+    pilot_ordering_system: { label: "How do you take orders today?", ph: "e.g. the name of your POS, or paper and phone", hint: "Your POS or ordering system." },
+  },
+};
+
+function pilotCopy(locale: Locale, overrides: Pick<FormCopy, "submit" | "success" | "mailSubject">): PilotFormCopy {
+  const base = FORM_COPY[locale];
+  return { ...base, ...overrides, fields: { ...base.fields, ...PILOT_FIELDS[locale] } };
+}
+
+/** « Appels IA » demo request strings: the diagnostic form's, plus the three call questions and its own outcome. */
+export const PILOT_FORM_COPY: Record<Locale, PilotFormCopy> = {
+  fr: pilotCopy("fr", {
+    submit: "Demander ma démo",
+    success: { h: "Merci, c'est reçu.", p: "On vous écrit dans les 2 jours ouvrables pour fixer la démo d'Appels IA." },
+    mailSubject: "Démo Appels IA",
+  }),
+  en: pilotCopy("en", {
+    submit: "Request my demo",
+    success: { h: "Thanks, it's in.", p: "We'll write back within 2 business days to set up your AI calls demo." },
+    mailSubject: "AI calls demo",
+  }),
+};

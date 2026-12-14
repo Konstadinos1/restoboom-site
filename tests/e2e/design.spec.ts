@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => setConsent(page, "denied"));
 const MIN_RUNNING_TEXT_PX = 12;
 const BODY_TEXT_PX = 17;
 const MIN_TAP_TARGET_PX = 44;
-const PAGES = ["./", "tarifs/", "diagnostic/", "confidentialite/", "en/", "en/pricing/", "en/diagnostic/", "en/terms/"];
+const PAGES = ["./", "tarifs/", "diagnostic/", "appels-ia/", "sur-mesure/", "confidentialite/", "en/", "en/pricing/", "en/diagnostic/", "en/ai-calls/", "en/custom/", "en/terms/"];
 
 test("no running text on the home page is set below 12 px, and body copy is 17 px", async ({ page }) => {
   await page.goto("./");

@@ -2,7 +2,7 @@ import { expect, setConsent, test } from "./fixtures";
 
 /** Editorial markers left in the copy while drafting; none may reach a public page. */
 const DRAFT_MARKER = /\[(?:PLACEHOLDER|FAIRE VALIDER|TO BE REVIEWED)/;
-const PAGES = ["./", "en/", "tarifs/", "en/pricing/", "diagnostic/", "en/diagnostic/", "confidentialite/", "en/privacy/", "conditions/", "en/terms/"];
+const PAGES = ["./", "en/", "tarifs/", "en/pricing/", "diagnostic/", "en/diagnostic/", "appels-ia/", "en/ai-calls/", "sur-mesure/", "en/custom/", "confidentialite/", "en/privacy/", "conditions/", "en/terms/"];
 
 test.beforeEach(async ({ page }) => setConsent(page, "denied"));
 
@@ -22,7 +22,7 @@ test("the privacy policy names the person in charge of personal information (Law
 
 /** The texting-platform pitch and its prices, retired on Dec 10, 2026 (copy deck v3.0). */
 const RETIRED_PITCH = /texto|\bSMS\b|appel manqué|missed call|15 secondes|15 seconds|LCAP|CASL|diagnostic gratuit|free diagnostic|\b149\b|\b449\b|1[\s  ,]?299|réception automatisée|front desk/i;
-const MARKETING_PAGES = ["./", "en/", "tarifs/", "en/pricing/", "diagnostic/", "en/diagnostic/", "confidentialite/", "en/privacy/", "conditions/", "en/terms/"];
+const MARKETING_PAGES = ["./", "en/", "tarifs/", "en/pricing/", "diagnostic/", "en/diagnostic/", "appels-ia/", "en/ai-calls/", "sur-mesure/", "en/custom/", "confidentialite/", "en/privacy/", "conditions/", "en/terms/"];
 
 for (const path of MARKETING_PAGES) {
   test(`${path} carries no retired pitch, in the page or in its metadata`, async ({ page }) => {
