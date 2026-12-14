@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEMO_CALL, DEMO_CALL_MAX_MINUTES, demoCallConfig, parseDemoAudio, parseDemoPhone } from "@/lib/demoCall";
+import { DEMO_CALL, DEMO_CALL_MAX_MINUTES, demoCallConfig, formatCallTime, mockCallDelays, parseDemoAudio, parseDemoPhone } from "@/lib/demoCall";
 
 describe("parseDemoPhone", () => {
   it("reads a Montréal number written in E.164 and shows it the Québec way", () => {
@@ -70,5 +70,35 @@ describe("demo copy", () => {
   it("uses none of the wording the owner ruled out", () => {
     const all = JSON.stringify([DEMO_CALL.fr, DEMO_CALL.en]);
     expect(all).not.toMatch(/service au volant|pilote|pilot|garanti|guarantee|enregistr\w* (?:de |des )?appels? (?:sont|est)|calls are recorded/i);
+  });
+});
+
+describe("mock call timing", () => {
+  it("plays each locale's call in about 30 seconds", () => {
+    for (const locale of ["fr", "en"] as const) {
+      const total = mockCallDelays(DEMO_CALL[locale].lines).reduce((a, b) => a + b, 0);
+      expect(total).toBeGreaterThan(20_000);
+      expect(total).toBeLessThan(36_000);
+    }
+  });
+
+  it("waits longer after a longer line", () => {
+    const delays = mockCallDelays([{ who: "assistant", text: "Allô" }, { who: "caller", text: "x".repeat(100) }, { who: "assistant", text: "ok" }]);
+    expect(delays[0]).toBeLessThan(delays[1]);
+    expect(delays[2]).toBeGreaterThan(delays[1]);
+  });
+
+  it("formats the call timer as m:ss", () => {
+    expect(formatCallTime(0)).toBe("0:00");
+    expect(formatCallTime(9_999)).toBe("0:09");
+    expect(formatCallTime(61_000)).toBe("1:01");
+    expect(formatCallTime(-5)).toBe("0:00");
+  });
+
+  it("offers five tap-to-ask questions per locale, and the order question never takes an order", () => {
+    expect(DEMO_CALL.fr.mock.asks).toHaveLength(5);
+    expect(DEMO_CALL.en.mock.asks).toHaveLength(5);
+    expect(DEMO_CALL.fr.mock.asks.find((a) => a.q.startsWith("J'aimerais commander"))?.a).toContain("pas de vraie commande");
+    expect(DEMO_CALL.en.mock.asks.find((a) => a.q.startsWith("I'd like to order"))?.a).toContain("don't take real orders");
   });
 });

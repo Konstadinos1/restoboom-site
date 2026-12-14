@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { DEMO_CALL, demoCallConfig, type DemoCallConfig } from "@/lib/demoCall";
 import { assetPath } from "@/lib/site";
+import MockCall from "@/components/services/MockCall";
 
 export const DEMO_ANCHOR = "demo";
 
@@ -53,7 +54,8 @@ function SampleCall({ locale, audio }: { locale: Locale; audio: string | null })
       ) : (
         <p className="copy mt-4" data-testid="demo-audio-soon">{t.listen.soon}</p>
       )}
-      <details className="mt-5 border-t border-line pt-4" open={!src} data-testid="demo-transcript">
+      <MockCall locale={locale} />
+      <details className="mt-5 border-t border-line pt-4" data-testid="demo-transcript">
         <summary className="cursor-pointer font-semibold">{t.listen.transcript}</summary>
         <dl className="mt-4 space-y-3">
           {t.lines.map((line, i) => (

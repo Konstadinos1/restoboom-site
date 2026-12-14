@@ -146,7 +146,7 @@ for (const [path, h2, soon, firstLine] of [
     await expect(demo.getByTestId("demo-audio")).toHaveCount(0);
     await expect(demo.getByTestId("demo-audio-soon")).toBeVisible();
     const transcript = demo.getByTestId("demo-transcript");
-    await expect(transcript).toHaveAttribute("open", "");
+    await transcript.locator("summary").click();
     await expect(transcript.locator("dd").first()).toHaveText(firstLine);
     await expect(transcript.locator("dd").last()).toContainText(path === "appels-ia/" ? "sans danger" : "safe");
     await expect(demo).not.toContainText(FORBIDDEN_CLAIM);
@@ -158,3 +158,35 @@ test("the demo section sits right under the price, before « Pour qui ? »", asy
   const order = await page.locator("main section").evaluateAll((els) => els.map((el) => el.getAttribute("aria-labelledby")));
   expect(order.slice(0, 3)).toEqual(["ai-calls-h1", "ai-calls-demo-h2", "ai-calls-audience-h2"]);
 });
+
+test("mock call: plays line by line with a running timer, nothing shown before Play", async ({ page }) => {
+  await page.goto("appels-ia/");
+  const call = page.getByTestId("mock-call");
+  await expect(call).toHaveAttribute("data-phase", "idle");
+  await expect(call.getByTestId("mock-call-lines").locator("li")).toHaveCount(0);
+  await call.getByRole("button", { name: "Voir l'appel (30 s)" }).click();
+  await expect(call).toHaveAttribute("data-phase", "playing");
+  await expect(call.locator("li").first()).toContainText("assistant démo de RestoBoom");
+  await expect(call).toContainText(/Appel démo · 0:0\d/);
+});
+
+for (const [path, play, ask, answer] of [
+  ["appels-ia/", "Voir l'appel (30 s)", "J'aimerais commander.", "je ne prends pas de vraie commande"],
+  ["en/ai-calls/", "Watch the call (30 s)", "Vous parlez français?", "Je réponds en français ou en anglais"],
+] as const) {
+  test(`${path} mock call with reduced motion: whole call at once, then a tapped question gets its written answer`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    const call = page.getByTestId("mock-call");
+    await call.getByRole("button", { name: play }).click();
+    await expect(call).toHaveAttribute("data-phase", "done");
+    const lines = call.getByTestId("mock-call-lines").locator("li");
+    await expect(lines).toHaveCount(7);
+    await expect(lines.last()).toHaveAttribute("data-who", "assistant");
+    await call.getByRole("button", { name: ask }).click();
+    await expect(lines).toHaveCount(9);
+    await expect(lines.nth(7)).toHaveAttribute("data-who", "caller");
+    await expect(lines.last()).toContainText(answer);
+    await expect(call).not.toContainText(FORBIDDEN_CLAIM);
+  });
+}

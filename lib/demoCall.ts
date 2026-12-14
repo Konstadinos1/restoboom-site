@@ -53,7 +53,22 @@ export function demoCallConfig(env: Record<string, string | undefined> = {
   };
 }
 
-type Line = { who: "assistant" | "caller"; text: string };
+export type Line = { who: "assistant" | "caller"; text: string };
+type Ask = { q: string; a: string };
+
+/** Pause before each line of the on-page mock call: a short "typing" beat plus reading time, so the whole exchange plays in about 30 s. */
+export const MOCK_CALL_BEAT_MS = 1400;
+export const MOCK_CALL_MS_PER_CHAR = 50;
+
+export function mockCallDelays(lines: readonly Line[]): number[] {
+  return lines.map((line, i) => (i === 0 ? MOCK_CALL_BEAT_MS : MOCK_CALL_BEAT_MS + lines[i - 1].text.length * MOCK_CALL_MS_PER_CHAR));
+}
+
+/** "0:27" for a call timer. */
+export function formatCallTime(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
 
 export type DemoCallContent = {
   h: string;
@@ -64,6 +79,7 @@ export type DemoCallContent = {
   listen: { h: string; caption: string; soon: string; transcript: string };
   speakers: { assistant: string; caller: string };
   lines: readonly Line[];
+  mock: { title: string; status: string; play: string; replay: string; ended: string; askH: string; asks: readonly Ask[] };
 };
 
 const fr: DemoCallContent = {
@@ -71,11 +87,11 @@ const fr: DemoCallContent = {
   p: "Appelez la Pizzéria Boom, une pizzeria inventée pour la démo, et posez vos questions comme un client : les heures, la livraison, le menu. L'assistant répond en français ou en anglais.",
   call: (display) => `Appeler le ${display}`,
   callNote: `Démo de RestoBoom : la Pizzéria Boom n'existe pas et aucune vraie commande n'est prise. L'appel dure ${DEMO_CALL_MAX_MINUTES}\u00a0minutes au plus.`,
-  numberSoon: "Le numéro de démo arrive bientôt. En attendant, lisez ou écoutez l'exemple d'appel.",
+  numberSoon: "Le numéro de démo arrive bientôt. En attendant, essayez l'appel démo.",
   listen: {
     h: "Un exemple d'appel",
     caption: "Exemple d'appel avec la Pizzéria Boom, une pizzeria inventée pour la démo.",
-    soon: "L'enregistrement arrive bientôt. Voici l'échange en attendant.",
+    soon: "L'enregistrement audio arrive bientôt. En attendant, voyez l'appel ici.",
     transcript: "Lire l'échange",
   },
   speakers: { assistant: "Assistant", caller: "Client" },
@@ -88,6 +104,21 @@ const fr: DemoCallContent = {
     { who: "caller", text: "Parfait. Ma fille est allergique aux arachides, la toute garnie, c'est correct?" },
     { who: "assistant", text: "Pour une allergie, je vous passe quelqu'un de l'équipe : je ne confirme jamais qu'un plat est sans danger. Ici, la démo s'arrête. Dans votre resto, l'appel irait à votre équipe." },
   ],
+  mock: {
+    title: "Pizzéria Boom",
+    status: "Appel démo",
+    play: "Voir l'appel (30 s)",
+    replay: "Revoir l'appel",
+    ended: "Fin de l'appel démo.",
+    askH: "À votre tour : posez une question",
+    asks: [
+      { q: "Vous êtes ouverts quand?", a: "Du dimanche au mercredi, de 11\u00a0h à 22\u00a0h. Du jeudi au samedi, de 11\u00a0h à 23\u00a0h." },
+      { q: "C'est combien, une grande toute garnie?", a: "Une grande toute garnie, c'est 24,99\u00a0$ avant taxes." },
+      { q: "J'aimerais commander.", a: "Dans la démo, je ne prends pas de vraie commande. Dans votre resto, je passerais l'appel à votre équipe pour la commande." },
+      { q: "Je veux parler à quelqu'un.", a: "Pas de problème. Dans votre resto, je vous passerais quelqu'un de l'équipe maintenant." },
+      { q: "Can you speak English?", a: "Of course! I answer in English or French, whichever you speak. How can I help?" },
+    ],
+  },
 };
 
 const en: DemoCallContent = {
@@ -95,11 +126,11 @@ const en: DemoCallContent = {
   p: "Call Pizzéria Boom, a pizzeria made up for the demo, and ask what a customer would ask: the hours, delivery, the menu. The assistant answers in French or English.",
   call: (display) => `Call ${display}`,
   callNote: `A RestoBoom demo: Pizzéria Boom doesn't exist and no real order is taken. Calls last ${DEMO_CALL_MAX_MINUTES} minutes at most.`,
-  numberSoon: "The demo number is coming soon. In the meantime, read or listen to the sample call.",
+  numberSoon: "The demo number is coming soon. In the meantime, try the demo call.",
   listen: {
     h: "A sample call",
     caption: "Sample call with Pizzéria Boom, a pizzeria made up for the demo.",
-    soon: "The recording is coming soon. Here's the exchange in the meantime.",
+    soon: "The audio recording is coming soon. In the meantime, watch the call here.",
     transcript: "Read the exchange",
   },
   speakers: { assistant: "Assistant", caller: "Caller" },
@@ -112,6 +143,21 @@ const en: DemoCallContent = {
     { who: "caller", text: "Great. My daughter is allergic to peanuts. Is the all-dressed pizza OK?" },
     { who: "assistant", text: "For an allergy, I'll get someone from the team: I never confirm that a dish is safe. This is where the demo ends. In your restaurant, the call would go to your staff." },
   ],
+  mock: {
+    title: "Pizzéria Boom",
+    status: "Demo call",
+    play: "Watch the call (30 s)",
+    replay: "Watch again",
+    ended: "End of the demo call.",
+    askH: "Your turn: ask a question",
+    asks: [
+      { q: "When are you open?", a: "Sunday to Wednesday, 11 a.m. to 10 p.m. Thursday to Saturday, 11 a.m. to 11 p.m." },
+      { q: "How much is a large all-dressed?", a: "A large all-dressed is $24.99 before tax." },
+      { q: "I'd like to order.", a: "In the demo, I don't take real orders. In your restaurant, I'd hand the call to your staff for the order." },
+      { q: "I want to talk to someone.", a: "No problem. In your restaurant, I'd get someone from the team for you right now." },
+      { q: "Vous parlez français?", a: "Oui, bien sûr! Je réponds en français ou en anglais, selon votre langue. Comment je peux vous aider?" },
+    ],
+  },
 };
 
 export const DEMO_CALL: Record<Locale, DemoCallContent> = {
