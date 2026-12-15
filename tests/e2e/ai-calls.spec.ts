@@ -26,7 +26,7 @@ test("phones reach Appels IA from the menu", async ({ page }, info) => {
 
 test("the home page offers Appels IA as one of three services, at the same price", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator("h1")).toHaveText("Plus de commandes pour votre resto rapide.");
+  await expect(page.locator("h1")).toHaveText("Plus de commandes. Zéro casse-tête.");
   const block = page.locator("[data-service=aiCalls]");
   await expect(block.getByTestId("service-price")).toContainText(/297\s\$/);
   await expect(block.getByTestId("service-price")).toContainText("par mois, par adresse");

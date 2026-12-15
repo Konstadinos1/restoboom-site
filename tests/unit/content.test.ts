@@ -58,8 +58,8 @@ describe("Québec QSR offer", () => {
   });
 
   it("sells one outcome through three services, in order: Vidéo, Appels IA, Sur mesure", () => {
-    expect(HOME.fr.hero.h1).toBe("Plus de commandes pour votre resto rapide.");
-    expect(HOME.en.hero.h1).toBe("More orders for your fast-food restaurant.");
+    expect(HOME.fr.hero.h1).toBe("Plus de commandes. Zéro casse-tête.");
+    expect(HOME.en.hero.h1).toBe("More orders. Zero headaches.");
     expect(HOME.fr.services.items.map((s) => s.tag)).toEqual(["Vidéo", "Appels IA", "Sur mesure"]);
     expect(HOME.en.services.items.map((s) => s.tag)).toEqual(["Video", "AI calls", "Custom"]);
     // The header's « Vidéo » link points to #plateforme: the video block keeps that anchor.

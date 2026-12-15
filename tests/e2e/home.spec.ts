@@ -17,7 +17,7 @@ test.describe("home page", () => {
   test("every visitor sees the same headline, whatever their A/B bucket", async ({ page }) => {
     for (const bucket of ["a", "b"]) {
       await page.goto(`./?ab_hero=${bucket}`);
-      await expect(page.locator("h1")).toHaveText("Plus de commandes pour votre resto rapide.");
+      await expect(page.locator("h1")).toHaveText("Plus de commandes. Zéro casse-tête.");
     }
   });
 

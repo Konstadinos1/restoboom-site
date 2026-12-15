@@ -68,7 +68,7 @@ const fr: HomeContent = {
       "Vidéos courtes, réponse aux appels par IA et conseil en IA pour la restauration rapide au Québec, des pizzerias aux casse-croûtes. En français d'abord.",
   },
   hero: {
-    h1: "Plus de commandes pour votre resto rapide.",
+    h1: "Plus de commandes. Zéro casse-tête.",
     sub: "Des vidéos pour vous faire remarquer, un assistant qui répond au téléphone et de l'IA pour le back-office. On s'occupe du travail, sans gruger votre temps de proprio.",
     ctaPrimary: "Parlons de votre resto",
     ctaSecondary: "Voir les trois services",
@@ -191,7 +191,7 @@ const en: HomeContent = {
       "Short-form video, AI call answering and AI consulting for Québec fast food, from pizzerias to casse-croûtes. French first.",
   },
   hero: {
-    h1: "More orders for your fast-food restaurant.",
+    h1: "More orders. Zero headaches.",
     sub: "Videos to get you noticed, an assistant that answers the phone, and AI for the back office. We do the work, without eating into your time as an owner.",
     ctaPrimary: "Let's talk about your restaurant",
     ctaSecondary: "See the three services",
