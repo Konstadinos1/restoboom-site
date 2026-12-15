@@ -344,7 +344,7 @@ EN mirror: full translation included in build; same 10 sections, same placeholde
 # PLACEHOLDERS TO RESOLVE BEFORE LAUNCH
 Resolved for the restoboom.com launch (01/12/2026) — defaults the owner should confirm:
 - Operator: Konstadinos Aivaliotis, sole proprietorship (entreprise individuelle), Laval (Québec). No street address published.
-- Contact: bonjour@restoboom.com (the mailbox must exist: Zoho, restoboom.com). Domain: restoboom.com; restoboom.ca redirects.
+- Contact: konsta@restoboom.com since Dec 15 2026 (owner's ask: "we need a phone numver email konsta@restoboom.com comtact"); was bonjour@restoboom.com. The mailbox must exist and receive mail. Domain: restoboom.com; restoboom.ca redirects.
 - SLA: 2 business days, kept. Cancellation: monthly, no minimum term, effective end of the billing month, no proration, setup fees non-refundable.
 - Retention: diagnostic requests 24 months; service data 30 days after the subscription ends.
 - Subprocessors: Supabase (Canada Central) and Vercel (USA) named on the privacy page; the full list is "sent on request" and must exist.

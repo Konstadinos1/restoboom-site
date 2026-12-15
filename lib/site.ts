@@ -13,7 +13,7 @@ export const BASE_PATH = resolveBasePath(process.env.NEXT_PUBLIC_BASE_PATH);
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_SITE_URL).replace(/\/$/, "");
 /** Pull-request previews: every page gets robots noindex. */
 export const NOINDEX = isNoIndexBuild(process.env.NEXT_PUBLIC_NOINDEX);
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "bonjour@restoboom.com";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "konsta@restoboom.com";
 export const BRAND_NAME = "RestoBoom";
 
 export type RoutePair = { fr: string; en: string; priority: number };

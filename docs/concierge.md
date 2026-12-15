@@ -84,6 +84,6 @@ desktop and mobile, to `evidence/concierge/`, and a video per flow to `evidence/
    click are counted, never message text. Confirm that is acceptable.
 5. **Processors**: none for the curated version. The model option would add Supabase (already a processor) and
    Anthropic; that needs a data-processing approval first.
-6. **Human contact**: the handoff points to the form only. `bonjour@restoboom.com` still has no MX records, so it is not
+6. **Human contact**: the handoff points to the form only. `konsta@restoboom.com` (the contact address since Dec 15 2026) is not confirmed to receive mail, so it is not
    offered as a fallback until the mailbox works.
 7. **Turn on**: set `NEXT_PUBLIC_CONCIERGE=on` in Vercel Production and redeploy. Turning it off is the reverse.

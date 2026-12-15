@@ -93,7 +93,7 @@ test.describe("server responses", () => {
     await page.check("#df-consent");
     await page.getByTestId("lead-submit").click();
     await expect(page.getByTestId("lead-status")).toContainText("Trop de demandes");
-    await expect(page.getByTestId("lead-status").getByRole("link")).toHaveAttribute("href", /^mailto:bonjour@restoboom\.com/);
+    await expect(page.getByTestId("lead-status").getByRole("link")).toHaveAttribute("href", /^mailto:konsta@restoboom\.com/);
     expect(captured.leads).toHaveLength(1);
   });
 });

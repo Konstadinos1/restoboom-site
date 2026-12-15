@@ -140,7 +140,7 @@ A/B variant attached. Without any endpoint configured, it shows a mailto fallbac
 - Vercel env (Production): `NEXT_PUBLIC_BASE_PATH=/`, `NEXT_PUBLIC_LEAD_ENDPOINT`; Preview adds `NEXT_PUBLIC_NOINDEX=1`.
   `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL` default to restoboom.com values (`lib/site.ts`).
 - DNS (GoDaddy): `A @` → Vercel's IP on both domains, `www` → CNAME. restoboom.com has **no MX records yet**:
-  `bonjour@restoboom.com` (form fallback, footer, Loi 25 requests) bounces until the Zoho mailbox and its MX records exist.
+  `konsta@restoboom.com` (form fallback, footer, privacy and terms contact, Loi 25 requests) is the contact address since Dec 15 2026 (owner's ask). Confirm the mailbox receives mail before relying on it.
 - `npm run build` rebases `public/404.html` to the build's basePath (`scripts/copy-404.mjs`).
 - Security headers (`vercel.json`): nosniff, no framing, strict referrer, no camera/mic/geolocation. The CSP only sets
   `frame-ancestors`/`object-src`/`base-uri`/`form-action`; add `connect-src` etc. only together with every endpoint in use.
