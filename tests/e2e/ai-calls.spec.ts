@@ -24,10 +24,12 @@ test("phones reach Appels IA from the menu", async ({ page }, info) => {
   await expect(page.locator("h1")).toHaveText("Answer the phone, even in the middle of the rush.");
 });
 
-test("the home page still leads with video", async ({ page }) => {
+test("the home page offers Appels IA as one of three services, at the same price", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator("h1")).toHaveText("Du contenu qui donne envie de commander.");
-  await expect(page.locator("[data-tier]")).toHaveCount(3);
+  await expect(page.locator("h1")).toHaveText("Plus de commandes. Zéro casse-tête.");
+  const block = page.locator("[data-service=aiCalls]");
+  await expect(block.getByTestId("service-price")).toContainText(/297\s\$/);
+  await expect(block.getByTestId("service-price")).toContainText("par mois, par adresse");
 });
 
 for (const [path, price, unit, setup] of [

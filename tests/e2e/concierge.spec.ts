@@ -220,7 +220,7 @@ test("keyboard only: Tab reaches the button, Enter opens it, chips and links are
   await page.keyboard.press("Enter");
   await expect(page.locator("#rb-concierge-input")).toBeFocused();
   await page.keyboard.press("Shift+Tab");
-  await expect(page.getByRole("button", { name: "Talk to someone" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Talk to someone", exact: true })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(lastBot(page)).toContainText("The first step is a call");
 });
@@ -231,7 +231,7 @@ test("the chat button never covers the inquiry buttons, and the open panel fits 
   const vp = page.viewportSize()!;
   await expectNoOverlap(launcher, page.locator("header .btn:visible").first(), "the header button");
   await expectNoOverlap(launcher, page.getByRole("link", { name: "Parlons de votre resto" }).first(), "the hero call to action");
-  await expectNoOverlap(launcher, page.locator("section.bg-ketchup .btn"), "the closing call to action");
+  await expectNoOverlap(launcher, page.locator("section[aria-labelledby=closer-h2] .btn"), "the closing call to action");
   await page.goto("diagnostic/");
   await expectNoOverlap(launcher, page.getByTestId("lead-submit"), "the form's submit button");
   await openConcierge(page);

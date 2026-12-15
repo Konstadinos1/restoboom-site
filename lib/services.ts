@@ -5,7 +5,7 @@
  * orders, ROI, availability, dates or direct POS order entry, and send allergy questions to staff.
  */
 import type { Locale } from "./i18n";
-import { deepMapStrings, formatCad, frenchNonBreakingSpaces } from "./content";
+import { deepMapStrings, formatCad, frenchNonBreakingSpaces, PRICE_CAD } from "./content";
 
 type Card = { t: string; d: string };
 type Step = { h: string; p: string };
@@ -38,7 +38,7 @@ export type CustomContent = {
 };
 
 /** Owner's price for Appels IA, CAD before tax, per location, no setup fee (Dec 14 2026). */
-export const AI_CALLS_MONTHLY_CAD = 297;
+export const AI_CALLS_MONTHLY_CAD = PRICE_CAD.aiCalls;
 
 const aiCallsFr: AiCallsContent = {
   meta: {

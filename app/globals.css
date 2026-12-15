@@ -264,9 +264,9 @@ a {
 
 .bubble {
   max-width: 85%;
-  padding: 12px 14px;
+  padding: 10px 14px;
   font-size: 0.9375rem;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .bubble-in {
@@ -283,8 +283,19 @@ a {
   border-radius: 20px 20px 6px 20px;
 }
 
+/* RestoBoom's answer: the three services as an order ticket, sent as one incoming message. */
+.ticket {
+  align-self: flex-start;
+  width: 88%;
+  background: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: 16px 16px 16px 6px;
+  padding: 10px 14px 4px;
+  box-shadow: 4px 4px 0 var(--color-ketchup);
+}
+
 /*
- * The exchange plays once on load, in the order it happens: shoot wrapped, clip sent, approval.
+ * The messages arrive once on load, one after another, the way a conversation does.
  * Transform and opacity only, never on the headline, so it can't delay the largest paint.
  */
 .thread-step {

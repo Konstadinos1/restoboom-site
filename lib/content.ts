@@ -1,311 +1,308 @@
 /**
- * Site copy, FR master / EN mirror. Offer and claims follow the 2027 plan (Dec 11 2026 Québec fast-food revision) and the
- * approved copy map; every claim maps to the register in docs/copy-deck.md. Plan prices and clip counts follow the
- * owner's Dec 11 2026 ask for video plans on the site; no turnaround, guarantees or testimonials.
+ * Site copy, FR master / EN mirror. The home page sells one outcome, more orders for Québec fast-food restaurants, with
+ * three services as the ways in (owner's Dec 14 2026 go-ahead): Vidéo, Appels IA and Sur mesure. Every claim maps to the
+ * register in docs/copy-deck.md. No turnaround, guarantees, results or testimonials; examples are labelled as such.
  */
 import type { Locale } from "./i18n";
 
-export type Block = { h: string; p: string };
-export type Module = { id: string; tag: string; p: string; specs: readonly string[] };
-export type Sample = { label: string; channel: string; body: string };
-export type Faq = { q: string; a: string };
 export type ComplianceItem = { t: string; d: string };
+export type Faq = { q: string; a: string };
 
-/** The illustrative clip-approval exchange in the hero phone, in the order it plays. */
-export type Thread = {
-  title: string;
-  chip: string;
-  message: string;
-  linkLabel: string;
-  note: string;
-  status: string;
+/** The three ways in, each with its own page. `anchor` keeps old links working: the header's « Vidéo » still points to #plateforme. */
+export type ServiceId = "video" | "aiCalls" | "custom";
+export type ServiceBlock = {
+  id: ServiceId;
+  anchor: string;
+  tag: string;
+  h: string;
+  p: string;
+  priceFrom: string;
+  price: string;
+  priceUnit: string;
+  priceNote: string;
+  link: string;
+};
+
+/**
+ * The hero illustration: an owner's phone with a message exchange. The owner asks for more orders,
+ * RestoBoom answers with the three services as an order ticket, and the owner says OK.
+ */
+export type PhoneThread = {
+  contact: string;
+  time: string;
+  greeting: string;
+  ask: string;
+  order: { title: string; lines: readonly { item: string; detail: string }[] };
   reply: string;
-  confirm: string;
   caption: string;
   label: string;
 };
 
 export type HomeContent = {
   meta: { title: string; description: string };
-  hero: { h1: string; sub: string; ctaPrimary: string; ctaSecondary: string; proof: readonly string[]; thread: Thread };
-  scene: { h: string; p: string; resolve: string };
-  platform: { h: string; modules: readonly Module[] };
-  steps: { h: string; items: readonly Block[] };
-  samples: { h: string; items: readonly Sample[]; note: string };
-  compliance: { h: string; p: string; items: readonly ComplianceItem[] };
-  pricing: { h: string; p: string; link: string };
+  hero: { h1: string; sub: string; ctaPrimary: string; ctaSecondary: string; proof: readonly string[]; phone: PhoneThread };
+  services: { h: string; p: string; items: readonly ServiceBlock[] };
+  proof: {
+    h: string;
+    years: string;
+    yearsLabel: string;
+    p: string;
+    honest: string;
+    demo: { h: string; p: string; link: string };
+  };
+  trust: { h: string; p: string; items: readonly ComplianceItem[] };
   faq: { h: string; items: readonly Faq[] };
   closer: { h: string; p: string; cta: string };
 };
 
+/** Owner's prices, CAD before tax (video plans Dec 11 2026; Appels IA per location, no setup fee, Dec 14 2026). */
+export const PRICE_CAD = { essentiel: 1195, croissance: 1895, premium: 3295, launch: 1695, aiCalls: 297 } as const;
+
+/** Years the founder has spent running a fast-food floor (owner's own figure, proposal approved Dec 14 2026). */
+const FOUNDER_YEARS = 30;
+
 const fr: HomeContent = {
   meta: {
-    title: "RestoBoom — Vidéos courtes et stratégie pour restos rapides du Québec",
+    title: "RestoBoom — Plus de commandes pour les restos rapides du Québec",
     description:
-      "Stratégie marketing, tournage sur place et montage de vidéos courtes pour la restauration rapide au Québec, des pizzerias aux casse-croûtes. En français d'abord.",
+      "Vidéos courtes, réponse aux appels par IA et conseil en IA pour la restauration rapide au Québec, des pizzerias aux casse-croûtes. En français d'abord.",
   },
   hero: {
-    h1: "Du contenu qui donne envie de commander.",
-    sub: "Stratégie marketing, tournage sur place et montage de vidéos courtes pour la restauration rapide au Québec.",
+    h1: "Plus de commandes. Zéro casse-tête.",
+    sub: "Des vidéos pour vous faire remarquer, un assistant qui répond au téléphone et de l'IA pour le back-office. On s'occupe du travail, sans gruger votre temps de proprio.",
     ctaPrimary: "Parlons de votre resto",
-    ctaSecondary: "Voir les forfaits",
-    proof: ["Pizzerias, casse-croûtes, restos rapides", "On filme chez vous, on monte pour vous", "Français québécois d'abord"],
-    thread: {
-      title: "Votre resto",
-      chip: "Tournage terminé à 15 h 40",
-      message: "Votre clip est monté : votre plat vedette qui sort du gril, sous-titré.",
-      linkLabel: "Voir le clip",
-      note: "Rien ne sort sans votre OK.",
-      status: "Envoyé pour approbation",
-      reply: "Parfait, on l'approuve !",
-      confirm: "Noté. Il est au plan de sortie pour jeudi.",
-      caption: "Exemple illustratif, pas un client réel",
-      label: "Exemple d'échange pour approuver un clip",
+    ctaSecondary: "Voir les trois services",
+    proof: ["Pizzerias, casse-croûtes, restos rapides", `${FOUNDER_YEARS} ans sur le plancher d'un resto rapide`, "Français québécois d'abord"],
+    phone: {
+      contact: "RestoBoom",
+      time: "Aujourd'hui, 15 h 40",
+      greeting: "Bonjour ! Qu'est-ce qu'on vous prépare pour le resto ?",
+      ask: "Plus de commandes. Mais j'ai pas le temps de m'en occuper.",
+      order: {
+        title: "Votre commande",
+        lines: [
+          { item: "Vidéo", detail: "Se faire remarquer" },
+          { item: "Appels IA", detail: "Répondre au téléphone" },
+          { item: "Sur mesure", detail: "L'IA au back-office" },
+        ],
+      },
+      reply: "Parfait, on y va !",
+      caption: "Exemple illustratif. Prenez un service, deux ou les trois.",
+      label: "Exemple d'échange de messages : un proprio commande les trois services de RestoBoom",
     },
   },
-  scene: {
-    h: "18 h 02.",
-    p: "Votre plat vedette sort de la cuisine, dans un clip de quelques secondes. Quelqu'un le regarde chez lui.",
-    resolve: "À 18 h 03, il touche « Voir le menu ». Exemple illustratif : notre travail, c'est de rendre ce moment plus probable, pas de le garantir.",
-  },
-  platform: {
-    h: "Du plan au rapport, on s'occupe de vos vidéos.",
-    modules: [
-      {
-        id: "reception",
-        tag: "Stratégie",
-        p: "On définit votre public, vos plats vedettes et l'objectif, puis les accroches et la liste de plans.",
-        specs: ["Un brief écrit avant chaque tournage", "Des idées tirées de chez vous : le four, le gril, le proprio"],
-      },
-      {
-        id: "avis",
-        tag: "Tournage sur place",
-        p: "On vient filmer chez vous, à l'heure qui dérange le moins le service. On montre ce que vos clients ne voient pas d'habitude.",
-        specs: ["Personnes filmées et musique confirmées avant", "Plage de tournage convenue d'avance"],
-      },
-      {
-        id: "relances",
-        tag: "Montage",
-        p: "Des clips verticaux sous-titrés, en français québécois d'abord, prêts pour les formats courts.",
-        specs: ["Vous approuvez avant la sortie", "Révisions convenues par écrit"],
-      },
-      {
-        id: "habitues",
-        tag: "Résultats",
-        p: "Trois couches, jamais mélangées : la portée locale et les partages ; les clics vers le menu et les appels ; les commandes associées, quand un lien ou un code permet de les relier.",
-        specs: ["Une commande associée n'est pas forcément une vente de plus", "Ce qu'on ne peut pas mesurer, on le dit"],
-      },
-    ],
-  },
-  steps: {
-    h: "Trois étapes. Puis le prochain tournage.",
-    items: [
-      { h: "On s'entend sur la direction.", p: "Un appel pour comprendre votre resto et ce que vous voulez montrer. Vous choisissez : une fois, ou chaque mois." },
-      { h: "On filme et on monte.", p: "Tournage sur place, montage vertical sous-titré. Rien ne sort sans votre OK." },
-      { h: "On lit les résultats.", p: "Portée, clics et appels, commandes associées : on garde ce qui marche pour le prochain tournage." },
-    ],
-  },
-  samples: {
-    h: "Ce qui bloque, d'habitude.",
+  services: {
+    h: "Trois façons d'aller chercher plus de commandes.",
+    p: "Chaque service se prend seul, avec sa page, son prix et son entente. Commencez par celui qui vous coûte le plus aujourd'hui.",
     items: [
       {
-        label: "Pas le temps de planifier",
-        channel: "Le proprio",
-        body: "La cuisine roule de 11 h à 23 h. Le calendrier de publications, lui, attend depuis trois semaines.",
+        id: "video",
+        anchor: "plateforme",
+        tag: "Vidéo",
+        h: "Se faire remarquer.",
+        p: "On planifie, on filme chez vous et on monte des clips verticaux sous-titrés, en français québécois d'abord. Rien ne sort sans votre OK.",
+        priceFrom: "À partir de",
+        price: formatCad(PRICE_CAD.essentiel, "fr"),
+        priceUnit: "par mois, taxes en sus",
+        priceNote: `Ou un seul tournage, Lancement : ${formatCad(PRICE_CAD.launch, "fr")}.`,
+        link: "Voir les forfaits vidéo",
       },
       {
-        label: "Des images qui ne vous ressemblent pas",
-        channel: "Filmé entre deux commandes",
-        body: "Une vidéo sombre au téléphone, une photo du menu sous les néons : rien ne montre le fromage qui file, la frite dorée ni ce qui vous rend différent.",
+        id: "aiCalls",
+        anchor: "appels",
+        tag: "Appels IA",
+        h: "Que le téléphone ne sonne plus dans le vide.",
+        p: "Un assistant répond quand l'équipe ne peut pas décrocher, en français ou en anglais, et passe l'appel à votre équipe dès qu'il le faut.",
+        priceFrom: "Prix",
+        price: formatCad(PRICE_CAD.aiCalls, "fr"),
+        priceUnit: "par mois, par adresse",
+        priceNote: "Aucuns frais de mise en place. Taxes en\u00a0sus.",
+        link: "Voir Appels IA",
       },
       {
-        label: "Des vues sans suite",
-        channel: "Pas de prochain pas",
-        body: "Le clip tourne, mais personne ne sait où commander : pas de lien vers le menu, pas de numéro, pas d'offre.",
+        id: "custom",
+        anchor: "ia-sur-mesure",
+        tag: "Sur mesure",
+        h: "L'IA au back-office.",
+        p: "Conseil et implantation d'agents IA et de modèles de langage (LLM) pour les tâches qu'on fait encore à la main.",
+        priceFrom: "Prix",
+        price: "Sur soumission",
+        priceUnit: "après une découverte payée",
+        priceNote: "Le prix de la découverte est fixé par écrit avant de commencer.",
+        link: "Voir Sur mesure",
       },
     ],
-    note: "Situations typiques, pas des clients réels.",
   },
-  compliance: {
-    h: "Rien ne sort sans votre OK.",
-    p: "Chaque montage vous est soumis avant sa sortie. Avant de filmer, on confirme par écrit qui apparaît à l'écran, la musique et l'usage des images. La publication, la gestion de communauté et la publicité payante ne sont pas incluses, sauf entente distincte.",
+  proof: {
+    h: "Pensé par quelqu'un qui connaît le rush.",
+    years: `${FOUNDER_YEARS} ans`,
+    yearsLabel: "sur le plancher d'un resto rapide",
+    p: "RestoBoom vient du plancher, pas d'une agence. Son fondateur a passé trente ans dans la restauration rapide : le rush du vendredi soir, le téléphone qui sonne quand tout le monde est au four, le temps qui manque pour le reste. Chaque service est bâti pour ce quotidien-là.",
+    honest: "Pas de faux témoignages ici. Regardez plutôt un appel.",
+    demo: {
+      h: "Un appel de démo, en 30 secondes.",
+      p: "Un appel scénarisé à une pizzéria inventée pour la démo. Ensuite, posez vos propres questions.",
+      link: "Tout sur Appels IA",
+    },
+  },
+  trust: {
+    h: "Rien ne part sans votre OK.",
+    p: "Peu importe le service, vous approuvez avant que ça sorte. Le prix, la durée et la résiliation sont écrits dans l'entente avant de commencer.",
     items: [
-      { t: "Votre approbation", d: "Chaque montage, avant sa sortie." },
-      { t: "Droits réglés", d: "Personnes filmées, musique, usage des images : par écrit." },
-      { t: "Données minimales", d: "On ne recueille que ce qu'il faut pour le rapport." },
+      { t: "Vidéo", d: "Chaque montage, avant sa sortie." },
+      { t: "Appels IA", d: "Tout ce que l'assistant dira, avant le premier appel." },
+      { t: "Sur mesure", d: "Ce qu'un agent IA dit ou fait, avant sa mise en service." },
     ],
-  },
-  pricing: {
-    h: "Trois forfaits vidéo. Des prix clairs.",
-    p: "Choisissez selon le nombre de clips qu'il vous faut chaque mois. Un seul tournage pour lancer un plat ? Il y a le forfait Lancement.",
-    link: "Tous les détails des forfaits",
   },
   faq: {
     h: "Les questions qu'on nous pose.",
     items: [
-      { q: "Qui filme et qui monte ?", a: "RestoBoom. On vient filmer chez vous et on fait le montage. Vous n'avez rien à tourner vous-même." },
       {
-        q: "Publiez-vous pour moi ?",
-        a: "Pas par défaut. Vous recevez les clips montés et un plan de sortie. La publication, la gestion de communauté et la publicité payante se discutent à part.",
+        q: "Par où commencer ?",
+        a: "Par un premier appel. On regarde ce qui vous coûte le plus aujourd'hui : être vu, répondre au téléphone ou le travail fait à la main. Ensuite, on vous propose le service qui s'y prête.",
       },
-      { q: "Comment j'approuve le contenu ?", a: "Chaque montage vous est soumis avant sa sortie. Le nombre de révisions est écrit dans l'entente avant de commencer." },
-      {
-        q: "Quel forfait choisir ?",
-        a: "Essentiel pour commencer avec 3 clips par mois. Croissance pour publier plus souvent, avec un calendrier de contenu. Premium pour deux tournages par mois et des versions prêtes pour la pub. Lancement, une seule fois, pour un nouveau plat, une offre ou une saison.",
-      },
+      { q: "Dois-je prendre les trois services ?", a: "Non. Chaque service se prend seul, avec sa propre entente. Vous pouvez en ajouter un autre plus tard." },
       {
         q: "Combien ça coûte ?",
-        a: `Essentiel ${formatCad(1195, "fr")}, Croissance ${formatCad(1895, "fr")} et Premium ${formatCad(3295, "fr")} par mois. Lancement : ${formatCad(1695, "fr")}, une seule fois. Taxes en sus. Votre budget publicitaire, s'il y en a un, reste séparé de nos honoraires.`,
+        a: `Vidéo : Essentiel ${formatCad(PRICE_CAD.essentiel, "fr")}, Croissance ${formatCad(PRICE_CAD.croissance, "fr")} et Premium ${formatCad(PRICE_CAD.premium, "fr")} par mois. Lancement : ${formatCad(PRICE_CAD.launch, "fr")}, une seule fois. Appels IA : ${formatCad(PRICE_CAD.aiCalls, "fr")} par mois, par adresse, sans frais de mise en place. Sur mesure : sur soumission, après une découverte payée. Taxes en sus.`,
       },
       {
-        q: "Que contient le rapport ?",
-        a: "Trois couches, séparées : la portée locale et les partages ; les clics vers le menu et les appels confirmés ; les commandes associées à un lien ou à un code. Une commande associée n'est pas forcément une vente de plus, et quand on ne peut pas mesurer, on vous le dit.",
+        q: "Qui fait le travail ?",
+        a: "RestoBoom. On filme et on monte vos vidéos, on prépare avec vous les réponses de l'assistant et on implante les outils IA. Vous n'avez rien à tourner ni à programmer.",
       },
+      { q: "Pour quels restos ?", a: "La restauration rapide au Québec : pizzerias, casse-croûtes et autres restos rapides, à une ou plusieurs adresses." },
       {
-        q: "Garantissez-vous des vues ou des ventes ?",
-        a: "Non. Personne ne peut garantir qu'un clip devienne viral ni qu'il fasse vendre. On s'engage sur la stratégie, le tournage, le montage et un rapport honnête.",
+        q: "Garantissez-vous des ventes ?",
+        a: "Non. Personne ne peut garantir des vues, des appels ou des commandes. On s'engage sur le travail écrit dans l'entente, et on vous dit franchement ce qui marche et ce qui ne marche pas.",
       },
     ],
   },
   closer: {
-    h: "Montrons ce qui rend votre resto différent.",
-    p: "Un premier appel pour parler de votre resto, de ce que vous voulez montrer et du forfait qui vous convient. Sans engagement. On vous écrit sous 2 jours ouvrables.",
+    h: "Parlons de votre resto.",
+    p: "Un premier appel pour voir ce qui vous coûte des commandes aujourd'hui, et le service qui s'y prête. Sans engagement. On vous écrit sous 2 jours ouvrables.",
     cta: "Parlons de votre resto",
   },
 };
 
 const en: HomeContent = {
   meta: {
-    title: "RestoBoom — Short-form video and strategy for Québec fast-food restaurants",
+    title: "RestoBoom — More orders for Québec fast-food restaurants",
     description:
-      "Marketing strategy, on-site filming and short-form video editing for Québec fast food, from pizzerias to casse-croûtes. French first.",
+      "Short-form video, AI call answering and AI consulting for Québec fast food, from pizzerias to casse-croûtes. French first.",
   },
   hero: {
-    h1: "Content that makes people want to order.",
-    sub: "Marketing strategy and short-form videos for Québec fast-food restaurants. We plan, film on site, and edit.",
+    h1: "More orders. Zero headaches.",
+    sub: "Videos to get you noticed, an assistant that answers the phone, and AI for the back office. We do the work, without eating into your time as an owner.",
     ctaPrimary: "Let's talk about your restaurant",
-    ctaSecondary: "See the packages",
-    proof: ["Pizzerias, casse-croûtes, fast food", "We film at your shop and edit for you", "Québec French first"],
-    thread: {
-      title: "Your restaurant",
-      chip: "Shoot wrapped at 3:40 pm",
-      message: "Your clip is edited: your signature dish coming off the grill, captioned.",
-      linkLabel: "See the clip",
-      note: "Nothing goes out without your OK.",
-      status: "Sent for approval",
-      reply: "Looks great, approved!",
-      confirm: "Noted. It's in the release plan for Thursday.",
-      caption: "Illustrative example, not a real client",
-      label: "Example of a clip approval exchange",
+    ctaSecondary: "See the three services",
+    proof: ["Pizzerias, casse-croûtes, fast food", `${FOUNDER_YEARS} years on a fast-food floor`, "Québec French first"],
+    phone: {
+      contact: "RestoBoom",
+      time: "Today, 3:40 pm",
+      greeting: "Hi! What can we get started for your restaurant?",
+      ask: "More orders. But I don't have time to deal with it.",
+      order: {
+        title: "Your order",
+        lines: [
+          { item: "Video", detail: "Get noticed" },
+          { item: "AI calls", detail: "Answer the phone" },
+          { item: "Custom", detail: "AI in the back office" },
+        ],
+      },
+      reply: "Perfect, let's go!",
+      caption: "Illustrative example. Take one service, two or all three.",
+      label: "Example message exchange: an owner orders RestoBoom's three services",
     },
   },
-  scene: {
-    h: "6:02 pm.",
-    p: "Your signature dish comes out of the kitchen in a short clip. Someone watches it at home.",
-    resolve: "At 6:03 pm, they tap “See the menu”. Illustrative example: our job is to make that moment more likely, not to guarantee it.",
-  },
-  platform: {
-    h: "From plan to report, we handle your videos.",
-    modules: [
-      {
-        id: "front-desk",
-        tag: "Strategy",
-        p: "We define your audience, your signature items and the goal, then the hooks and the shot list.",
-        specs: ["A written brief before every shoot", "Ideas from your shop: the oven, the grill, the owner"],
-      },
-      {
-        id: "reviews",
-        tag: "On-site filming",
-        p: "We film at your shop, at the time that least disrupts service. We show what customers don't usually see.",
-        specs: ["Who's on camera and the music cleared first", "Shoot window agreed in advance"],
-      },
-      {
-        id: "follow-ups",
-        tag: "Editing",
-        p: "Captioned vertical clips, Québec French first, ready for short-form formats.",
-        specs: ["You approve before release", "Revisions agreed in writing"],
-      },
-      {
-        id: "regulars",
-        tag: "Results",
-        p: "Three layers, never blended: local reach and shares; menu clicks and calls; matched orders, where a link or code lets us connect them.",
-        specs: ["A matched order isn't necessarily an extra sale", "What we can't measure, we say so"],
-      },
-    ],
-  },
-  steps: {
-    h: "Three steps. Then the next shoot.",
-    items: [
-      { h: "We agree on direction.", p: "A call to understand your restaurant and what you want to show. You pick: one time, or every month." },
-      { h: "We film and edit.", p: "An on-site shoot, a captioned vertical edit. Nothing goes out without your OK." },
-      { h: "We read the results.", p: "Reach, clicks and calls, matched orders: we keep what works for the next shoot." },
-    ],
-  },
-  samples: {
-    h: "What usually gets in the way.",
+  services: {
+    h: "Three ways to bring in more orders.",
+    p: "Each service stands on its own, with its own page, price and agreement. Start with the one that costs you the most today.",
     items: [
       {
-        label: "No time to plan",
-        channel: "The owner",
-        body: "The kitchen runs from 11 am to 11 pm. The posting calendar has been waiting for three weeks.",
+        id: "video",
+        anchor: "plateforme",
+        tag: "Video",
+        h: "Get noticed.",
+        p: "We plan, film at your shop and edit captioned vertical clips, Québec French first. Nothing goes out without your OK.",
+        priceFrom: "From",
+        price: formatCad(PRICE_CAD.essentiel, "en"),
+        priceUnit: "per month, plus tax",
+        priceNote: `Or a single shoot, Launch: ${formatCad(PRICE_CAD.launch, "en")}.`,
+        link: "See the video packages",
       },
       {
-        label: "Footage that doesn't look like you",
-        channel: "Shot between two orders",
-        body: "A dark phone video, a menu photo under fluorescent light: nothing shows the cheese pull, the golden fries or what makes you different.",
+        id: "aiCalls",
+        anchor: "appels",
+        tag: "AI calls",
+        h: "Stop letting the phone ring out.",
+        p: "An assistant answers when the team can't pick up, in French or English, and hands the call to your staff as soon as it needs to.",
+        priceFrom: "Price",
+        price: formatCad(PRICE_CAD.aiCalls, "en"),
+        priceUnit: "a month, per location",
+        priceNote: "No setup fee. Plus tax.",
+        link: "See AI calls",
       },
       {
-        label: "Views that go nowhere",
-        channel: "No next step",
-        body: "The clip gets views, but nobody knows where to order: no menu link, no number, no offer.",
+        id: "custom",
+        anchor: "ia-sur-mesure",
+        tag: "Custom",
+        h: "AI in the back office.",
+        p: "Consulting and implementation of AI agents and large language models (LLMs) for the tasks still done by hand.",
+        priceFrom: "Price",
+        price: "Quoted",
+        priceUnit: "after a paid discovery",
+        priceNote: "The discovery's price is set in writing before we start.",
+        link: "See Custom",
       },
     ],
-    note: "Typical situations, not real clients.",
   },
-  compliance: {
+  proof: {
+    h: "Built by someone who knows the rush.",
+    years: `${FOUNDER_YEARS} years`,
+    yearsLabel: "on a fast-food floor",
+    p: "RestoBoom comes from the floor, not from an agency. Its founder has spent thirty years in fast food: the Friday-night rush, the phone ringing while everyone is at the oven, the time that's never there for everything else. Every service is built for that day-to-day.",
+    honest: "No made-up testimonials here. Watch a call instead.",
+    demo: {
+      h: "A 30-second demo call.",
+      p: "A scripted call to a pizzeria made up for the demo. Then ask your own questions.",
+      link: "All about AI calls",
+    },
+  },
+  trust: {
     h: "Nothing goes out without your OK.",
-    p: "Every edit is sent to you before release. Before we film, we confirm in writing who appears on camera, the music and how the footage can be used. Posting, community management and paid ads aren't included unless agreed separately.",
+    p: "Whatever the service, you approve before anything goes out. The price, the term and cancellation are written into the agreement before we start.",
     items: [
-      { t: "Your approval", d: "Every edit, before release." },
-      { t: "Rights cleared", d: "People on camera, music, footage use: in writing." },
-      { t: "Minimal data", d: "We only collect what the report needs." },
+      { t: "Video", d: "Every edit, before release." },
+      { t: "AI calls", d: "Everything the assistant will say, before the first call." },
+      { t: "Custom", d: "What an AI agent says or does, before it goes live." },
     ],
-  },
-  pricing: {
-    h: "Three video plans. Clear prices.",
-    p: "Pick by how many clips you need each month. Just one shoot to launch a dish? There's the Launch package.",
-    link: "All package details",
   },
   faq: {
     h: "The questions we get asked.",
     items: [
-      { q: "Who films and edits?", a: "RestoBoom. We film at your shop and do the editing. You don't have to shoot anything yourself." },
       {
-        q: "Do you post for me?",
-        a: "Not by default. You get the edited clips and a release plan. Posting, community management and paid ads are discussed separately.",
+        q: "Where do I start?",
+        a: "With a first call. We look at what costs you the most today: being seen, answering the phone or work done by hand. Then we suggest the service that fits.",
       },
-      { q: "How do I approve the content?", a: "Every edit is sent to you before release. The number of revisions is written into the agreement before we start." },
-      {
-        q: "Which plan should I pick?",
-        a: "Essential to start with 3 clips a month. Growth to post more often, with a content calendar. Premium for two shoots a month and ad-ready cuts. Launch, one time, for a new dish, an offer or a season.",
-      },
+      { q: "Do I have to take all three services?", a: "No. Each service stands on its own, with its own agreement. You can add another one later." },
       {
         q: "How much does it cost?",
-        a: `Essential ${formatCad(1195, "en")}, Growth ${formatCad(1895, "en")} and Premium ${formatCad(3295, "en")} a month. Launch: ${formatCad(1695, "en")}, one time. Plus tax. Your ad budget, if any, stays separate from our fee.`,
+        a: `Video: Essential ${formatCad(PRICE_CAD.essentiel, "en")}, Growth ${formatCad(PRICE_CAD.croissance, "en")} and Premium ${formatCad(PRICE_CAD.premium, "en")} a month. Launch: ${formatCad(PRICE_CAD.launch, "en")}, one time. AI calls: ${formatCad(PRICE_CAD.aiCalls, "en")} a month, per location, no setup fee. Custom: quoted, after a paid discovery. Plus tax.`,
       },
       {
-        q: "What's in the report?",
-        a: "Three separate layers: local reach and shares; menu clicks and confirmed calls; orders matched to a link or a code. A matched order isn't necessarily an extra sale, and when we can't measure something, we tell you.",
+        q: "Who does the work?",
+        a: "RestoBoom. We film and edit your videos, prepare the assistant's answers with you and implement the AI tools. You don't have to shoot or code anything.",
       },
+      { q: "Which restaurants is it for?", a: "Québec fast food: pizzerias, casse-croûtes and other fast-food restaurants, with one location or several." },
       {
-        q: "Do you guarantee views or sales?",
-        a: "No. Nobody can guarantee a clip goes viral or sells. We commit to the strategy, the shoot, the edit and an honest report.",
+        q: "Do you guarantee sales?",
+        a: "No. Nobody can guarantee views, calls or orders. We commit to the work written into the agreement, and we tell you straight what works and what doesn't.",
       },
     ],
   },
   closer: {
-    h: "Let's show what makes your restaurant different.",
-    p: "A first call about your restaurant, what you want to show and which package fits. No commitment. We write back within 2 business days.",
+    h: "Let's talk about your restaurant.",
+    p: "A first call to see what's costing you orders today, and which service fits. No commitment. We write back within 2 business days.",
     cta: "Let's talk about your restaurant",
   },
 };
@@ -346,7 +343,7 @@ const RAW_PACKAGES: readonly Package[] = [
     scope: { fr: "1 tournage par mois, 3 clips sous-titrés et un bilan écrit.", en: "1 shoot a month, 3 captioned clips and a written report." },
     cadence: { fr: "par mois, taxes en sus", en: "per month, plus tax" },
     featured: false,
-    monthlyCad: 1195,
+    monthlyCad: PRICE_CAD.essentiel,
   },
   {
     id: "croissance",
@@ -357,7 +354,7 @@ const RAW_PACKAGES: readonly Package[] = [
     },
     cadence: { fr: "par mois, taxes en sus", en: "per month, plus tax" },
     featured: true,
-    monthlyCad: 1895,
+    monthlyCad: PRICE_CAD.croissance,
   },
   {
     id: "premium",
@@ -368,7 +365,7 @@ const RAW_PACKAGES: readonly Package[] = [
     },
     cadence: { fr: "par mois, taxes en sus", en: "per month, plus tax" },
     featured: false,
-    monthlyCad: 3295,
+    monthlyCad: PRICE_CAD.premium,
   },
 ];
 
@@ -382,7 +379,7 @@ export const PACKAGES: readonly Package[] = RAW_PACKAGES.map((pkg) => ({
 }));
 
 /** One shoot, no commitment: for a new item, an offer or a season. Same floor formula, 12 h of delivery. */
-export const LAUNCH_PACKAGE = { name: { fr: "Lancement", en: "Launch" }, priceCad: 1695 } as const;
+export const LAUNCH_PACKAGE = { name: { fr: "Lancement", en: "Launch" }, priceCad: PRICE_CAD.launch } as const;
 
 /** Québec FR: "1 195 $" (narrow no-break space thousands, $ after). EN-CA: "$1,195". */
 // A function declaration (hoisted), so the FAQ above can format prices the same way as the plan cards.
