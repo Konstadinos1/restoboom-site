@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCad, frenchNonBreakingSpaces, HERO_SLOGAN_OPTIONS, HOME, LAUNCH_PACKAGE, PACKAGES, PRICE_CAD } from "@/lib/content";
+import { formatCad, frenchNonBreakingSpaces, HOME, LAUNCH_PACKAGE, PACKAGES, PRICE_CAD } from "@/lib/content";
 import { AI_CALLS } from "@/lib/services";
 
 // "garanti" as a claim is banned; the copy may still say it can't guarantee ("garantir", "Garantissez-vous").
@@ -60,11 +60,6 @@ describe("Québec QSR offer", () => {
   it("sells one outcome through three services, in order: Vidéo, Appels IA, Sur mesure", () => {
     expect(HOME.fr.hero.h1).toBe("Plus de commandes. Zéro casse-tête.");
     expect(HOME.en.hero.h1).toBe("More orders. Zero headaches.");
-    // The default headline is option 1 of the slogans the owner is comparing on the preview.
-    expect(HERO_SLOGAN_OPTIONS.fr[0]).toBe(HOME.fr.hero.h1);
-    expect(HERO_SLOGAN_OPTIONS.en[0]).toBe(HOME.en.hero.h1);
-    expect(JSON.stringify(HERO_SLOGAN_OPTIONS)).not.toMatch(BANNED);
-    expect(JSON.stringify(HERO_SLOGAN_OPTIONS)).not.toMatch(/volant|drive-through/i);
     expect(HOME.fr.services.items.map((s) => s.tag)).toEqual(["Vidéo", "Appels IA", "Sur mesure"]);
     expect(HOME.en.services.items.map((s) => s.tag)).toEqual(["Video", "AI calls", "Custom"]);
     // The header's « Vidéo » link points to #plateforme: the video block keeps that anchor.

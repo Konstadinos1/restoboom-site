@@ -38,16 +38,6 @@ export type PhoneThread = {
   label: string;
 };
 
-/**
- * Hero slogans the owner is comparing (Dec 15 2026). Option 1 is the headline in HOME. On preview builds only
- * (NEXT_PUBLIC_NOINDEX=1), ?slogan=2 or ?slogan=3 shows another option in its place; production never reads this.
- * Remove the losing options once he picks.
- */
-export const HERO_SLOGAN_OPTIONS = {
-  fr: ["Plus de commandes. Zéro casse-tête.", "Plus de commandes. Pas plus d'ouvrage.", "Plus de commandes. Moins de temps au téléphone."],
-  en: ["More orders. Zero headaches.", "More orders. No extra work.", "More orders. Less time on the phone."],
-} as const;
-
 export type HomeContent = {
   meta: { title: string; description: string };
   hero: { h1: string; sub: string; ctaPrimary: string; ctaSecondary: string; proof: readonly string[]; phone: PhoneThread };
