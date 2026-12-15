@@ -15,7 +15,8 @@ describe("copy deck rules", () => {
     expect(en.trust.items.length).toBe(fr.trust.items.length);
     expect(en.faq.items.length).toBe(fr.faq.items.length);
     expect(en.hero.proof.length).toBe(fr.hero.proof.length);
-    expect(en.hero.ticket.lines.length).toBe(fr.hero.ticket.lines.length);
+    expect(Object.keys(en.hero.phone)).toEqual(Object.keys(fr.hero.phone));
+    expect(en.hero.phone.order.lines.length).toBe(fr.hero.phone.order.lines.length);
     expect(Object.keys(en.proof)).toEqual(Object.keys(fr.proof));
   });
 

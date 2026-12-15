@@ -31,7 +31,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </div>
-      <HeroPhone ticket={t.ticket} />
+      <HeroPhone phone={t.phone} />
     </section>
   );
 }

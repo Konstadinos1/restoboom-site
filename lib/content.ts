@@ -23,21 +23,24 @@ export type ServiceBlock = {
   link: string;
 };
 
-/** The hero illustration: an owner's phone showing the three services as a fast-food order ticket. */
-export type Ticket = {
-  screenTitle: string;
-  title: string;
-  orderType: string;
-  lines: readonly { item: string; detail: string }[];
-  partLabel: string;
-  partValue: string;
+/**
+ * The hero illustration: an owner's phone with a message exchange. The owner asks for more orders,
+ * RestoBoom answers with the three services as an order ticket, and the owner says OK.
+ */
+export type PhoneThread = {
+  contact: string;
+  time: string;
+  greeting: string;
+  ask: string;
+  order: { title: string; lines: readonly { item: string; detail: string }[] };
+  reply: string;
   caption: string;
   label: string;
 };
 
 export type HomeContent = {
   meta: { title: string; description: string };
-  hero: { h1: string; sub: string; ctaPrimary: string; ctaSecondary: string; proof: readonly string[]; ticket: Ticket };
+  hero: { h1: string; sub: string; ctaPrimary: string; ctaSecondary: string; proof: readonly string[]; phone: PhoneThread };
   services: { h: string; p: string; items: readonly ServiceBlock[] };
   proof: {
     h: string;
@@ -70,19 +73,22 @@ const fr: HomeContent = {
     ctaPrimary: "Parlons de votre resto",
     ctaSecondary: "Voir les trois services",
     proof: ["Pizzerias, casse-croûtes, restos rapides", `${FOUNDER_YEARS} ans sur le plancher d'un resto rapide`, "Français québécois d'abord"],
-    ticket: {
-      screenTitle: "Votre resto",
-      title: "Votre commande",
-      orderType: "Pour emporter",
-      lines: [
-        { item: "Vidéo", detail: "Se faire remarquer" },
-        { item: "Appels IA", detail: "Répondre au téléphone" },
-        { item: "Sur mesure", detail: "L'IA au back-office" },
-      ],
-      partLabel: "Votre part",
-      partValue: "Dire OK",
-      caption: "Prenez un service, deux ou les trois.",
-      label: "Un téléphone qui montre les trois services de RestoBoom comme un bon de commande",
+    phone: {
+      contact: "RestoBoom",
+      time: "Aujourd'hui, 15 h 40",
+      greeting: "Bonjour ! Qu'est-ce qu'on vous prépare pour le resto ?",
+      ask: "Plus de commandes. Mais j'ai pas le temps de m'en occuper.",
+      order: {
+        title: "Votre commande",
+        lines: [
+          { item: "Vidéo", detail: "Se faire remarquer" },
+          { item: "Appels IA", detail: "Répondre au téléphone" },
+          { item: "Sur mesure", detail: "L'IA au back-office" },
+        ],
+      },
+      reply: "Parfait, on y va !",
+      caption: "Exemple illustratif. Prenez un service, deux ou les trois.",
+      label: "Exemple d'échange de messages : un proprio commande les trois services de RestoBoom",
     },
   },
   services: {
@@ -190,19 +196,22 @@ const en: HomeContent = {
     ctaPrimary: "Let's talk about your restaurant",
     ctaSecondary: "See the three services",
     proof: ["Pizzerias, casse-croûtes, fast food", `${FOUNDER_YEARS} years on a fast-food floor`, "Québec French first"],
-    ticket: {
-      screenTitle: "Your restaurant",
-      title: "Your order",
-      orderType: "To go",
-      lines: [
-        { item: "Video", detail: "Get noticed" },
-        { item: "AI calls", detail: "Answer the phone" },
-        { item: "Custom", detail: "AI in the back office" },
-      ],
-      partLabel: "Your part",
-      partValue: "Say OK",
-      caption: "Take one service, two or all three.",
-      label: "A phone showing RestoBoom's three services as an order ticket",
+    phone: {
+      contact: "RestoBoom",
+      time: "Today, 3:40 pm",
+      greeting: "Hi! What can we get started for your restaurant?",
+      ask: "More orders. But I don't have time to deal with it.",
+      order: {
+        title: "Your order",
+        lines: [
+          { item: "Video", detail: "Get noticed" },
+          { item: "AI calls", detail: "Answer the phone" },
+          { item: "Custom", detail: "AI in the back office" },
+        ],
+      },
+      reply: "Perfect, let's go!",
+      caption: "Illustrative example. Take one service, two or all three.",
+      label: "Example message exchange: an owner orders RestoBoom's three services",
     },
   },
   services: {

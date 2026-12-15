@@ -93,28 +93,38 @@ for (const [locale, path] of [["fr", "./"], ["en", "en/"]] as const) {
   });
 }
 
-test("the order ticket lists the three services as plain text", async ({ page }) => {
+test("the hero phone shows a message exchange with the three services as plain text", async ({ page }) => {
   await setConsent(page, "denied");
   await page.goto("./");
-  const ticket = page.getByRole("figure", { name: /bon de commande/ });
-  await expect(ticket.locator("li")).toHaveText([/Vidéo/, /Appels IA/, /Sur mesure/]);
-  await expect(ticket).toContainText("Prenez un service, deux ou les trois.");
+  const phone = page.getByRole("figure", { name: /échange de messages/ });
+  await expect(phone.locator(".bubble-in")).toHaveText([/Qu'est-ce qu'on vous prépare/]);
+  await expect(phone.locator(".bubble-out")).toHaveText([/Plus de commandes/, /Parfait/]);
+  await expect(phone.getByTestId("order-ticket").locator("li")).toHaveText([/Vidéo/, /Appels IA/, /Sur mesure/]);
+  await expect(phone).toContainText("Prenez un service, deux ou les trois.");
 });
 
-test("the hero phone prints the order once, line by line", async ({ page }) => {
+test("the English hero phone shows the same exchange in English", async ({ page }) => {
+  await setConsent(page, "denied");
+  await page.goto("./en/");
+  const phone = page.getByRole("figure", { name: /message exchange/ });
+  await expect(phone.getByTestId("order-ticket").locator("li")).toHaveText([/Video/, /AI calls/, /Custom/]);
+  await expect(phone.locator(".bubble-out")).toHaveText([/More orders/, /Perfect/]);
+});
+
+test("the hero phone plays the messages once, in order", async ({ page }) => {
   await setConsent(page, "denied");
   await page.goto("./");
-  const phone = page.getByRole("figure", { name: /bon de commande/ });
+  const phone = page.getByRole("figure", { name: /échange de messages/ });
   const lines = phone.locator(".thread-step");
   await expect(lines).toHaveCount(5);
   await phone.scrollIntoViewIfNeeded();
   const delays = await lines.evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).animationDelay)));
   expect(delays).toEqual([...delays].sort((a, b) => a - b));
   await expect(lines.last()).toHaveCSS("opacity", "1", { timeout: 5_000 });
-  await expect(phone.locator(".phone-screen")).toContainText("Votre resto");
+  await expect(phone.locator(".phone-screen")).toContainText("RestoBoom");
 });
 
-test("on a phone the order waits below the fold until it is scrolled into view", async ({ page, isMobile }) => {
+test("on a phone the messages wait below the fold until it is scrolled into view", async ({ page, isMobile }) => {
   test.skip(!isMobile, "the phone is above the fold on desktop");
   await setConsent(page, "denied");
   await page.goto("./");
@@ -127,7 +137,7 @@ test("on a phone the order waits below the fold until it is scrolled into view",
   await expect(phone.locator(".thread-step").last()).toHaveCSS("opacity", "1", { timeout: 5_000 });
 });
 
-test("with reduced motion the whole order is there from the first frame", async ({ browser }) => {
+test("with reduced motion every message is there from the first frame", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
   await page.goto("http://localhost:4173/restoboom-site/");

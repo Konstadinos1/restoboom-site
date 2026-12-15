@@ -262,17 +262,40 @@ a {
   gap: 12px;
 }
 
-/* The order ticket on the phone's screen: the three services as a fast-food order. */
+.bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.bubble-in {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 20px 20px 20px 6px;
+}
+
+.bubble-out {
+  align-self: flex-end;
+  background: var(--color-ketchup);
+  color: #fff;
+  border-radius: 20px 20px 6px 20px;
+}
+
+/* RestoBoom's answer: the three services as an order ticket, sent as one incoming message. */
 .ticket {
+  align-self: flex-start;
+  width: 88%;
   background: #fff;
   border: 2px solid var(--color-ink);
-  border-radius: 6px;
-  padding: 18px 18px 20px;
-  box-shadow: 6px 6px 0 var(--color-ketchup);
+  border-radius: 16px 16px 16px 6px;
+  padding: 10px 14px 4px;
+  box-shadow: 4px 4px 0 var(--color-ketchup);
 }
 
 /*
- * The order prints once on load, line by line, the way a kitchen ticket comes out.
+ * The messages arrive once on load, one after another, the way a conversation does.
  * Transform and opacity only, never on the headline, so it can't delay the largest paint.
  */
 .thread-step {
