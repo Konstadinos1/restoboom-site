@@ -47,8 +47,8 @@ const RESULT: Record<string, Bilingual> = {
     en: "AI calls is made for that: an assistant answers calls when the team can't pick up, and hands the call to your staff when needed. The price is on the AI calls page, where you can book a demo, with no commitment.",
   },
   software: {
-    fr: "Le Sur mesure (conseil et implantation IA : agents IA, modèles de langage) se fait sur soumission : une découverte payée d'abord, puis une soumission écrite avant toute implantation. Commencez par le formulaire, sans engagement.",
-    en: "Custom work (AI consulting and implementation: AI agents, LLMs) is quote only: a paid discovery first, then a written quote before any implementation. Start with the form, with no commitment.",
+    fr: "Le Sur mesure (conseil et implantation IA : agents IA, modèles de langage) se fait sur soumission : un diagnostic payé d'une seule tâche d'abord, puis une soumission séparée avant toute implantation. Commencez par le formulaire, sans engagement.",
+    en: "Custom work (AI consulting and implementation: AI agents, LLMs) is quote only: a paid assessment of one task first, then a separate quote before any implementation. Start with the form, with no commitment.",
   },
   unsure: {
     fr: "Pas de souci. Commencez par le formulaire : on en parle au premier appel, sans engagement.",

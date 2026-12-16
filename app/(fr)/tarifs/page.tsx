@@ -9,11 +9,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/tarifs/",
   title: "Forfaits",
   description:
-    "Trois forfaits vidéo pour la restauration rapide au Québec : Essentiel, Croissance et Premium, plus un forfait Lancement. Prix en dollars canadiens.",
+    "Trois forfaits vidéo pour la restauration rapide au Québec, avec un bilan qui sépare les vues, les clics et les commandes reliées à la promo. Plus un forfait Lancement.",
 });
 
 const FAQ_ITEMS: FaqItem[] = [
   { q: "C'est quoi, un clip ?", a: "Une vidéo verticale courte, sous-titrée, prête à publier. La durée visée et le message sont fixés dans le brief, avant le tournage." },
+  { q: "Que contient le bilan ?", a: "On compare avec quatre semaines semblables. Le bilan sépare les vues, les clics et les commandes confirmées qu'on peut relier au lien ou au code de la promo. Sans données fiables, on le dit, et on recommande de refaire, de changer ou d'arrêter la promo." },
   { q: "Une fois ou chaque mois : lequel choisir ?", a: "Lancement, une fois, pour un nouveau plat, une offre ou une saison. Un forfait mensuel pour publier régulièrement et ajuster d'un tournage à l'autre grâce au bilan." },
   { q: "La publication et la pub sont-elles incluses ?", a: "Non. Vous recevez les clips montés et un plan de sortie. La publication, la gestion de communauté et la publicité payante se discutent à part, et le budget publicitaire reste séparé de nos honoraires." },
   { q: "Je peux arrêter quand ?", a: "La durée et la résiliation du forfait mensuel sont écrites dans votre entente, avant le premier tournage." },
@@ -24,10 +25,10 @@ export default function TarifsPage() {
     <>
       <section className="wrap pb-20 pt-8 md:pb-24 md:pt-14" aria-labelledby="tarifs-h1">
         <h1 id="tarifs-h1" className="display-xl max-w-[11em]">
-          Trois forfaits vidéo, des prix clairs.
+          Trois forfaits vidéo, un bilan chaque mois.
         </h1>
         <p className="lede mt-7 max-w-[34em]">
-          Chaque mois, on planifie, on filme chez vous et on monte. Vous choisissez combien de clips il vous faut.
+          On choisit un plat avec vous, on le filme chez vous et on montre aux clients où commander. Au bilan, on regarde ce qui s&apos;est vendu et ce qu&apos;on devrait essayer ensuite.
         </p>
         <div className="mt-14">
           <PricingTable locale="fr" variant="full" headingLevel="h2" />

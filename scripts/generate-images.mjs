@@ -14,18 +14,18 @@ const FONT_CSS = `
 
 const OG = {
   fr: {
-    h: "Du contenu qui donne envie de commander.",
-    sub: "Stratégie et vidéos courtes pour la restauration rapide au Québec.",
+    h: "On filme votre plat vedette. On vérifie ce qui se vend.",
+    sub: "Vidéos courtes et bilan à 30&nbsp;jours pour la restauration rapide au Québec.",
     band: "Restos rapides du Québec. Français québécois d'abord.",
-    reply: "Parfait, on l'approuve&nbsp;!",
-    text: "Votre clip est monté&nbsp;: votre plat vedette qui sort du gril.",
+    reply: "On refait la promo&nbsp;?",
+    text: "Bilan à 30&nbsp;jours&nbsp;: les commandes reliées à votre promo du jeudi.",
   },
   en: {
-    h: "Content that makes people want to order.",
-    sub: "Strategy and short-form video for Québec fast-food restaurants.",
+    h: "We film your signature dish. You see what sells.",
+    sub: "Short-form video and a 30-day review for Québec fast food.",
     band: "Québec fast food. French first.",
-    reply: "Looks great, approved!",
-    text: "Your clip is edited: your signature dish coming off the grill.",
+    reply: "Run it again?",
+    text: "30-day review: the orders traced to your Thursday offer.",
   },
 };
 

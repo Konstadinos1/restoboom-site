@@ -5,7 +5,7 @@
  * Messenger or any other channel is live, no promises of integrations, ROI, availability or dates. Dec 14 2026: the
  * owner sells « Appels IA » as a service with its price on its own page; the assistant points there for the price and
  * the demo request, never claims clients already use it, never promises orders or direct POS order entry, and sends
- * allergy questions to staff. « Sur mesure » (custom software) is quote-only, with a paid discovery first.
+ * allergy questions to staff. « Sur mesure » (custom software) is quote-only, with a paid assessment of one task first.
  */
 import type { Locale } from "../i18n";
 
@@ -70,8 +70,8 @@ export const SERVICE_ANSWERS: Record<"svc-growth" | "svc-ai" | "svc-software", B
     en: "AI calls: an assistant answers your restaurant's calls in French and English and hands the call to your staff when needed. It doesn't enter any order into your POS. The price is on the AI calls page, where you can book a demo.",
   },
   "svc-software": {
-    fr: "Sur mesure (sur soumission) : conseil en IA et implantation d'agents IA et de modèles de langage (LLM) pour votre resto. On commence par une découverte payée, puis une soumission écrite avant toute implantation. On ne promet aucun résultat ni aucune intégration d'avance.",
-    en: "Custom (quote only): AI consulting and implementation of AI agents and large language models (LLMs) for your restaurant. We start with a paid discovery, then a written quote before any implementation. We don't promise any result or integration up front.",
+    fr: "Sur mesure (sur soumission) : conseil en IA et implantation d'agents IA et de modèles de langage (LLM) pour votre resto. On commence par un diagnostic payé d'une seule tâche, chiffré par écrit. L'implantation se fait sur une soumission séparée. On ne promet aucun résultat ni aucune intégration d'avance.",
+    en: "Custom (quote only): AI consulting and implementation of AI agents and large language models (LLMs) for your restaurant. We start with a paid assessment of one task, quoted in writing. Implementation is quoted separately. We don't promise any result or integration up front.",
   },
 };
 

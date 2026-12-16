@@ -1,6 +1,6 @@
 # RestoBoom
 
-> RestoBoom helps Québec fast-food restaurants bring in more orders without taking the owner's time, through three services: short-form video, AI call answering (Appels IA) and AI consulting (Sur mesure). For video, RestoBoom plans, films and edits short-form video for Québec fast-food restaurants (restauration rapide: pizzerias, casse-croûtes and similar counter-service spots), filming first in Laval and Greater Montréal, Québec French first, English when needed. Three monthly video plans in CAD, plus tax: Essential $1,195 (1 shoot, 3 clips), Growth $1,895 (1 shoot, 6 clips, content calendar, review call), Premium $3,295 (2 shoots, 12 clips, ad-ready cuts). One-time Launch package: $1,695.
+> RestoBoom films a restaurant's signature dish and checks what sells: it shoots on site, points customers to the restaurant's own menu and, after 30 days, reviews with the owner the orders it can trace to the offer, to decide whether to run it again. Three services, each sold separately: short-form video, AI call answering (Appels IA) and AI consulting (Sur mesure). For video, RestoBoom plans, films and edits short-form video for Québec fast-food restaurants (restauration rapide: pizzerias, casse-croûtes and similar counter-service spots), filming first in Laval and Greater Montréal, Québec French first, English when needed. Three monthly video plans in CAD, plus tax: Essential $1,195 (1 shoot, 3 clips), Growth $1,895 (1 shoot, 6 clips, content calendar, review call), Premium $3,295 (2 shoots, 12 clips, ad-ready cuts). One-time Launch package: $1,695.
 
 ## Key facts
 - Every plan: a strategy brief (audience, signature items, goal), hooks and a shot list, on-site shoots by RestoBoom, captioned vertical clips edited by RestoBoom, and a monthly report. Launch (one time): brief, one shoot, 4 clips and a release plan.
@@ -10,8 +10,8 @@
 - Posting, community management and paid ads are not included unless agreed separately. Any ad budget stays separate from RestoBoom's fee.
 - Reporting keeps three layers separate: local reach and shares; menu clicks and calls; orders matched to a tagged link or code. A matched order is not necessarily an extra sale.
 - No guarantee of views, virality, orders or return. Shoots in Laval and Greater Montréal; elsewhere in Québec, travel extra.
-- Appels IA (AI calls): an assistant answers a restaurant's calls in French or English, answers simple questions from information the owner approves, and hands the call to staff; allergy questions always go to staff. It enters no order into the POS. $297 a month per location, plus tax, no setup fee. Demo by request.
-- Sur mesure (Custom): AI consulting and implementation (AI agents, large language models), quote only. A paid discovery comes first, then a written quote before any implementation.
+- Appels IA (AI calls): an assistant answers a restaurant's calls in French or English, answers simple questions from information the owner approves, and hands the call to staff; allergy questions always go to staff. It enters no order into the POS and takes no payment. $297 a month per location, plus tax, no setup fee; included minutes and overages are set in the written agreement. Demo by request first.
+- Sur mesure (Custom): AI consulting and implementation. It starts with a paid assessment of one recurring task, priced in writing; implementation is quoted separately. Fictional worked example on the page: the Monday report.
 
 ## Pages
 - [Accueil (FR)](https://restoboom.com/): les trois services et leurs prix, démo d'appel Appels IA, approbation, FAQ

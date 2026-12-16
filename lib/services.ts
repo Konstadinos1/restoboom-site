@@ -1,8 +1,10 @@
 /**
- * Copy for the two service lines beside video: « Appels IA » and « Sur mesure » (custom software, quote-only).
- * FR master / EN mirror. Appels IA is sold as a service at the owner's price (Dec 14 2026, after a competitor check:
- * $297 a month per location, no setup fee), with a demo request. Never claim clients already use it or quote results, never promise
- * orders, ROI, availability, dates or direct POS order entry, and send allergy questions to staff.
+ * Copy for the two service lines beside video: « Appels IA » and « Sur mesure » (AI consulting, paid assessment first).
+ * FR master / EN mirror. Appels IA is sold at the owner's price (Dec 14 2026: $297 a month per location, no setup fee),
+ * limited to answering and transfer, and the page leads with a demo request (owner's brief, Dec 16 2026). Never claim
+ * clients already use it or quote results, never promise orders, ROI, availability, dates, included minutes or POS
+ * order entry, and send allergy questions to staff. Sur mesure starts with a paid assessment of one task, quoted in
+ * writing; implementation is quoted separately. The Monday report is a fictional worked example (owner's PDF, Dec 16 2026).
  */
 import type { Locale } from "./i18n";
 import { deepMapStrings, formatCad, frenchNonBreakingSpaces, PRICE_CAD } from "./content";
@@ -18,6 +20,7 @@ export type AiCallsContent = {
   lede: string;
   price: { monthly: string; monthlyUnit: string; setup: string; note: string };
   cta: string;
+  ctaNote: string;
   audience: { h: string; items: readonly Card[] };
   does: { h: string; items: readonly string[] };
   doesNot: { h: string; items: readonly string[] };
@@ -26,6 +29,9 @@ export type AiCallsContent = {
   apply: { h: string; p: string; badge: string };
 };
 
+/** One row of the Monday report: a label, the baseline value and the offer value, already formatted. */
+export type ExampleRow = { label: string; baseline: string; offer: string };
+
 export type CustomContent = {
   meta: { title: string; description: string };
   eyebrow: string;
@@ -33,6 +39,16 @@ export type CustomContent = {
   lede: string;
   examples: { h: string; items: readonly string[] };
   steps: { h: string; items: readonly Step[] };
+  example: {
+    tag: string;
+    h: string;
+    lede: string;
+    head: { item: string; baseline: string; offer: string };
+    rows: readonly ExampleRow[];
+    footnote: string;
+    decide: Step;
+    verify: Step;
+  };
   note: string;
   closer: { h: string; cta: string };
 };
@@ -40,27 +56,61 @@ export type CustomContent = {
 /** Owner's price for Appels IA, CAD before tax, per location, no setup fee (Dec 14 2026). */
 export const AI_CALLS_MONTHLY_CAD = PRICE_CAD.aiCalls;
 
+/**
+ * The Monday report from the owner's PDF (fictional figures, CAD before tax): eight more pizzas sold at a discount
+ * leave $16 less before campaign costs. Contribution = net price - variable cost.
+ */
+export const MONDAY_REPORT = {
+  baseline: { pizzas: 40, netPrice: 18, variableCost: 8 },
+  offer: { pizzas: 48, netPrice: 16, variableCost: 8 },
+} as const;
+
+type Side = (typeof MONDAY_REPORT)["baseline"] | (typeof MONDAY_REPORT)["offer"];
+const contributionPerPizza = (s: Side): number => s.netPrice - s.variableCost;
+export const mondayTotal = (s: Side): number => s.pizzas * contributionPerPizza(s);
+/** Pizzas the offer needed to match the baseline's total, before campaign costs. */
+export const pizzasToBreakEven = (): number =>
+  Math.ceil(mondayTotal(MONDAY_REPORT.baseline) / contributionPerPizza(MONDAY_REPORT.offer));
+
+function mondayRows(locale: Locale): ExampleRow[] {
+  const { baseline: b, offer: o } = MONDAY_REPORT;
+  const cad = (n: number) => formatCad(n, locale);
+  const labels =
+    locale === "fr"
+      ? ["Pizzas vendues", "Prix net par pizza", "Coût variable par pizza", "Marge par pizza", "Marge avant les frais de campagne"]
+      : ["Pizzas sold", "Net price per pizza", "Variable cost per pizza", "Contribution per pizza", "Total before campaign costs"];
+  const values: [string, string][] = [
+    [String(b.pizzas), String(o.pizzas)],
+    [cad(b.netPrice), cad(o.netPrice)],
+    [cad(b.variableCost), cad(o.variableCost)],
+    [cad(contributionPerPizza(b)), cad(contributionPerPizza(o))],
+    [cad(mondayTotal(b)), cad(mondayTotal(o))],
+  ];
+  return labels.map((label, i) => ({ label, baseline: values[i][0], offer: values[i][1] }));
+}
+
 const aiCallsFr: AiCallsContent = {
   meta: {
-    title: "Appels IA : réponse aux appels pour restos rapides",
+    title: "Appels IA : qui répond au téléphone en plein rush ?",
     description:
-      "Un assistant qui répond aux appels de votre resto rapide en français et en anglais, et passe l'appel à votre équipe au besoin. 297\u00a0$ par mois par adresse, sans frais de mise en place.",
+      "Un assistant répond en français ou en anglais quand l'équipe est au comptoir, et passe l'appel à une personne au besoin. Démo sur demande. 297 $ par mois par adresse.",
   },
-  eyebrow: "Appels IA · réponse aux appels",
-  h1: "Répondre au téléphone, même en plein rush.",
+  eyebrow: "Appels IA · démo sur demande",
+  h1: "Vendredi, 18\u00a0h. Qui répond au téléphone ?",
   lede:
-    "Un assistant répond aux appels de votre resto quand l'équipe ne peut pas décrocher. Il répond en français ou en anglais aux questions simples, et passe l'appel à votre équipe dès qu'il le faut.",
+    "Quand l'équipe est au comptoir, un assistant peut prendre le relais en français ou en anglais. Vous choisissez les réponses et les situations où une personne doit intervenir. On commence par une démo avec vos propres exemples.",
   price: {
     monthly: formatCad(AI_CALLS_MONTHLY_CAD, "fr"),
     monthlyUnit: "par mois, par adresse",
     setup: "Aucuns frais de mise en place.",
-    note: "Taxes en sus. La durée de l'entente et la résiliation sont écrites avant la mise en service.",
+    note: "Taxes en sus. Les minutes incluses, les dépassements, la durée et la résiliation sont écrits dans l'entente avant la mise en service. La prise de commandes, l'envoi à la caisse et les paiements ne font pas partie de cette offre de base.",
   },
   cta: "Demander une démo",
+  ctaNote: "Sans engagement. Trois questions sur votre resto.",
   audience: {
     h: "Pour qui ?",
     items: [
-      { t: "Pizzerias à fort volume", d: "Le téléphone sonne sans arrêt le vendredi soir, et toute l'équipe est déjà au four et au comptoir." },
+      { t: "Restos rapides achalandés", d: "Le vendredi soir, le téléphone sonne pendant que toute l'équipe est au four et au comptoir." },
       { t: "Plusieurs adresses ou une franchise", d: "Les mêmes questions reviennent à chaque succursale : les heures, l'adresse, la zone de livraison." },
       { t: "Le téléphone qui sonne dans le vide", d: "À l'heure de pointe, personne ne peut décrocher, et le client raccroche." },
     ],
@@ -77,57 +127,60 @@ const aiCallsFr: AiCallsContent = {
   doesNot: {
     h: "Ce qu'il ne fait pas",
     items: [
-      "Il n'entre aucune commande dans votre caisse.",
+      "Il n'entre aucune commande dans votre caisse et ne prend aucun paiement.",
+      "Il ne dit jamais qu'un transfert a réussi avant qu'une personne soit au bout du fil.",
       "Il ne remplace pas votre équipe.",
       "On ne promet ni un nombre de commandes ni un rendement.",
     ],
   },
   steps: {
-    h: "Comment ça marche",
+    h: "Ce qu'on vérifie en démo",
     items: [
-      { h: "Vous demandez une démo.", p: "Trois questions : vos appels par semaine, votre nombre d'adresses et votre façon de prendre les commandes aujourd'hui." },
-      { h: "On prépare vos réponses.", p: "Heures, adresses, zone de livraison : vous approuvez tout ce que l'assistant dira avant qu'il réponde à un seul appel." },
-      { h: "Tout est écrit avant de commencer.", p: "Le prix, la durée et le moment où l'appel passe à votre équipe sont écrits dans votre entente." },
+      { h: "Les réponses.", p: "Vous validez les heures, les adresses et les zones de livraison. Si un renseignement manque, l'assistant passe la question à l'équipe." },
+      { h: "Les deux langues.", p: "On commence en français et on poursuit en anglais en gardant le fil de la conversation. On vérifie la compréhension sur vos propres exemples." },
+      { h: "Le transfert.", p: "Une allergie, une exception ou une demande de parler à quelqu'un passe à votre équipe. On vérifie aussi ce qui se produit si personne ne répond." },
     ],
   },
   faq: {
     h: "Les questions sur Appels IA.",
     items: [
-      { q: "Combien ça coûte ?", a: "297\u00a0$ par mois, par adresse, taxes en sus. Aucuns frais de mise en place." },
+      { q: "Combien ça coûte ?", a: "297 $ par mois, par adresse, taxes en sus. Aucuns frais de mise en place." },
+      { q: "Combien de minutes sont incluses ?", a: "Les minutes incluses et le prix des dépassements sont écrits dans votre entente avant la mise en service." },
       { q: "Est-ce que ça fonctionne avec ma caisse ?", a: "L'assistant n'entre aucune commande dans votre caisse. Dites-nous quel système vous utilisez dans la demande : on en parle pendant la démo." },
       { q: "Et si un client a une allergie ?", a: "L'assistant passe l'appel à votre équipe. Il ne confirme jamais qu'un plat est sans danger." },
+      { q: "Et si personne ne répond au transfert ?", a: "L'assistant le dit au client en français ou en anglais et l'oriente vers votre boîte vocale ou votre façon habituelle de rappeler. On vérifie ce cas pendant la démo." },
       { q: "Je peux arrêter quand ?", a: "La durée de l'entente et la résiliation sont écrites avant la mise en service." },
-      { q: "Quand est-ce que ça commence ?", a: "On ne fixe aucune date d'avance. Le calendrier se décide avec vous et s'écrit dans l'entente." },
     ],
   },
   apply: {
     h: "Demander une démo.",
-    p: "Trois questions sur votre resto, plus vos coordonnées. On vous écrit dans les 2 jours ouvrables pour fixer la démo.",
+    p: "Combien d'appels restent sans réponse en plein rush ? Trois questions sur votre resto, plus vos coordonnées. On vous écrit dans les 2 jours ouvrables pour fixer la démo.",
     badge: "Sans engagement.",
   },
 };
 
 const aiCallsEn: AiCallsContent = {
   meta: {
-    title: "AI calls: call answering for fast-food restaurants",
+    title: "AI calls: who picks up the phone during the rush?",
     description:
-      "An assistant that answers your fast-food restaurant's calls in French and English and hands the call to your staff when needed. $297 a month per location, no setup fee.",
+      "An assistant answers in French or English when the team is at the counter, and passes the call to a person when needed. Demo on request. $297 a month per location.",
   },
-  eyebrow: "AI calls · call answering",
-  h1: "Answer the phone, even in the middle of the rush.",
+  eyebrow: "AI calls · demo on request",
+  h1: "Friday at 6 p.m. Who picks up the phone?",
   lede:
-    "An assistant answers your restaurant's calls when the team can't pick up. It answers simple questions in French or English, and hands the call to your staff as soon as it needs to.",
+    "When everyone is at the counter, a phone assistant can take overflow calls in French or English. You decide what it can say and when a person needs to step in. We start with a demo using your own examples.",
   price: {
     monthly: formatCad(AI_CALLS_MONTHLY_CAD, "en"),
     monthlyUnit: "a month, per location",
     setup: "No setup fee.",
-    note: "Plus tax. The agreement's term and cancellation are written down before it goes live.",
+    note: "Plus tax. Included minutes, overages, the term and cancellation are written into the agreement before it goes live. Order taking, POS entry and payments are not part of this base plan.",
   },
   cta: "Book a demo",
+  ctaNote: "No commitment. Three questions about your restaurant.",
   audience: {
     h: "Who is it for?",
     items: [
-      { t: "High-volume pizzerias", d: "The phone rings nonstop on Friday night, and the whole team is already at the oven and the counter." },
+      { t: "Busy fast-food restaurants", d: "On Friday night the phone rings while the whole team is at the oven and the counter." },
       { t: "Several locations or a franchise", d: "Every location gets the same questions: the hours, the address, the delivery area." },
       { t: "The phone that rings out", d: "At rush hour nobody can pick up, and the customer hangs up." },
     ],
@@ -143,88 +196,126 @@ const aiCallsEn: AiCallsContent = {
   },
   doesNot: {
     h: "What it doesn't do",
-    items: ["It doesn't enter any order into your POS.", "It doesn't replace your team.", "We don't promise a number of orders or any return."],
+    items: [
+      "It doesn't enter any order into your POS or take any payment.",
+      "It never says a transfer worked before a person is on the line.",
+      "It doesn't replace your team.",
+      "We don't promise a number of orders or any return.",
+    ],
   },
   steps: {
-    h: "How it works",
+    h: "What we check in a demo",
     items: [
-      { h: "You book a demo.", p: "Three questions: your calls per week, your number of locations and how you take orders today." },
-      { h: "We prepare your answers.", p: "Hours, addresses, delivery area: you approve everything the assistant will say before it answers a single call." },
-      { h: "Everything is in writing first.", p: "The price, the term and when a call goes to your staff are written into your agreement." },
+      { h: "Approved answers.", p: "You approve hours, addresses and delivery areas. If the information is missing, the assistant refers the question to your staff." },
+      { h: "Language switches.", p: "We start in French and switch to English partway through the call. We use your examples to check that the assistant keeps the details straight." },
+      { h: "Staff transfers.", p: "Allergy questions, exceptions and requests for a person go to your team. We also check what happens if nobody picks up." },
     ],
   },
   faq: {
     h: "AI calls questions.",
     items: [
       { q: "How much does it cost?", a: "$297 a month, per location, plus tax. No setup fee." },
+      { q: "How many minutes are included?", a: "Included minutes and the overage rate are written into your agreement before it goes live." },
       { q: "Does it work with my POS?", a: "The assistant doesn't enter any order into your POS. Tell us which system you use in the request: we'll go over it in the demo." },
       { q: "What if a customer has an allergy?", a: "The assistant hands the call to your staff. It never confirms that a dish is safe." },
+      { q: "What if nobody picks up the transfer?", a: "The assistant tells the caller in French or English and points them to your voicemail or your usual callback. We check this case in the demo." },
       { q: "Can I stop anytime?", a: "The agreement's term and cancellation are written down before it goes live." },
-      { q: "When does it start?", a: "We don't set any date up front. The schedule is decided with you and written into the agreement." },
     ],
   },
   apply: {
     h: "Book a demo.",
-    p: "Three questions about your restaurant, plus your contact details. We write back within 2 business days to set up the demo.",
+    p: "How many calls go unanswered during your busiest shift? Three questions about your restaurant, plus your contact details. We write back within 2 business days to set up the demo.",
     badge: "No commitment.",
   },
 };
 
 const customFr: CustomContent = {
   meta: {
-    title: "Sur mesure : conseil et implantation IA pour restos",
+    title: "Sur mesure : diagnostic IA payé pour restos rapides",
     description:
-      "Conseil en IA et implantation d'agents IA et de modèles de langage (LLM) pour la restauration rapide au Québec : une découverte payée d'abord, puis une soumission écrite. Sur soumission seulement.",
+      "Conseil et implantation en IA pour la restauration rapide au Québec. On commence par un diagnostic payé d'une seule tâche, chiffré par écrit. L'implantation est chiffrée à part.",
   },
-  eyebrow: "Sur mesure · conseil et implantation IA",
-  h1: "L'IA dans votre resto, là où elle vaut la peine.",
-  lede: "On vous aide à voir où l'IA peut servir dans vos opérations, puis on implante les agents IA et les modèles de langage (LLM) qui s'y prêtent. Chaque projet est sur soumission.",
+  eyebrow: "Sur mesure · conseil et implantation en IA",
+  h1: "Quelle tâche vous prend du temps chaque semaine ?",
+  lede: "On examine une tâche avec la personne qui la fait. Vous repartez avec une recommandation écrite et une estimation de l'effort avant de décider si une automatisation vaut le coût.",
   examples: {
-    h: "Le genre de projet dont on parle",
+    h: "Ce que le diagnostic vous donne",
     items: [
-      "Un plan IA : où l'IA vaut la peine dans votre resto, et où elle ne la vaut pas.",
-      "Un agent IA qui répond aux questions de l'équipe à partir de vos procédures et de vos menus.",
-      "Relier un modèle de langage (LLM) à vos outils pour automatiser une tâche faite à la main.",
+      "Le déroulement actuel de la tâche, et la solution la plus simple pour la faire.",
+      "Les coûts à vérifier, les risques et un critère de réussite.",
+      "Notre avis écrit, même s'il est de garder votre méthode.",
     ],
   },
   steps: {
-    h: "Comment ça marche",
+    h: "Le diagnostic payé porte sur une seule tâche",
     items: [
-      { h: "Vous nous écrivez.", p: "Remplissez le formulaire, puis on parle de vos opérations et de vos outils au premier appel." },
-      { h: "Une découverte payée d'abord.", p: "On regarde vos opérations, vos outils et vos données, et ce que l'IA peut faire ou non. Le prix de cette étape est fixé par écrit avant de commencer." },
-      { h: "Une soumission écrite.", p: "Avant toute implantation, vous recevez une soumission : ce qu'on met en place, le prix et les étapes." },
+      { h: "Observer.", p: "Montrez-nous un exemple sans renseignements personnels. Qui fait le travail ? Avec quels outils ? Combien de minutes et de corrections par semaine ?" },
+      { h: "Comparer.", p: "On décrit la méthode actuelle, puis la solution la plus simple. Un calcul peut suffire. Un assistant IA peut aussi préparer un résumé que le gérant révise." },
+      { h: "Décider.", p: "Vous recevez le déroulement proposé, les coûts à vérifier, les risques, un critère de réussite et notre avis. On peut recommander de garder votre méthode." },
     ],
   },
-  note: "Aucun prix d'implantation n'est affiché : chaque projet est sur soumission. On ne promet aucun résultat ni aucune intégration d'avance, et vous approuvez ce qu'un agent IA dit ou fait avant sa mise en service.",
-  closer: { h: "Parlons de votre projet IA.", cta: "Parlons-en" },
+  example: {
+    tag: "Exemple fictif",
+    h: "Le bilan du lundi",
+    lede: `Huit pizzas de plus, mais ${formatCad(mondayTotal(MONDAY_REPORT.baseline) - mondayTotal(MONDAY_REPORT.offer), "fr")} de moins pour couvrir les frais fixes. Avant de relancer le rabais, regardons la marge de la soirée.`,
+    head: { item: "Pizza vedette", baseline: "Référence", offer: "Promo" },
+    rows: mondayRows("fr"),
+    footnote: "Tous les montants sont en dollars canadiens, avant taxes. La référence est la moyenne des quatre jeudis précédents, aux mêmes heures. Le prix est net des rabais et remboursements.",
+    decide: {
+      h: "Ce que le gérant peut décider",
+      p: `À ${formatCad(MONDAY_REPORT.offer.netPrice - MONDAY_REPORT.offer.variableCost, "fr")} de marge par pizza, il en aurait fallu ${pizzasToBreakEven()} pour égaler les ${formatCad(mondayTotal(MONDAY_REPORT.baseline), "fr")} habituels, avant les frais de campagne. Pour le prochain test, comparez deux soirées au prix courant, avec et sans vidéo. Vérifiez aussi les ventes des autres plats.`,
+    },
+    verify: {
+      h: "Ce qu'on vérifie avant d'automatiser",
+      p: "La marge correspond au prix net moins les aliments, l'emballage, les commissions et la main-d'œuvre additionnelle. Le gérant vérifie les totaux avec la caisse, les coûts et les événements inhabituels. La comparaison seule ne prouve pas l'effet de la promo.",
+    },
+  },
+  note: "Diagnostic sur soumission. Implantation chiffrée séparément. On convient du prix du diagnostic par écrit avant de commencer. Toute mise en œuvre exige une soumission et votre accord. L'accès à la caisse, le développement, l'hébergement et le soutien ne font pas partie du diagnostic.",
+  closer: { h: "Montrez-nous le dernier rapport refait à la main.", cta: "Parlons-en" },
 };
 const customEn: CustomContent = {
   meta: {
-    title: "Custom: AI consulting and implementation for restaurants",
+    title: "Custom: a paid AI assessment for fast-food restaurants",
     description:
-      "AI consulting and implementation of AI agents and large language models (LLMs) for Québec fast-food restaurants: a paid discovery first, then a written quote. Quote only.",
+      "AI consulting and implementation for Québec fast-food restaurants. We start with a paid assessment of one task, quoted in writing. Implementation is quoted separately.",
   },
   eyebrow: "Custom · AI consulting and implementation",
-  h1: "AI in your restaurant, where it's worth it.",
-  lede: "We help you see where AI can help in your operations, then we implement the AI agents and large language models (LLMs) that fit. Every project is quoted.",
+  h1: "Which task takes up your time every week?",
+  lede: "We study one recurring task with the person who does it. You get a written recommendation and an estimate of the work involved before you decide whether to automate it.",
   examples: {
-    h: "The kind of project we talk about",
+    h: "What the assessment gives you",
     items: [
-      "An AI plan: where AI is worth it in your restaurant, and where it isn't.",
-      "An AI agent that answers your team's questions from your procedures and menus.",
-      "Connecting a large language model (LLM) to your tools to automate a task done by hand.",
+      "The task's current steps, and the simplest way to do it.",
+      "Cost assumptions to check, the risks and one success measure.",
+      "Our written recommendation, even if it's to keep your current process.",
     ],
   },
   steps: {
-    h: "How it works",
+    h: "The paid assessment covers one task",
     items: [
-      { h: "You write to us.", p: "Fill in the form, then we talk about your operations and your tools on the first call." },
-      { h: "A paid discovery first.", p: "We look at your operations, tools and data, and at what AI can and can't do. The price of this step is set in writing before we start." },
-      { h: "A written quote.", p: "Before any implementation, you get a quote: what we set up, the price and the steps." },
+      { h: "Observe.", p: "Show us a sample with personal information removed. Who does the work? Which tools do they use? How many minutes and corrections does it take each week?" },
+      { h: "Compare.", p: "We map the current steps and the simplest alternative. A formula may be enough. An AI assistant could draft a summary for the manager to review." },
+      { h: "Decide.", p: "You receive a proposed workflow, cost assumptions, risks, a success measure and our recommendation. Keeping the current process is a valid outcome." },
     ],
   },
-  note: "No implementation price is shown: every project is quoted. We don't promise any result or integration up front, and you approve what an AI agent says or does before it goes live.",
-  closer: { h: "Let's talk about your AI project.", cta: "Let's talk" },
+  example: {
+    tag: "Fictional example",
+    h: "The Monday report",
+    lede: `Eight more pizzas sold, yet the store had ${formatCad(mondayTotal(MONDAY_REPORT.baseline) - mondayTotal(MONDAY_REPORT.offer), "en")} less to cover fixed costs. Before repeating the discount, look at the evening's contribution.`,
+    head: { item: "Featured pizza", baseline: "Baseline", offer: "Offer" },
+    rows: mondayRows("en"),
+    footnote: "All amounts in Canadian dollars before tax. The baseline averages the previous four Thursdays during the same hours. Prices are net of discounts and refunds.",
+    decide: {
+      h: "What the manager can decide",
+      p: `At ${formatCad(MONDAY_REPORT.offer.netPrice - MONDAY_REPORT.offer.variableCost, "en")} per pizza, the store needed ${pizzasToBreakEven()} pizzas to match its usual ${formatCad(mondayTotal(MONDAY_REPORT.baseline), "en")} before campaign costs. For the next test, compare two shifts at the regular price, with and without video. Check sales of other dishes as well.`,
+    },
+    verify: {
+      h: "What we verify before automating",
+      p: "Contribution is the net price less ingredients, packaging, commissions and extra labour. The manager checks the totals against the register, cost records and unusual events. A difference between shifts alone cannot establish the impact of the promotion.",
+    },
+  },
+  note: "Paid assessment by quote. Implementation quoted separately. We agree on the assessment fee in writing before starting. Any build requires a separate written proposal and your approval. Register access, development, hosting and ongoing support are outside the assessment.",
+  closer: { h: "Show us the last report you put together by hand.", cta: "Let's talk" },
 };
 
 export const AI_CALLS: Record<Locale, AiCallsContent> = { fr: deepMapStrings(aiCallsFr, frenchNonBreakingSpaces), en: aiCallsEn };

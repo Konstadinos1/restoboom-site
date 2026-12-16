@@ -161,9 +161,9 @@ describe("intents: the three service lines and the guard rails", () => {
     for (const s of Object.values(SERVICE_ANSWERS["svc-ai"])) expect(s.toLowerCase(), s).not.toMatch(/prend (?:vos|les) commandes|takes (?:your )?orders|plus de commandes|more orders|\broi\b|rendement/);
   });
 
-  it("describes Sur mesure as quote only, with a paid discovery first", () => {
+  it("describes Sur mesure as quote only, with a paid assessment of one task first", () => {
     expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/sur soumission/);
-    expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/découverte payée/);
+    expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/diagnostic payé/);
     expect(SERVICE_ANSWERS["svc-software"].en).toMatch(/quote only/);
     expect(SERVICE_ANSWERS["svc-software"].en).toMatch(/AI consulting and implementation of AI agents/);
     expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/conseil en IA/);

@@ -21,12 +21,12 @@ test("phones reach Appels IA from the menu", async ({ page }, info) => {
   await page.getByRole("button", { name: "Menu" }).click();
   await page.locator("#mobile-nav").getByRole("link", { name: "AI calls" }).click();
   await expect(page).toHaveURL(/\/en\/ai-calls\/$/);
-  await expect(page.locator("h1")).toHaveText("Answer the phone, even in the middle of the rush.");
+  await expect(page.locator("h1")).toHaveText("Friday at 6 p.m. Who picks up the phone?");
 });
 
 test("the home page offers Appels IA as one of three services, at the same price", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator("h1")).toHaveText("Plus de commandes. Zéro casse-tête.");
+  await expect(page.locator("h1")).toHaveText("On filme votre plat vedette. On vérifie ce qui se vend.");
   const block = page.locator("[data-service=aiCalls]");
   await expect(block.getByTestId("service-price")).toContainText(/297\s\$/);
   await expect(block.getByTestId("service-price")).toContainText("par mois, par adresse");
@@ -54,11 +54,14 @@ test("allergy questions go to staff, in the page copy", async ({ page }) => {
   await expect(page.locator("main")).toContainText("An allergy question always goes to your staff");
 });
 
-test("Sur mesure is quote only, with a paid discovery first and no build price", async ({ page }) => {
+test("Sur mesure starts with a paid assessment of one task, quoted, with no assessment or build price", async ({ page }) => {
   await page.goto("sur-mesure/");
-  await expect(page.getByTestId("custom-note")).toContainText("chaque projet est sur soumission");
-  await expect(page.locator("main")).toContainText("Une découverte payée d'abord.");
-  await expect(page.locator("main")).not.toContainText(/\$|1[\s ,]?500/);
+  await expect(page.locator("h1")).toHaveText("Quelle tâche vous prend du temps chaque semaine\u00a0?");
+  await expect(page.getByTestId("custom-note")).toContainText("Diagnostic sur soumission. Implantation chiffrée séparément.");
+  // The only dollar figures on the page are the labelled, fictional pizza numbers of the Monday report.
+  const outsideExample = await page.locator("main > section:not([data-testid=monday-example])").allInnerTexts();
+  expect(outsideExample.join(" ")).not.toMatch(/\$|1[\s ,]?500/);
+  await expect(page.getByTestId("monday-example")).toContainText("Exemple fictif");
   await page.getByRole("link", { name: "Parlons-en" }).last().click();
   await expect(page).toHaveURL(/\/diagnostic\/$/);
 });

@@ -22,16 +22,17 @@ function Intro({ locale }: { locale: Locale }) {
       <p className="font-semibold text-ketchup">{t.eyebrow}</p>
       <h1 id="ai-calls-h1" className="display-xl mt-4 max-w-[12em]">{t.h1}</h1>
       <p className="lede mt-7 max-w-[34em]">{t.lede}</p>
-      <div className="mt-10 flex max-w-[40em] flex-wrap items-center gap-x-10 gap-y-6 rounded-[28px] border-2 border-ink p-6 md:p-8" data-testid="ai-calls-price">
-        <div>
-          <p className="display-price">{t.price.monthly}</p>
-          <p className="mt-2 font-semibold">{t.price.monthlyUnit}</p>
-          <p className="mt-1 font-semibold text-ketchup">{t.price.setup}</p>
-          <p className="fine mt-3 max-w-[24em]">{t.price.note}</p>
-        </div>
+      <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a href={`#${APPLY_ANCHOR}`} className="btn btn-primary btn-lg" data-track="cta_click" data-track-label="ai_calls_hero">
           {t.cta}
         </a>
+        <p className="font-semibold text-ink-soft">{t.ctaNote}</p>
+      </div>
+      <div className="mt-10 max-w-[40em] rounded-[28px] border-2 border-ink p-6 md:p-8" data-testid="ai-calls-price">
+        <p className="display-price">{t.price.monthly}</p>
+        <p className="mt-2 font-semibold">{t.price.monthlyUnit}</p>
+        <p className="mt-1 font-semibold text-ketchup">{t.price.setup}</p>
+        <p className="fine mt-3 max-w-[34em]">{t.price.note}</p>
       </div>
     </section>
   );
@@ -80,6 +81,7 @@ function Scope({ locale }: { locale: Locale }) {
   );
 }
 
+/** What the demo checks: approved answers, language switches and staff transfers (owner's brief, Dec 16 2026). */
 function PilotSteps({ locale }: { locale: Locale }) {
   const t = AI_CALLS[locale].steps;
   return (
