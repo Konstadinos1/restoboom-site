@@ -14,18 +14,18 @@ const FONT_CSS = `
 
 const OG = {
   fr: {
-    h: "Du contenu qui donne envie de commander.",
-    sub: "Stratégie et vidéos courtes pour la restauration rapide au Québec.",
+    h: "On filme votre plat vedette. On vérifie ce qui se vend.",
+    sub: "Vidéos courtes et bilan à 30&nbsp;jours pour la restauration rapide au Québec.",
     band: "Restos rapides du Québec. Français québécois d'abord.",
-    reply: "Parfait, on l'approuve&nbsp;!",
-    text: "Votre clip est monté&nbsp;: votre plat vedette qui sort du gril.",
+    reply: "On refait la promo&nbsp;?",
+    text: "Bilan à 30&nbsp;jours&nbsp;: les commandes reliées à votre promo du jeudi.",
   },
   en: {
-    h: "Content that makes people want to order.",
-    sub: "Strategy and short-form video for Québec fast-food restaurants.",
+    h: "We film your signature dish. You see what sells.",
+    sub: "Short-form video and a 30-day review for Québec fast food.",
     band: "Québec fast food. French first.",
-    reply: "Looks great, approved!",
-    text: "Your clip is edited: your signature dish coming off the grill.",
+    reply: "Run it again?",
+    text: "30-day review: the orders traced to your Thursday offer.",
   },
 };
 
@@ -33,7 +33,7 @@ const ogHtml = (t) => `<!doctype html><html><head><style>${FONT_CSS}
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#fff;color:#1f1411;font-family:I;position:relative;overflow:hidden}
 .logo{position:absolute;left:72px;top:56px;font:800 40px/1 B;letter-spacing:-.02em}
 .c{position:absolute;left:72px;top:140px;width:690px}
-h1{font:800 76px/.98 B;letter-spacing:-.035em}
+h1{font:800 64px/.98 B;letter-spacing:-.035em}
 p{margin-top:26px;font-size:28px;color:#4d3e3a}
 .band{position:absolute;left:0;right:0;bottom:0;height:92px;background:#d3261a;color:#fff;font-size:26px;font-weight:600;display:flex;align-items:center;padding:0 72px}
 .phone{position:absolute;right:84px;top:58px;width:300px;height:520px;border-radius:40px;background:#1f1411;padding:12px;transform:rotate(3deg)}

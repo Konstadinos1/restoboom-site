@@ -57,9 +57,13 @@ describe("Québec QSR offer", () => {
     expect(JSON.stringify(PACKAGES)).not.toMatch(/voix|vocal|voice|\bIA\b|\bAI\b|téléphoniste|receptionist/i);
   });
 
-  it("sells one outcome through three services, in order: Vidéo, Appels IA, Sur mesure", () => {
-    expect(HOME.fr.hero.h1).toBe("Plus de commandes. Zéro casse-tête.");
-    expect(HOME.en.hero.h1).toBe("More orders. Zero headaches.");
+  it("leads with video (owner's brief, Dec 16 2026), then three services in order: Vidéo, Appels IA, Sur mesure", () => {
+    expect(HOME.fr.hero.h1).toBe("On filme votre plat vedette. On vérifie ce qui se vend.");
+    expect(HOME.en.hero.h1).toBe("We film your signature dish. You see what sells.");
+    expect(HOME.fr.hero.sub).toContain("Après 30\u00a0jours");
+    expect(HOME.en.hero.sub).toContain("After 30\u00a0days");
+    expect(HOME.fr.services.items[1].h).toBe("Vendredi, 18\u00a0h. Qui répond au téléphone\u00a0?");
+    expect(HOME.en.services.items[1].h).toBe("Friday at 6 p.m. Who picks up the phone?");
     expect(HOME.fr.services.items.map((s) => s.tag)).toEqual(["Vidéo", "Appels IA", "Sur mesure"]);
     expect(HOME.en.services.items.map((s) => s.tag)).toEqual(["Video", "AI calls", "Custom"]);
     // The header's « Vidéo » link points to #plateforme: the video block keeps that anchor.
@@ -81,8 +85,8 @@ describe("Québec QSR offer", () => {
   it("proves with the founder's years and a labelled demo, never with clients or testimonials", () => {
     expect(HOME.fr.proof.years).toBe("30 ans");
     expect(HOME.en.proof.years).toBe("30 years");
-    expect(HOME.fr.proof.honest).toContain("Pas de faux témoignages");
-    expect(HOME.en.proof.honest).toContain("No made-up testimonials");
+    expect(HOME.fr.proof.honest).toBe("Pour voir comment ça marche, regardez l'appel de démo.");
+    expect(HOME.en.proof.honest).toBe("To see how it works, watch the demo call.");
     expect(HOME.fr.proof.demo.p).toContain("inventée pour la démo");
     expect(JSON.stringify(HOME)).not.toMatch(/nos clients|our clients|témoignage client|customer testimonial/i);
   });
@@ -116,5 +120,39 @@ describe("frenchNonBreakingSpaces", () => {
   it("is applied to every french string, never to english", () => {
     expect(JSON.stringify(HOME.fr)).not.toMatch(/ [?!:;»]/);
     expect(HOME.en.faq.items[0].q).toBe("Where do I start?");
+  });
+});
+
+describe("Appels IA order-taking option", () => {
+  it("mirrors FR and EN, step for step and line for line", () => {
+    const { fr, en } = { fr: AI_CALLS.fr.ordering, en: AI_CALLS.en.ordering };
+    expect(Object.keys(en)).toEqual(Object.keys(fr));
+    expect(en.steps.length).toBe(fr.steps.length);
+    expect(en.rules.items.length).toBe(fr.rules.items.length);
+    expect(en.ticket.lines.length).toBe(fr.ticket.lines.length);
+    expect(en.ticket.destinations.length).toBe(fr.ticket.destinations.length);
+  });
+
+  it("is quote-based: no number in its price, no brand of POS, no promise", () => {
+    for (const locale of ["fr", "en"] as const) {
+      const ordering = AI_CALLS[locale].ordering;
+      expect(`${ordering.price.value} ${ordering.price.note}`).not.toMatch(/\d/);
+      expect(JSON.stringify(ordering)).not.toMatch(/Square|Clover|Lightspeed|Toast|Maitre|Veloce|Moneris|TouchBistro/i);
+      expect(JSON.stringify(ordering)).not.toMatch(BANNED);
+      expect(JSON.stringify(ordering)).not.toMatch(STAT);
+    }
+  });
+
+  it("is offered on the home page's Appels IA block, in both languages, pointing at the same anchor", () => {
+    const fr = HOME.fr.services.items.find((s) => s.id === "aiCalls")?.addon;
+    const en = HOME.en.services.items.find((s) => s.id === "aiCalls")?.addon;
+    expect(fr?.anchor).toBe("commandes");
+    expect(en?.anchor).toBe(fr?.anchor);
+    expect(fr?.text).toContain("Sur soumission");
+    expect(en?.text).toContain("Quoted");
+  });
+
+  it("keeps French typography in the option copy", () => {
+    expect(JSON.stringify(AI_CALLS.fr.ordering)).not.toMatch(/ [?!:;»]/);
   });
 });
