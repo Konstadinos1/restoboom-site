@@ -122,3 +122,37 @@ describe("frenchNonBreakingSpaces", () => {
     expect(HOME.en.faq.items[0].q).toBe("Where do I start?");
   });
 });
+
+describe("Appels IA order-taking option", () => {
+  it("mirrors FR and EN, step for step and line for line", () => {
+    const { fr, en } = { fr: AI_CALLS.fr.ordering, en: AI_CALLS.en.ordering };
+    expect(Object.keys(en)).toEqual(Object.keys(fr));
+    expect(en.steps.length).toBe(fr.steps.length);
+    expect(en.rules.items.length).toBe(fr.rules.items.length);
+    expect(en.ticket.lines.length).toBe(fr.ticket.lines.length);
+    expect(en.ticket.destinations.length).toBe(fr.ticket.destinations.length);
+  });
+
+  it("is quote-based: no number in its price, no brand of POS, no promise", () => {
+    for (const locale of ["fr", "en"] as const) {
+      const ordering = AI_CALLS[locale].ordering;
+      expect(`${ordering.price.value} ${ordering.price.note}`).not.toMatch(/\d/);
+      expect(JSON.stringify(ordering)).not.toMatch(/Square|Clover|Lightspeed|Toast|Maitre|Veloce|Moneris|TouchBistro/i);
+      expect(JSON.stringify(ordering)).not.toMatch(BANNED);
+      expect(JSON.stringify(ordering)).not.toMatch(STAT);
+    }
+  });
+
+  it("is offered on the home page's Appels IA block, in both languages, pointing at the same anchor", () => {
+    const fr = HOME.fr.services.items.find((s) => s.id === "aiCalls")?.addon;
+    const en = HOME.en.services.items.find((s) => s.id === "aiCalls")?.addon;
+    expect(fr?.anchor).toBe("commandes");
+    expect(en?.anchor).toBe(fr?.anchor);
+    expect(fr?.text).toContain("Sur soumission");
+    expect(en?.text).toContain("Quoted");
+  });
+
+  it("keeps French typography in the option copy", () => {
+    expect(JSON.stringify(AI_CALLS.fr.ordering)).not.toMatch(/ [?!:;»]/);
+  });
+});

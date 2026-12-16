@@ -22,6 +22,8 @@ export type ServiceBlock = {
   priceUnit: string;
   priceNote: string;
   link: string;
+  /** An option sold on top of the service, with a link to where its page explains it. */
+  addon?: { text: string; link: string; anchor: string };
 };
 
 /**
@@ -119,6 +121,7 @@ const fr: HomeContent = {
         priceUnit: "par mois, par adresse",
         priceNote: "Aucuns frais de mise en place. Taxes en sus.",
         link: "Voir Appels IA",
+        addon: { text: "Option : la prise de commandes, envoyée à votre caisse ou en cuisine. Sur soumission, après un essai.", link: "Voir l'option", anchor: "commandes" },
       },
       {
         id: "custom",
@@ -169,7 +172,7 @@ const fr: HomeContent = {
       { q: "Dois-je prendre les trois services ?", a: "Non. Chaque service se prend seul, avec sa propre entente. Vous pouvez en ajouter un autre plus tard." },
       {
         q: "Combien ça coûte ?",
-        a: `Vidéo : Essentiel ${formatCad(PRICE_CAD.essentiel, "fr")}, Croissance ${formatCad(PRICE_CAD.croissance, "fr")} et Premium ${formatCad(PRICE_CAD.premium, "fr")} par mois. Lancement : ${formatCad(PRICE_CAD.launch, "fr")}, une seule fois. Appels IA : ${formatCad(PRICE_CAD.aiCalls, "fr")} par mois, par adresse, sans frais de mise en place. Sur mesure : un diagnostic payé sur soumission, et l'implantation chiffrée à part. Taxes en sus.`,
+        a: `Vidéo : Essentiel ${formatCad(PRICE_CAD.essentiel, "fr")}, Croissance ${formatCad(PRICE_CAD.croissance, "fr")} et Premium ${formatCad(PRICE_CAD.premium, "fr")} par mois. Lancement : ${formatCad(PRICE_CAD.launch, "fr")}, une seule fois. Appels IA : ${formatCad(PRICE_CAD.aiCalls, "fr")} par mois, par adresse, sans frais de mise en place. Prise de commandes IA : en option, sur soumission, après un essai avec votre caisse. Sur mesure : un diagnostic payé sur soumission, et l'implantation chiffrée à part. Taxes en sus.`,
       },
       {
         q: "Qui fait le travail ?",
@@ -246,6 +249,7 @@ const en: HomeContent = {
         priceUnit: "a month, per location",
         priceNote: "No setup fee. Plus tax.",
         link: "See AI calls",
+        addon: { text: "Option: order-taking, sent to your POS or the kitchen. Quoted, after a test.", link: "See the option", anchor: "commandes" },
       },
       {
         id: "custom",
@@ -296,7 +300,7 @@ const en: HomeContent = {
       { q: "Do I have to take all three services?", a: "No. Each service stands on its own, with its own agreement. You can add another one later." },
       {
         q: "How much does it cost?",
-        a: `Video: Essential ${formatCad(PRICE_CAD.essentiel, "en")}, Growth ${formatCad(PRICE_CAD.croissance, "en")} and Premium ${formatCad(PRICE_CAD.premium, "en")} a month. Launch: ${formatCad(PRICE_CAD.launch, "en")}, one time. AI calls: ${formatCad(PRICE_CAD.aiCalls, "en")} a month, per location, no setup fee. Custom: a paid assessment, quoted, with implementation quoted separately. Plus tax.`,
+        a: `Video: Essential ${formatCad(PRICE_CAD.essentiel, "en")}, Growth ${formatCad(PRICE_CAD.croissance, "en")} and Premium ${formatCad(PRICE_CAD.premium, "en")} a month. Launch: ${formatCad(PRICE_CAD.launch, "en")}, one time. AI calls: ${formatCad(PRICE_CAD.aiCalls, "en")} a month, per location, no setup fee. AI order-taking: optional, quoted, after a test with your POS. Custom: a paid assessment, quoted, with implementation quoted separately. Plus tax.`,
       },
       {
         q: "Who does the work?",

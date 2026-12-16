@@ -2,9 +2,11 @@
  * Copy for the two service lines beside video: « Appels IA » and « Sur mesure » (AI consulting, paid assessment first).
  * FR master / EN mirror. Appels IA is sold at the owner's price (Dec 14 2026: $297 a month per location, no setup fee),
  * limited to answering and transfer, and the page leads with a demo request (owner's brief, Dec 16 2026). Never claim
- * clients already use it or quote results, never promise orders, ROI, availability, dates, included minutes or POS
- * order entry, and send allergy questions to staff. Sur mesure starts with a paid assessment of one task, quoted in
- * writing; implementation is quoted separately. The Monday report is a fictional worked example (owner's PDF, Dec 16 2026).
+ * clients already use it or quote results, never promise orders, ROI, availability, dates or included minutes, and send
+ * allergy questions to staff. Order-taking into the POS (or a kitchen tablet or printer) is a separate option, on quote,
+ * only after a test with the restaurant's own POS (owner's brief, Dec 16 2026): no live integration or payment is claimed
+ * and no POS brand is named. Sur mesure starts with a paid assessment of one task, quoted in writing; implementation is
+ * quoted separately. The Monday report is a fictional worked example (owner's PDF, Dec 16 2026).
  */
 import type { Locale } from "./i18n";
 import { deepMapStrings, formatCad, frenchNonBreakingSpaces, PRICE_CAD } from "./content";
@@ -25,12 +27,33 @@ export type AiCallsContent = {
   does: { h: string; items: readonly string[] };
   doesNot: { h: string; items: readonly string[] };
   steps: { h: string; items: readonly Step[] };
+  ordering: OrderingContent;
   faq: { h: string; items: readonly Qa[] };
   apply: { h: string; p: string; badge: string };
 };
 
 /** One row of the Monday report: a label, the baseline value and the offer value, already formatted. */
 export type ExampleRow = { label: string; baseline: string; offer: string };
+/** The order-taking option: the assistant takes the order, reads it back, and sends it to the POS or the kitchen. */
+export type OrderingContent = {
+  eyebrow: string;
+  h: string;
+  p: string;
+  steps: readonly Step[];
+  rules: { h: string; items: readonly string[] };
+  ticket: {
+    label: string;
+    title: string;
+    meta: string;
+    lines: readonly { qty: string; item: string }[];
+    confirmed: string;
+    sentTo: string;
+    destinations: readonly string[];
+    or: string;
+  };
+  price: { tag: string; value: string; note: string };
+  cta: string;
+};
 
 export type CustomContent = {
   meta: { title: string; description: string };
@@ -103,7 +126,7 @@ const aiCallsFr: AiCallsContent = {
     monthly: formatCad(AI_CALLS_MONTHLY_CAD, "fr"),
     monthlyUnit: "par mois, par adresse",
     setup: "Aucuns frais de mise en place.",
-    note: "Taxes en sus. Les minutes incluses, les dépassements, la durée et la résiliation sont écrits dans l'entente avant la mise en service. La prise de commandes, l'envoi à la caisse et les paiements ne font pas partie de cette offre de base.",
+    note: "Taxes en sus. Les minutes incluses, les dépassements, la durée et la résiliation sont écrits dans l'entente avant la mise en service. La prise de commandes est une option à part, sur soumission. L'assistant ne prend aucun paiement.",
   },
   cta: "Demander une démo",
   ctaNote: "Sans engagement. Trois questions sur votre resto.",
@@ -127,7 +150,7 @@ const aiCallsFr: AiCallsContent = {
   doesNot: {
     h: "Ce qu'il ne fait pas",
     items: [
-      "Il n'entre aucune commande dans votre caisse et ne prend aucun paiement.",
+      "Sans l'option Prise de commandes, il n'entre aucune commande dans votre caisse. Il ne prend aucun paiement.",
       "Il ne dit jamais qu'un transfert a réussi avant qu'une personne soit au bout du fil.",
       "Il ne remplace pas votre équipe.",
       "On ne promet ni un nombre de commandes ni un rendement.",
@@ -141,12 +164,52 @@ const aiCallsFr: AiCallsContent = {
       { h: "Le transfert.", p: "Une allergie, une exception ou une demande de parler à quelqu'un passe à votre équipe. On vérifie aussi ce qui se produit si personne ne répond." },
     ],
   },
+  ordering: {
+    eyebrow: "Option · prise de commandes IA · sur soumission",
+    h: "La commande prise au téléphone, envoyée à votre caisse.",
+    p: "Avec l'option Prise de commandes, l'assistant prend la commande au complet, la relit au client, puis l'envoie dans votre caisse. Si votre caisse ne peut pas la recevoir, elle arrive sur une tablette ou une imprimante en cuisine. Avant de vous donner un prix, on fait un essai avec votre caisse et votre menu.",
+    steps: [
+      { h: "Le client commande.", p: "L'assistant prend les plats, les formats et les extras, puis demande si c'est pour emporter ou pour livrer." },
+      { h: "Il relit la commande.", p: "Le client confirme chaque item avant que la commande parte. Au moindre doute, l'appel passe à votre équipe." },
+      { h: "La commande arrive chez vous.", p: "Dans votre caisse, ou sur une tablette ou une imprimante en cuisine. Votre équipe la prépare comme les autres." },
+    ],
+    rules: {
+      h: "Ce qui ne change pas",
+      items: [
+        "Il ne prend que ce qui est sur le menu que vous approuvez, à vos prix.",
+        "Une question d'allergie va toujours à votre équipe.",
+        "Il ne prend aucun numéro de carte : le paiement se fait comme aujourd'hui.",
+        "Rien n'est mis en service avant un essai réussi avec votre caisse. Si elle ne peut pas recevoir les commandes, on vous le dit.",
+      ],
+    },
+    ticket: {
+      label: "Exemple",
+      title: "Commande au téléphone",
+      meta: "Pizzéria Boom · pour emporter · 18 h 30",
+      lines: [
+        { qty: "1", item: "Grande toute garnie" },
+        { qty: "1", item: "Poutine régulière" },
+        { qty: "2", item: "Liqueurs" },
+      ],
+      confirmed: "Relue au client et confirmée",
+      sentTo: "Envoyée à",
+      destinations: ["votre caisse", "une tablette en cuisine", "une imprimante en cuisine"],
+      or: "ou",
+    },
+    price: {
+      tag: "Prix de l'option",
+      value: "Sur soumission",
+      note: "Le prix dépend de votre caisse et de votre menu. On vous le donne par écrit après l'essai, avant la mise en service.",
+    },
+    cta: "Demander une soumission",
+  },
   faq: {
     h: "Les questions sur Appels IA.",
     items: [
       { q: "Combien ça coûte ?", a: "297 $ par mois, par adresse, taxes en sus. Aucuns frais de mise en place." },
       { q: "Combien de minutes sont incluses ?", a: "Les minutes incluses et le prix des dépassements sont écrits dans votre entente avant la mise en service." },
-      { q: "Est-ce que ça fonctionne avec ma caisse ?", a: "L'assistant n'entre aucune commande dans votre caisse. Dites-nous quel système vous utilisez dans la demande : on en parle pendant la démo." },
+      { q: "Est-ce que ça fonctionne avec ma caisse ?", a: "Avec l'option Prise de commandes, l'assistant envoie la commande dans votre caisse si elle peut la recevoir, sinon sur une tablette ou une imprimante en cuisine. On le vérifie par un essai avec votre caisse avant toute soumission. Dites-nous quel système vous utilisez dans la demande." },
+      { q: "Combien coûte la prise de commandes ?", a: "C'est sur soumission, après un essai avec votre caisse : le prix dépend de votre caisse et de votre menu. Il est écrit dans votre entente avant la mise en service." },
       { q: "Et si un client a une allergie ?", a: "L'assistant passe l'appel à votre équipe. Il ne confirme jamais qu'un plat est sans danger." },
       { q: "Et si personne ne répond au transfert ?", a: "L'assistant le dit au client en français ou en anglais et l'oriente vers votre boîte vocale ou votre façon habituelle de rappeler. On vérifie ce cas pendant la démo." },
       { q: "Je peux arrêter quand ?", a: "La durée de l'entente et la résiliation sont écrites avant la mise en service." },
@@ -173,7 +236,7 @@ const aiCallsEn: AiCallsContent = {
     monthly: formatCad(AI_CALLS_MONTHLY_CAD, "en"),
     monthlyUnit: "a month, per location",
     setup: "No setup fee.",
-    note: "Plus tax. Included minutes, overages, the term and cancellation are written into the agreement before it goes live. Order taking, POS entry and payments are not part of this base plan.",
+    note: "Plus tax. Included minutes, overages, the term and cancellation are written into the agreement before it goes live. Order-taking is a separate option, quoted. The assistant never takes a payment.",
   },
   cta: "Book a demo",
   ctaNote: "No commitment. Three questions about your restaurant.",
@@ -197,7 +260,7 @@ const aiCallsEn: AiCallsContent = {
   doesNot: {
     h: "What it doesn't do",
     items: [
-      "It doesn't enter any order into your POS or take any payment.",
+      "Without the order-taking option, it doesn't enter any order into your POS. It never takes a payment.",
       "It never says a transfer worked before a person is on the line.",
       "It doesn't replace your team.",
       "We don't promise a number of orders or any return.",
@@ -211,12 +274,52 @@ const aiCallsEn: AiCallsContent = {
       { h: "Staff transfers.", p: "Allergy questions, exceptions and requests for a person go to your team. We also check what happens if nobody picks up." },
     ],
   },
+  ordering: {
+    eyebrow: "Option · AI order-taking · quoted",
+    h: "The order taken over the phone, sent to your POS.",
+    p: "With the order-taking option, the assistant takes the whole order, reads it back to the customer, then sends it to your POS. If your POS can't receive it, it lands on a tablet or a printer in the kitchen. Before we give you a price, we run a test with your POS and your menu.",
+    steps: [
+      { h: "The customer orders.", p: "The assistant takes the items, sizes and extras, then asks whether it's for pickup or delivery." },
+      { h: "It reads the order back.", p: "The customer confirms every item before the order goes out. At the slightest doubt, the call goes to your staff." },
+      { h: "The order reaches you.", p: "In your POS, or on a tablet or a printer in the kitchen. Your team makes it like any other." },
+    ],
+    rules: {
+      h: "What doesn't change",
+      items: [
+        "It only takes what's on the menu you approve, at your prices.",
+        "An allergy question always goes to your staff.",
+        "It never takes a card number: payment works the way it does today.",
+        "Nothing goes live before a successful test with your POS. If it can't receive orders, we tell you.",
+      ],
+    },
+    ticket: {
+      label: "Example",
+      title: "Phone order",
+      meta: "Pizzéria Boom · pickup · 6:30 PM",
+      lines: [
+        { qty: "1", item: "Large all-dressed" },
+        { qty: "1", item: "Regular poutine" },
+        { qty: "2", item: "Soft drinks" },
+      ],
+      confirmed: "Read back to the customer and confirmed",
+      sentTo: "Sent to",
+      destinations: ["your POS", "a kitchen tablet", "a kitchen printer"],
+      or: "or",
+    },
+    price: {
+      tag: "Option price",
+      value: "Quoted",
+      note: "The price depends on your POS and your menu. You get it in writing after the test, before anything goes live.",
+    },
+    cta: "Get a quote",
+  },
   faq: {
     h: "AI calls questions.",
     items: [
       { q: "How much does it cost?", a: "$297 a month, per location, plus tax. No setup fee." },
       { q: "How many minutes are included?", a: "Included minutes and the overage rate are written into your agreement before it goes live." },
-      { q: "Does it work with my POS?", a: "The assistant doesn't enter any order into your POS. Tell us which system you use in the request: we'll go over it in the demo." },
+      { q: "Does it work with my POS?", a: "With the order-taking option, the assistant sends the order to your POS if it can receive it, or else to a tablet or a printer in the kitchen. We check it with a test on your POS before any quote. Tell us which system you use in the request." },
+      { q: "How much does order-taking cost?", a: "It's quoted after a test with your POS: the price depends on your POS and your menu. It's written into your agreement before it goes live." },
       { q: "What if a customer has an allergy?", a: "The assistant hands the call to your staff. It never confirms that a dish is safe." },
       { q: "What if nobody picks up the transfer?", a: "The assistant tells the caller in French or English and points them to your voicemail or your usual callback. We check this case in the demo." },
       { q: "Can I stop anytime?", a: "The agreement's term and cancellation are written down before it goes live." },

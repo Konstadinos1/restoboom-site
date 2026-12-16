@@ -30,6 +30,14 @@ export default function Services({ locale }: { locale: Locale }) {
             <p className="copy mt-2.5">
               <KeepHyphensTogether text={s.p} />
             </p>
+            {s.addon && (
+              <p className="mt-5 rounded-2xl bg-ketchup-wash px-4 py-3 font-semibold" data-testid="service-addon">
+                {s.addon.text}{" "}
+                <Link href={`${ROUTES[locale][SERVICE_ROUTE[s.id]]}#${s.addon.anchor}`} className="link whitespace-nowrap" data-track="cta_click" data-track-label={`home_service_${s.id}_addon`}>
+                  {s.addon.link}
+                </Link>
+              </p>
+            )}
             <div className="mt-auto pt-8">
               <div className="border-t border-line pt-5" data-testid="service-price">
                 <p className="fine">{s.priceFrom}</p>
