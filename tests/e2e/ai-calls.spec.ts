@@ -238,3 +238,15 @@ for (const [path, link, url] of [
     await expect(page.getByTestId("ordering").getByRole("heading", { level: 2 })).toBeInViewport();
   });
 }
+
+for (const path of ["appels-ia/#commandes", "en/ai-calls/#commandes", "appels-ia/#candidature"] as const) {
+  test(`opening ${path} lands with the section at the top once the page has settled`, async ({ page }) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(800);
+    const id = path.split("#")[1];
+    const top = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(60);
+  });
+}

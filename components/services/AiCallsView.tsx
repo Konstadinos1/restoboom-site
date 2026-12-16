@@ -1,4 +1,5 @@
 import Faq from "@/components/Faq";
+import ScrollToHashOnLoad from "@/components/ScrollToHashOnLoad";
 import PilotForm from "@/components/PilotForm";
 import DemoCall from "@/components/services/DemoCall";
 import OrderTaking from "@/components/services/OrderTaking";
@@ -119,6 +120,7 @@ export default function AiCallsView({ locale }: { locale: Locale }) {
   const faq = AI_CALLS[locale].faq;
   return (
     <>
+      <ScrollToHashOnLoad />
       <Intro locale={locale} />
       <DemoCall locale={locale} />
       <OrderTaking locale={locale} applyAnchor={APPLY_ANCHOR} />
