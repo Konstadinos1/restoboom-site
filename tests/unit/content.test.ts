@@ -60,8 +60,8 @@ describe("Québec QSR offer", () => {
   it("leads with video (owner's brief, Dec 16 2026), then three services in order: Vidéo, Appels IA, Sur mesure", () => {
     expect(HOME.fr.hero.h1).toBe("On filme votre plat vedette. On vérifie ce qui se vend.");
     expect(HOME.en.hero.h1).toBe("We film your signature dish. You see what sells.");
-    expect(HOME.fr.hero.sub).toContain("Après 30 jours");
-    expect(HOME.en.hero.sub).toContain("After 30 days");
+    expect(HOME.fr.hero.sub).toContain("Après 30\u00a0jours");
+    expect(HOME.en.hero.sub).toContain("After 30\u00a0days");
     expect(HOME.fr.services.items[1].h).toBe("Vendredi, 18\u00a0h. Qui répond au téléphone\u00a0?");
     expect(HOME.en.services.items[1].h).toBe("Friday at 6 p.m. Who picks up the phone?");
     expect(HOME.fr.services.items.map((s) => s.tag)).toEqual(["Vidéo", "Appels IA", "Sur mesure"]);

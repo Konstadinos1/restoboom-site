@@ -154,7 +154,7 @@ const aiCallsFr: AiCallsContent = {
   },
   apply: {
     h: "Demander une démo.",
-    p: "Combien d'appels restent sans réponse en plein rush ? Trois questions sur votre resto, plus vos coordonnées. On vous écrit dans les 2 jours ouvrables pour fixer la démo.",
+    p: "Combien d'appels restent sans réponse en plein rush ? Trois questions sur votre resto, plus vos coordonnées. On vous écrit dans les 2 jours ouvrables pour fixer la démo.",
     badge: "Sans engagement.",
   },
 };

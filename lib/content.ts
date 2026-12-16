@@ -64,13 +64,13 @@ const FOUNDER_YEARS = 30;
 
 const fr: HomeContent = {
   meta: {
-    title: "RestoBoom — Vidéos pour restos rapides, bilan à 30 jours",
+    title: "RestoBoom — Vidéos pour restos rapides, bilan à 30 jours",
     description:
       "On filme votre plat vedette, puis on vérifie ce qui se vend. Pour la restauration rapide au Québec : pizzerias, casse-croûtes. Aussi : appels IA et conseil en IA.",
   },
   hero: {
     h1: "On filme votre plat vedette. On vérifie ce qui se vend.",
-    sub: "On tourne chez vous et on dirige les clients vers votre menu. Après 30 jours, on regarde ensemble les commandes qu'on peut relier à la promo et on décide si on la refait.",
+    sub: "On tourne chez vous et on dirige les clients vers votre menu. Après 30 jours, on regarde ensemble les commandes qu'on peut relier à la promo et on décide si on la refait.",
     ctaPrimary: "Parlons de votre resto",
     ctaSecondary: "Voir les trois services",
     proof: ["Pizzerias, casse-croûtes, restos rapides", `${FOUNDER_YEARS} ans sur le plancher d'un resto rapide`, "Français québécois d'abord"],
@@ -80,16 +80,16 @@ const fr: HomeContent = {
       greeting: "Bonjour ! Quel plat on met en vedette ce mois-ci ?",
       ask: "Notre pizza du jeudi. Mais la promo, est-ce qu'elle vaut la peine ?",
       order: {
-        title: "Votre campagne de 30 jours",
+        title: "Votre campagne de 30 jours",
         lines: [
           { item: "Plat vedette", detail: "La pizza du jeudi" },
           { item: "Tournage chez vous", detail: "Trois vidéos sous-titrées" },
-          { item: "Bilan à 30 jours", detail: "On refait la promo ou pas ?" },
+          { item: "Bilan à 30 jours", detail: "On refait la promo ou pas ?" },
         ],
       },
       reply: "Parfait, on y va !",
       caption: "Exemple illustratif. Le bilan se fait avec vos chiffres, sans promesse de ventes.",
-      label: "Exemple d'échange de messages : un proprio prépare une campagne vidéo de 30 jours avec RestoBoom",
+      label: "Exemple d'échange de messages : un proprio prépare une campagne vidéo de 30 jours avec RestoBoom",
     },
   },
   services: {
@@ -101,7 +101,7 @@ const fr: HomeContent = {
         anchor: "plateforme",
         tag: "Vidéo",
         h: "Savoir quelle promo refaire.",
-        p: "Un plat, un quart, un lien de commande. On filme chez vous, vous approuvez chaque vidéo, et après 30 jours on sépare les vues, les clics et les commandes qu'on peut relier à la promo.",
+        p: "Un plat, un quart, un lien de commande. On filme chez vous, vous approuvez chaque vidéo, et après 30 jours on sépare les vues, les clics et les commandes qu'on peut relier à la promo.",
         priceFrom: "À partir de",
         price: formatCad(PRICE_CAD.essentiel, "fr"),
         priceUnit: "par mois, taxes en sus",
@@ -164,7 +164,7 @@ const fr: HomeContent = {
       },
       {
         q: "Comment savez-vous si la promo a marché ?",
-        a: "Après 30 jours, on compare avec quatre semaines semblables. Le bilan sépare les vues, les clics et les commandes confirmées qu'on peut relier au lien ou au code de la promo. Quand les données ne permettent pas de conclure, on l'écrit.",
+        a: "Après 30 jours, on compare avec quatre semaines semblables. Le bilan sépare les vues, les clics et les commandes confirmées qu'on peut relier au lien ou au code de la promo. Quand les données ne permettent pas de conclure, on l'écrit.",
       },
       { q: "Dois-je prendre les trois services ?", a: "Non. Chaque service se prend seul, avec sa propre entente. Vous pouvez en ajouter un autre plus tard." },
       {
@@ -184,7 +184,7 @@ const fr: HomeContent = {
   },
   closer: {
     h: "Quel plat voulez-vous mettre en vedette ?",
-    p: "Pour le premier échange, préparez le nom du plat, la période à cibler et votre lien de commande. Sans engagement. On vous écrit sous 2 jours ouvrables.",
+    p: "Pour le premier échange, préparez le nom du plat, la période à cibler et votre lien de commande. Sans engagement. On vous écrit sous 2 jours ouvrables.",
     cta: "Parlons de votre resto",
   },
 };
@@ -197,7 +197,7 @@ const en: HomeContent = {
   },
   hero: {
     h1: "We film your signature dish. You see what sells.",
-    sub: "We shoot at your restaurant and point customers to your menu. After 30 days, we review the orders we can trace to the offer and decide together whether to run it again.",
+    sub: "We shoot at your restaurant and point customers to your menu. After 30 days, we review the orders we can trace to the offer and decide together whether to run it again.",
     ctaPrimary: "Let's talk about your restaurant",
     ctaSecondary: "See the three services",
     proof: ["Pizzerias, casse-croûtes, fast food", `${FOUNDER_YEARS} years on a fast-food floor`, "Québec French first"],
@@ -228,7 +228,7 @@ const en: HomeContent = {
         anchor: "plateforme",
         tag: "Video",
         h: "Know which promo to run again.",
-        p: "One dish, one shift, one ordering link. We film at your restaurant, you approve every video, and after 30 days we separate views, clicks and the orders we can trace to the offer.",
+        p: "One dish, one shift, one ordering link. We film at your restaurant, you approve every video, and after 30 days we separate views, clicks and the orders we can trace to the offer.",
         priceFrom: "From",
         price: formatCad(PRICE_CAD.essentiel, "en"),
         priceUnit: "per month, plus tax",
@@ -291,7 +291,7 @@ const en: HomeContent = {
       },
       {
         q: "How do you know whether the promo worked?",
-        a: "After 30 days, we compare with four similar weeks. The report separates views, clicks and confirmed orders we can trace to the offer's link or code. When the data can't settle it, we say so.",
+        a: "After 30 days, we compare with four similar weeks. The report separates views, clicks and confirmed orders we can trace to the offer's link or code. When the data can't settle it, we say so.",
       },
       { q: "Do I have to take all three services?", a: "No. Each service stands on its own, with its own agreement. You can add another one later." },
       {

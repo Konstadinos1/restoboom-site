@@ -33,7 +33,7 @@ const ogHtml = (t) => `<!doctype html><html><head><style>${FONT_CSS}
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#fff;color:#1f1411;font-family:I;position:relative;overflow:hidden}
 .logo{position:absolute;left:72px;top:56px;font:800 40px/1 B;letter-spacing:-.02em}
 .c{position:absolute;left:72px;top:140px;width:690px}
-h1{font:800 76px/.98 B;letter-spacing:-.035em}
+h1{font:800 64px/.98 B;letter-spacing:-.035em}
 p{margin-top:26px;font-size:28px;color:#4d3e3a}
 .band{position:absolute;left:0;right:0;bottom:0;height:92px;background:#d3261a;color:#fff;font-size:26px;font-weight:600;display:flex;align-items:center;padding:0 72px}
 .phone{position:absolute;right:84px;top:58px;width:300px;height:520px;border-radius:40px;background:#1f1411;padding:12px;transform:rotate(3deg)}

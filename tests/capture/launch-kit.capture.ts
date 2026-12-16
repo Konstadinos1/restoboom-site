@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { chromium, type Page, type TestInfo } from "@playwright/test";
-import { expect, setConsent, test } from "../e2e/fixtures";
+import { expect, scrollThrough, setConsent, test } from "../e2e/fixtures";
 
 /**
  * Evidence for the video-first launch preview (owner's brief, Dec 16 2026): every changed screen in French and English,
@@ -181,6 +181,7 @@ test("@launch-kit edge states: reduced motion, no JavaScript", async ({ browser 
 const CHANGED = ["./", "en/", "tarifs/", "en/pricing/", "appels-ia/", "en/ai-calls/", "sur-mesure/", "en/custom/"];
 
 test("@launch-kit layout metrics: no sideways scroll, layout shift per page", async ({ page }, info) => {
+  test.setTimeout(180_000);
   const rows: { path: string; overflowPx: number; cls: number; h1: string; title: string; description: string }[] = [];
   for (const path of CHANGED) {
     await page.addInitScript(() => {
@@ -192,8 +193,8 @@ test("@launch-kit layout metrics: no sideways scroll, layout shift per page", as
       }).observe({ type: "layout-shift", buffered: true });
     });
     await page.goto(path);
-    await slowScroll(page);
-    await page.waitForTimeout(600);
+    await scrollThrough(page);
+    await page.waitForTimeout(400);
     rows.push(
       await page.evaluate((p) => ({
         path: p,
