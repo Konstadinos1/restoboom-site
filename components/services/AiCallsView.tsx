@@ -42,7 +42,7 @@ function Intro({ locale }: { locale: Locale }) {
 function Audience({ locale }: { locale: Locale }) {
   const t = AI_CALLS[locale].audience;
   return (
-    <section className="wrap pb-16 md:pb-20" aria-labelledby="ai-calls-audience-h2">
+    <section className="wrap py-16 md:py-20" aria-labelledby="ai-calls-audience-h2">
       <h2 id="ai-calls-audience-h2" className="display-lg">{t.h}</h2>
       <div className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-3">
         {t.items.map((card) => (
