@@ -95,7 +95,7 @@ const fr: DemoCallContent = {
   callNote: `Démo de RestoBoom : la Pizzéria Boom n'existe pas et aucune vraie commande n'est prise. L'appel dure ${DEMO_CALL_MAX_MINUTES}\u00a0minutes au plus.`,
   numberSoon: "Le numéro de démo arrive bientôt. En attendant, essayez l'appel démo.",
   listen: {
-    h: "Un exemple d'appel",
+    h: "L'appel, pas à pas",
     caption: "Exemple d'appel avec la Pizzéria Boom, une pizzeria inventée pour la démo.",
     soon: "L'enregistrement audio arrive bientôt. En attendant, voyez l'appel ici.",
     transcript: "Lire l'échange",
@@ -140,7 +140,7 @@ const en: DemoCallContent = {
   callNote: `A RestoBoom demo: Pizzéria Boom doesn't exist and no real order is taken. Calls last ${DEMO_CALL_MAX_MINUTES} minutes at most.`,
   numberSoon: "The demo number is coming soon. In the meantime, try the demo call.",
   listen: {
-    h: "A sample call",
+    h: "The call, step by step",
     caption: "Sample call with Pizzéria Boom, a pizzeria made up for the demo.",
     soon: "The audio recording is coming soon. In the meantime, watch the call here.",
     transcript: "Read the exchange",
