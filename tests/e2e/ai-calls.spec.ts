@@ -155,10 +155,10 @@ for (const [path, h2, soon, firstLine] of [
   });
 }
 
-test("the demo section sits right under the price, before « Pour qui ? »", async ({ page }) => {
+test("the demo section sits right under the price, then the order-taking option, before « Pour qui ? »", async ({ page }) => {
   await page.goto("appels-ia/");
   const order = await page.locator("main section").evaluateAll((els) => els.map((el) => el.getAttribute("aria-labelledby")));
-  expect(order.slice(0, 3)).toEqual(["ai-calls-h1", "ai-calls-demo-h2", "ai-calls-audience-h2"]);
+  expect(order.slice(0, 4)).toEqual(["ai-calls-h1", "ai-calls-demo-h2", "ai-calls-ordering-h2", "ai-calls-audience-h2"]);
 });
 
 test("mock call: plays line by line with a running timer, nothing shown before Play", async ({ page }) => {
