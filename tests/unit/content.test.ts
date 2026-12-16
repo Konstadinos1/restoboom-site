@@ -85,8 +85,8 @@ describe("Québec QSR offer", () => {
   it("proves with the founder's years and a labelled demo, never with clients or testimonials", () => {
     expect(HOME.fr.proof.years).toBe("30 ans");
     expect(HOME.en.proof.years).toBe("30 years");
-    expect(HOME.fr.proof.honest).toContain("Pas de faux témoignages");
-    expect(HOME.en.proof.honest).toContain("No made-up testimonials");
+    expect(HOME.fr.proof.honest).toBe("Pour voir comment ça marche, regardez l'appel de démo.");
+    expect(HOME.en.proof.honest).toBe("To see how it works, watch the demo call.");
     expect(HOME.fr.proof.demo.p).toContain("inventée pour la démo");
     expect(JSON.stringify(HOME)).not.toMatch(/nos clients|our clients|témoignage client|customer testimonial/i);
   });

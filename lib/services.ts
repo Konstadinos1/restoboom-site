@@ -167,11 +167,11 @@ const aiCallsFr: AiCallsContent = {
   ordering: {
     eyebrow: "Option · prise de commandes IA · sur soumission",
     h: "La commande prise au téléphone, envoyée à votre caisse.",
-    p: "Avec l'option Prise de commandes, l'assistant prend la commande au complet, la relit au client, puis l'envoie dans votre caisse. Si votre caisse ne peut pas la recevoir, elle arrive sur une tablette ou une imprimante en cuisine. Avant de vous donner un prix, on fait un essai avec votre caisse et votre menu.",
+    p: "Avec l'option Prise de commandes, l'assistant prend la commande au complet, la relit au client, puis l'envoie là où l'essai a fonctionné chez vous : votre caisse, ou une tablette ou une imprimante en cuisine. On teste votre menu et votre caisse avant de vous faire une soumission.",
     steps: [
       { h: "Le client commande.", p: "L'assistant prend les plats, les formats et les extras, puis demande si c'est pour emporter ou pour livrer." },
       { h: "Il relit la commande.", p: "Le client confirme chaque item avant que la commande parte. Au moindre doute, l'appel passe à votre équipe." },
-      { h: "La commande arrive chez vous.", p: "Dans votre caisse, ou sur une tablette ou une imprimante en cuisine. Votre équipe la prépare comme les autres." },
+      { h: "La commande arrive chez vous.", p: "À l'endroit validé pendant l'essai. Votre équipe la prépare comme les autres." },
     ],
     rules: {
       h: "Ce qui ne change pas",
@@ -183,7 +183,7 @@ const aiCallsFr: AiCallsContent = {
       ],
     },
     ticket: {
-      label: "Exemple",
+      label: "Simulation",
       title: "Commande au téléphone",
       meta: "Pizzéria Boom · pour emporter · 18 h 30",
       lines: [
@@ -192,7 +192,7 @@ const aiCallsFr: AiCallsContent = {
         { qty: "2", item: "Liqueurs" },
       ],
       confirmed: "Relue au client et confirmée",
-      sentTo: "Envoyée à",
+      sentTo: "Envoyée, selon l'essai, à",
       destinations: ["votre caisse", "une tablette en cuisine", "une imprimante en cuisine"],
       or: "ou",
     },
@@ -277,11 +277,11 @@ const aiCallsEn: AiCallsContent = {
   ordering: {
     eyebrow: "Option · AI order-taking · quoted",
     h: "The order taken over the phone, sent to your POS.",
-    p: "With the order-taking option, the assistant takes the whole order, reads it back to the customer, then sends it to your POS. If your POS can't receive it, it lands on a tablet or a printer in the kitchen. Before we give you a price, we run a test with your POS and your menu.",
+    p: "With the order-taking option, the assistant takes the whole order, reads it back to the customer, then sends it wherever the test worked for you: your POS, or a tablet or a printer in the kitchen. We test your menu and your POS before we give you a quote.",
     steps: [
       { h: "The customer orders.", p: "The assistant takes the items, sizes and extras, then asks whether it's for pickup or delivery." },
       { h: "It reads the order back.", p: "The customer confirms every item before the order goes out. At the slightest doubt, the call goes to your staff." },
-      { h: "The order reaches you.", p: "In your POS, or on a tablet or a printer in the kitchen. Your team makes it like any other." },
+      { h: "The order reaches you.", p: "Wherever the test confirmed it works. Your team makes it like any other." },
     ],
     rules: {
       h: "What doesn't change",
@@ -293,7 +293,7 @@ const aiCallsEn: AiCallsContent = {
       ],
     },
     ticket: {
-      label: "Example",
+      label: "Simulation",
       title: "Phone order",
       meta: "Pizzéria Boom · pickup · 6:30 PM",
       lines: [
@@ -302,7 +302,7 @@ const aiCallsEn: AiCallsContent = {
         { qty: "2", item: "Soft drinks" },
       ],
       confirmed: "Read back to the customer and confirmed",
-      sentTo: "Sent to",
+      sentTo: "Sent, depending on the test, to",
       destinations: ["your POS", "a kitchen tablet", "a kitchen printer"],
       or: "or",
     },

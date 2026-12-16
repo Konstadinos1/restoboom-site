@@ -3,6 +3,7 @@ import ScrollToHashOnLoad from "@/components/ScrollToHashOnLoad";
 import PilotForm from "@/components/PilotForm";
 import DemoCall from "@/components/services/DemoCall";
 import OrderTaking from "@/components/services/OrderTaking";
+import ProposalNote from "@/components/ProposalNote";
 import { CheckIcon } from "@/components/home/shared";
 import type { Locale } from "@/lib/i18n";
 import { AI_CALLS } from "@/lib/services";
@@ -35,6 +36,7 @@ function Intro({ locale }: { locale: Locale }) {
         <p className="mt-2 font-semibold">{t.price.monthlyUnit}</p>
         <p className="mt-1 font-semibold text-ketchup">{t.price.setup}</p>
         <p className="fine mt-3 max-w-[34em]">{t.price.note}</p>
+        <ProposalNote locale={locale} id="aiCallsMinutes" className="mt-5" />
       </div>
     </section>
   );

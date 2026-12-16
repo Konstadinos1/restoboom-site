@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CheckIcon, ROUTES } from "@/components/home/shared";
 import type { Locale } from "@/lib/i18n";
 import { CUSTOM } from "@/lib/services";
+import ProposalNote from "@/components/ProposalNote";
 
 /** The fictional Monday report from the owner's PDF: why eight more pizzas can still leave less money before campaign costs. */
 function MondayReport({ locale }: { locale: Locale }) {
@@ -78,6 +79,7 @@ export default function CustomView({ locale }: { locale: Locale }) {
           ))}
         </ol>
         <p className="mt-8 max-w-[40em] rounded-2xl border-l-[6px] border-ketchup bg-surface px-5 py-4 font-semibold" data-testid="custom-note">{t.note}</p>
+        <ProposalNote locale={locale} id="customFee" className="mt-5 max-w-[40em]" />
       </section>
       <MondayReport locale={locale} />
       <section className="bg-ketchup text-white" aria-labelledby="custom-closer-h2">

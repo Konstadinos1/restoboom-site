@@ -139,8 +139,8 @@ test.describe("when the lead backend fails", () => {
 });
 
 for (const [path, h2, soon, firstLine] of [
-  ["appels-ia/", "Appelez la démo.", "Le numéro de démo arrive bientôt.", /assistant démo de RestoBoom, la pizzeria est inventée/],
-  ["en/ai-calls/", "Call the demo.", "The demo number is coming soon.", /RestoBoom's demo assistant, and the pizzeria is made up/],
+  ["appels-ia/", "Voir un exemple d'appel.", "Le numéro de démo arrive bientôt.", /assistant démo de RestoBoom, la pizzeria est inventée/],
+  ["en/ai-calls/", "See a sample call.", "The demo number is coming soon.", /RestoBoom's demo assistant, and the pizzeria is made up/],
 ] as const) {
   test(`${path}: with no demo number set, the demo section says the number is coming and shows the sample exchange`, async ({ page }) => {
     await page.goto(path);
@@ -211,7 +211,7 @@ for (const [path, h2, price, destinations, cta] of [
     await expect(section.getByTestId("ordering-price")).not.toContainText(/\d/);
     await expect(section.getByTestId("ordering-destinations").getByRole("listitem")).toHaveCount(3);
     for (const d of destinations) await expect(section.getByTestId("ordering-destinations")).toContainText(d);
-    await expect(section.getByTestId("ordering-ticket")).toContainText(/Exemple|Example/);
+    await expect(section.getByTestId("ordering-ticket")).toContainText("Simulation");
     await expect(page.locator("main")).not.toContainText(POS_BRAND);
     await expect(page.locator("main")).not.toContainText(FORBIDDEN_CLAIM);
     await section.getByRole("link", { name: cta }).click();

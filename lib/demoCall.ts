@@ -73,6 +73,8 @@ export function formatCallTime(ms: number): string {
 export type DemoCallContent = {
   h: string;
   p: string;
+  /** Heading and lead when no demo number is set: there is no call to place yet, only the sample. */
+  noNumber: { h: string; p: string };
   call: (display: string) => string;
   callNote: string;
   numberSoon: string;
@@ -84,6 +86,10 @@ export type DemoCallContent = {
 
 const fr: DemoCallContent = {
   h: "Appelez la démo.",
+  noNumber: {
+    h: "Voir un exemple d'appel.",
+    p: "Un appel scénarisé avec la Pizzéria Boom, une pizzeria inventée pour la démo. Regardez comment l'assistant répond, puis posez vos propres questions.",
+  },
   p: "Appelez la Pizzéria Boom, une pizzeria inventée pour la démo, et posez vos questions comme un client : les heures, la livraison, le menu. L'assistant répond en français ou en anglais.",
   call: (display) => `Appeler le ${display}`,
   callNote: `Démo de RestoBoom : la Pizzéria Boom n'existe pas et aucune vraie commande n'est prise. L'appel dure ${DEMO_CALL_MAX_MINUTES}\u00a0minutes au plus.`,
@@ -125,6 +131,10 @@ const fr: DemoCallContent = {
 
 const en: DemoCallContent = {
   h: "Call the demo.",
+  noNumber: {
+    h: "See a sample call.",
+    p: "A scripted call with Pizzéria Boom, a pizzeria made up for the demo. Watch how the assistant answers, then ask your own questions.",
+  },
   p: "Call Pizzéria Boom, a pizzeria made up for the demo, and ask what a customer would ask: the hours, delivery, the menu. The assistant answers in French or English.",
   call: (display) => `Call ${display}`,
   callNote: `A RestoBoom demo: Pizzéria Boom doesn't exist and no real order is taken. Calls last ${DEMO_CALL_MAX_MINUTES} minutes at most.`,

@@ -151,7 +151,7 @@ test("the proof band plays the Appels IA demo call and links to the full demo", 
   await page.goto("./");
   const demo = page.getByTestId("home-demo");
   await demo.scrollIntoViewIfNeeded();
-  await expect(page.getByText("Pas de faux témoignages ici. Regardez plutôt un appel.")).toBeVisible();
+  await expect(page.getByText("Pour voir comment ça marche, regardez l'appel de démo.")).toBeVisible();
   await demo.getByTestId("mock-call-play").click();
   await expect(demo.getByTestId("mock-call")).toHaveAttribute("data-phase", "playing");
   await expect(demo.getByTestId("mock-call-lines").locator("li").first()).toContainText("Pizzéria Boom");

@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/en/diagnostic/",
   title: "Let's talk about your restaurant",
   description:
-    "A first call about your restaurant, your content goals, the shoot and which package fits. No commitment.",
+    "A first conversation about your restaurant and the service you're after: video, AI calls or a task to hand to AI. No commitment.",
 });
 
 export default function EnDiagnosticPage() {
@@ -18,8 +18,8 @@ export default function EnDiagnosticPage() {
           Let&apos;s talk about your restaurant.
         </h1>
         <p className="lede mt-7">
-          Tell us who you are. We&apos;ll call you back about what you want to show, your goals, the shoot and
-          which package fits: one time or monthly.
+          Tell us who you are. We&apos;ll call you back about the service you&apos;re after: a video of your
+          signature dish, a phone assistant, or a task that takes up your time every week.
         </p>
         <p className="mt-6 inline-block rounded-2xl bg-ketchup px-4 py-3 font-semibold text-white">
           No commitment. We write back within 2 business days.

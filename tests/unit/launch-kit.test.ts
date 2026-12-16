@@ -77,3 +77,28 @@ describe("FR and EN stay in step", () => {
     expect(CUSTOM.en.example.rows.length).toBe(CUSTOM.fr.example.rows.length);
   });
 });
+
+describe("second-opinion changes (Dec 16 2026)", () => {
+  it("keeps proposed terms out of production builds", async () => {
+    const { SHOW_PROPOSALS, PROPOSALS } = await import("../../lib/proposals");
+    expect(SHOW_PROPOSALS).toBe(false);
+    for (const locale of ["fr", "en"] as const) {
+      for (const p of Object.values(PROPOSALS[locale])) expect(p.label).toMatch(locale === "fr" ? /Proposition à approuver/ : /Proposal for approval/);
+    }
+    expect(PROPOSALS.fr.aiCallsMinutes.text).toContain("0,49 $");
+    expect(PROPOSALS.fr.customFee.text).toContain("1 495 $");
+  });
+
+  it("calls the demo section a sample call until a number exists, and labels the order ticket a simulation", async () => {
+    const { DEMO_CALL } = await import("../../lib/demoCall");
+    expect(DEMO_CALL.fr.noNumber.h).toBe("Voir un exemple d'appel.");
+    expect(DEMO_CALL.en.noNumber.h).toBe("See a sample call.");
+    expect(AI_CALLS.fr.ordering.ticket.label).toBe("Simulation");
+    expect(AI_CALLS.en.ordering.ticket.label).toBe("Simulation");
+    expect(AI_CALLS.fr.ordering.steps[2].p).not.toMatch(/caisse/);
+  });
+
+  it("asks the Sur mesure question on the home card", () => {
+    expect(HOME.fr.services.items.find((s) => s.id === "custom")?.h).toBe("Quelle tâche vous prend du temps chaque semaine\u00a0?");
+  });
+});

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Faq, { type FaqItem } from "@/components/Faq";
 import PricingTable from "@/components/PricingTable";
+import ProposalNote from "@/components/ProposalNote";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
@@ -30,6 +31,7 @@ export default function EnPricingPage() {
         <p className="lede mt-7 max-w-[34em]">
           We choose one menu item with you, film it in your restaurant and show customers how to order. At the review, we look at what sold and decide what to try next.
         </p>
+        <ProposalNote locale="en" id="videoReview" className="mt-8 max-w-[40em]" />
         <div className="mt-14">
           <PricingTable locale="en" variant="full" headingLevel="h2" />
         </div>
