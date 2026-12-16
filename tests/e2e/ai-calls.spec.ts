@@ -155,10 +155,10 @@ for (const [path, h2, soon, firstLine] of [
   });
 }
 
-test("the demo section sits right under the price, before « Pour qui ? »", async ({ page }) => {
+test("the demo section sits right under the price, then the order-taking option, before « Pour qui ? »", async ({ page }) => {
   await page.goto("appels-ia/");
   const order = await page.locator("main section").evaluateAll((els) => els.map((el) => el.getAttribute("aria-labelledby")));
-  expect(order.slice(0, 3)).toEqual(["ai-calls-h1", "ai-calls-demo-h2", "ai-calls-audience-h2"]);
+  expect(order.slice(0, 4)).toEqual(["ai-calls-h1", "ai-calls-demo-h2", "ai-calls-ordering-h2", "ai-calls-audience-h2"]);
 });
 
 test("mock call: plays line by line with a running timer, nothing shown before Play", async ({ page }) => {
@@ -190,5 +190,63 @@ for (const [path, play, ask, answer] of [
     await expect(lines.nth(7)).toHaveAttribute("data-who", "caller");
     await expect(lines.last()).toContainText(answer);
     await expect(call).not.toContainText(FORBIDDEN_CLAIM);
+  });
+}
+
+/** POS brands stay off the page until one is confirmed to work with the order-taking option. */
+const POS_BRAND = /\b(?:Square|Clover|Lightspeed|Toast|Maitre'?D|Veloce|Moneris|Shopify|TouchBistro|Revel)\b/i;
+
+for (const [path, h2, price, destinations, cta] of [
+  ["appels-ia/", "La commande prise au téléphone, envoyée à votre caisse.", "Sur soumission", ["votre caisse", "une tablette en cuisine", "une imprimante en cuisine"], "Demander une soumission"],
+  ["en/ai-calls/", "The order taken over the phone, sent to your POS.", "Quoted", ["your POS", "a kitchen tablet", "a kitchen printer"], "Get a quote"],
+] as const) {
+  test(`${path} sells order-taking as a quoted option that sends the order to the POS or the kitchen`, async ({ page }) => {
+    await page.goto(path);
+    const section = page.getByTestId("ordering");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(h2);
+    await expect(section.getByTestId("ordering-price")).toContainText(price);
+    await expect(section.getByTestId("ordering-price")).not.toContainText(/\d/);
+    await expect(section.getByTestId("ordering-destinations").getByRole("listitem")).toHaveCount(3);
+    for (const d of destinations) await expect(section.getByTestId("ordering-destinations")).toContainText(d);
+    await expect(section.getByTestId("ordering-ticket")).toContainText(/Exemple|Example/);
+    await expect(page.locator("main")).not.toContainText(POS_BRAND);
+    await expect(page.locator("main")).not.toContainText(FORBIDDEN_CLAIM);
+    await section.getByRole("link", { name: cta }).click();
+    await expect(page).toHaveURL(/#candidature$/);
+    await expect(page.getByTestId("pilot-form")).toBeInViewport();
+  });
+}
+
+test("order-taking keeps allergies with staff and never takes a card number", async ({ page }) => {
+  await page.goto("appels-ia/");
+  const section = page.getByTestId("ordering");
+  await expect(section).toContainText("Une question d'allergie va toujours à votre équipe.");
+  await expect(section).toContainText("Il ne prend aucun numéro de carte");
+  await expect(page.locator("main")).toContainText("Sans l'option Prise de commandes, il n'entre aucune commande dans votre caisse.");
+});
+
+for (const [path, link, url] of [
+  ["./", "Voir l'option", /\/appels-ia\/#commandes$/],
+  ["en/", "See the option", /\/en\/ai-calls\/#commandes$/],
+] as const) {
+  test(`${path} home: the AI calls block names the order-taking option and links to it`, async ({ page }) => {
+    await page.goto(path);
+    const addon = page.locator("[data-service=aiCalls]").getByTestId("service-addon");
+    await expect(addon).toContainText(/Sur soumission|Quoted/);
+    await addon.getByRole("link", { name: link }).click();
+    await expect(page).toHaveURL(url);
+    await expect(page.getByTestId("ordering").getByRole("heading", { level: 2 })).toBeInViewport();
+  });
+}
+
+for (const path of ["appels-ia/#commandes", "en/ai-calls/#commandes", "appels-ia/#candidature"] as const) {
+  test(`opening ${path} lands with the section at the top once the page has settled`, async ({ page }) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(800);
+    const id = path.split("#")[1];
+    const top = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(60);
   });
 }

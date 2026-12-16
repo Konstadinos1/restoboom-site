@@ -116,7 +116,7 @@ const fr: DemoCallContent = {
     asks: [
       { q: "Vous êtes ouverts quand?", a: "Du dimanche au mercredi, de 11\u00a0h à 22\u00a0h. Du jeudi au samedi, de 11\u00a0h à 23\u00a0h." },
       { q: "C'est combien, une grande toute garnie?", a: "Une grande toute garnie, c'est 24,99\u00a0$ avant taxes." },
-      { q: "J'aimerais commander.", a: "Dans la démo, je ne prends pas de vraie commande. Dans votre resto, je passerais l'appel à votre équipe pour la commande." },
+      { q: "J'aimerais commander.", a: "Dans la démo, je ne prends pas de vraie commande. Avec l'option Prise de commandes, je prendrais votre commande, je vous la relirais, puis je l'enverrais à la caisse du resto ou en cuisine." },
       { q: "Je veux parler à quelqu'un.", a: "Pas de problème. Dans votre resto, je vous passerais quelqu'un de l'équipe maintenant." },
       { q: "Can you speak English?", a: "Of course! I answer in English or French, whichever you speak. How can I help?" },
     ],
@@ -157,7 +157,7 @@ const en: DemoCallContent = {
     asks: [
       { q: "When are you open?", a: "Sunday to Wednesday, 11 a.m. to 10 p.m. Thursday to Saturday, 11 a.m. to 11 p.m." },
       { q: "How much is a large all-dressed?", a: "A large all-dressed is $24.99 before tax." },
-      { q: "I'd like to order.", a: "In the demo, I don't take real orders. In your restaurant, I'd hand the call to your staff for the order." },
+      { q: "I'd like to order.", a: "In the demo, I don't take real orders. With the order-taking option, I'd take your order, read it back to you, then send it to the restaurant's POS or the kitchen." },
       { q: "I want to talk to someone.", a: "No problem. In your restaurant, I'd get someone from the team for you right now." },
       { q: "Vous parlez français?", a: "Oui, bien sûr! Je réponds en français ou en anglais, selon votre langue. Comment je peux vous aider?" },
     ],
