@@ -1,17 +1,41 @@
 name: Production site health
 
-# Weekly check of the LIVE site: Lighthouse budgets + every page answers 200.
+# Weekly check of the LIVE site: every page answers 200, then Lighthouse budgets.
 # A failure here emails the repo owner (standard Actions notification).
+#
+# Neither job runs `npm ci`. Runs #2-#4 went red at `npm ci` (lockfile out of sync) without ever
+# contacting restoboom.com, so a repo dependency problem read as "production is down".
+# - uptime: curl only, no checkout. If it is red, the live site is the problem.
+# - lighthouse: the two lighthouserc files plus a pinned Lighthouse CI (same 0.16 line as package.json).
 on:
   schedule:
-    - cron: "17 11 * * 1" # Mondays 07:17 America/Toronto (EDT)
+    - cron: "17 11 * * 1" # Mondays 11:17 UTC (06:17 Toronto in winter, 07:17 in summer)
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  live:
+  uptime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every sitemap URL returns 200
+        run: |
+          set -euo pipefail
+          get() { curl -sS --max-time 20 --retry 2 --retry-all-errors "$@"; }
+          urls=$(get -f https://restoboom.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//')
+          n=0
+          for u in $urls; do
+            code=$(get -o /dev/null -w '%{http_code}' "$u")
+            echo "$code $u"
+            [ "$code" = "200" ]
+            n=$((n + 1))
+          done
+          echo "$n of $n sitemap URLs answered 200"
+
+  lighthouse:
+    needs: uptime
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -19,18 +43,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Every sitemap URL returns 200
-        run: |
-          set -euo pipefail
-          urls=$(curl -fsSL https://restoboom.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//')
-          for u in $urls; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$u")
-            echo "$code $u"
-            [ "$code" = "200" ]
-          done
-      - run: npx lhci autorun --config=lighthouserc.live.cjs
+      - run: npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.live.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
