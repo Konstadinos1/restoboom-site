@@ -4,8 +4,8 @@
  * Dec 11 2026 brief: no prices typed in the chat (the owner chose, Dec 11, to point to the Forfaits page), never say
  * Messenger or any other channel is live, no promises of integrations, ROI, availability or dates. Dec 14 2026: the
  * owner sells « Appels IA » as a service with its price on its own page; the assistant points there for the price and
- * the demo request, never claims clients already use it, never promises orders or direct POS order entry, and sends
- * allergy questions to staff. « Sur mesure » (custom software) is quote-only, with a paid discovery first.
+ * the demo request, never claims clients already use it, never promises orders, and sends allergy questions to staff.
+ * Dec 16 2026: order-taking into the POS (or a kitchen tablet or printer) is a quoted option on Appels IA; no POS brand named. « Sur mesure » (custom software) is quote-only, with a paid discovery first.
  */
 import type { Locale } from "../i18n";
 
@@ -66,8 +66,8 @@ export const SERVICE_ANSWERS: Record<"svc-growth" | "svc-ai" | "svc-software", B
     en: "Restaurant growth (offered): we define your audience, your signature items and the goal, film at your shop at the time that least disrupts service, then edit captioned vertical clips, Québec French first. Nothing goes out without your OK. Prices are on the Packages page.",
   },
   "svc-ai": {
-    fr: "Appels IA : un assistant répond aux appels de votre resto en français et en anglais, et passe l'appel à votre équipe au besoin. Il n'entre aucune commande dans votre caisse. Le prix est sur la page Appels IA, où vous pouvez demander une démo.",
-    en: "AI calls: an assistant answers your restaurant's calls in French and English and hands the call to your staff when needed. It doesn't enter any order into your POS. The price is on the AI calls page, where you can book a demo.",
+    fr: "Appels IA : un assistant répond aux appels de votre resto en français et en anglais, et passe l'appel à votre équipe au besoin. Avec l'option Prise de commandes, sur soumission, il prend la commande, la relit au client et l'envoie dans votre caisse ou en cuisine. Le prix est sur la page Appels IA, où vous pouvez demander une démo.",
+    en: "AI calls: an assistant answers your restaurant's calls in French and English and hands the call to your staff when needed. With the order-taking option, quoted, it takes the order, reads it back to the customer and sends it to your POS or the kitchen. The price is on the AI calls page, where you can book a demo.",
   },
   "svc-software": {
     fr: "Sur mesure (sur soumission) : conseil en IA et implantation d'agents IA et de modèles de langage (LLM) pour votre resto. On commence par une découverte payée, puis une soumission écrite avant toute implantation. On ne promet aucun résultat ni aucune intégration d'avance.",
@@ -192,7 +192,7 @@ export const INTENTS: readonly Intent[] = [
   },
   {
     id: "ai-calls",
-    keywords: ["appels ia", "appel ia", "ai calls", "ai call", "voix", "vocal", "vocale", "voice", "repondeur", "standard telephonique", "phone bot", "phone ai", "call overflow", "repondre au telephone", "repondre aux appels", "answer the phone", "answer calls", "answering calls", "demo appels", "demo ia", "ai phone", "ia telephone", "appels telephoniques ia"],
+    keywords: ["appels ia", "appel ia", "ai calls", "ai call", "voix", "vocal", "vocale", "voice", "repondeur", "standard telephonique", "phone bot", "phone ai", "call overflow", "repondre au telephone", "repondre aux appels", "answer the phone", "answer calls", "answering calls", "demo appels", "demo ia", "ai phone", "ia telephone", "appels telephoniques ia", "prise de commande", "prise de commandes", "prendre les commandes", "prendre des commandes", "prend les commandes", "commande au telephone", "commandes au telephone", "take orders", "taking orders", "take phone orders", "order taking", "phone orders", "phone order"],
     answer: SERVICE_ANSWERS["svc-ai"],
     pageLink: "aiCalls",
   },
