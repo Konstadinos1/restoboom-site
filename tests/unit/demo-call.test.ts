@@ -100,5 +100,7 @@ describe("mock call timing", () => {
     expect(DEMO_CALL.en.mock.asks).toHaveLength(5);
     expect(DEMO_CALL.fr.mock.asks.find((a) => a.q.startsWith("J'aimerais commander"))?.a).toContain("pas de vraie commande");
     expect(DEMO_CALL.en.mock.asks.find((a) => a.q.startsWith("I'd like to order"))?.a).toContain("don't take real orders");
+    expect(DEMO_CALL.fr.mock.asks.find((a) => a.q.startsWith("J'aimerais commander"))?.a).toContain("option Prise de commandes");
+    expect(DEMO_CALL.en.mock.asks.find((a) => a.q.startsWith("I'd like to order"))?.a).toContain("order-taking option");
   });
 });

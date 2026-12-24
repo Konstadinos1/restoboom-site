@@ -76,8 +76,8 @@ export default function DemoCall({ locale, config = demoCallConfig() }: { locale
   return (
     <section id={DEMO_ANCHOR} className="wrap grid scroll-mt-6 gap-x-16 gap-y-10 pb-16 md:pb-20 lg:grid-cols-2" aria-labelledby="ai-calls-demo-h2">
       <div className="min-w-0">
-        <h2 id="ai-calls-demo-h2" className="display-lg">{t.h}</h2>
-        <p className="lede mt-7">{t.p}</p>
+        <h2 id="ai-calls-demo-h2" className="display-lg">{config.phone ? t.h : t.noNumber.h}</h2>
+        <p className="lede mt-7">{config.phone ? t.p : t.noNumber.p}</p>
         <div className="mt-8">
           <CallBox locale={locale} config={config} />
         </div>

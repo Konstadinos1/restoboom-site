@@ -21,12 +21,12 @@ test("phones reach Appels IA from the menu", async ({ page }, info) => {
   await page.getByRole("button", { name: "Menu" }).click();
   await page.locator("#mobile-nav").getByRole("link", { name: "AI calls" }).click();
   await expect(page).toHaveURL(/\/en\/ai-calls\/$/);
-  await expect(page.locator("h1")).toHaveText("Answer the phone, even in the middle of the rush.");
+  await expect(page.locator("h1")).toHaveText("Friday at 6 p.m. Who picks up the phone?");
 });
 
 test("the home page offers Appels IA as one of three services, at the same price", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator("h1")).toHaveText("Plus de commandes. Zéro casse-tête.");
+  await expect(page.locator("h1")).toHaveText("On filme votre plat vedette. On vérifie ce qui se vend.");
   const block = page.locator("[data-service=aiCalls]");
   await expect(block.getByTestId("service-price")).toContainText(/297\s\$/);
   await expect(block.getByTestId("service-price")).toContainText("par mois, par adresse");
@@ -54,11 +54,14 @@ test("allergy questions go to staff, in the page copy", async ({ page }) => {
   await expect(page.locator("main")).toContainText("An allergy question always goes to your staff");
 });
 
-test("Sur mesure is quote only, with a paid discovery first and no build price", async ({ page }) => {
+test("Sur mesure starts with a paid assessment of one task, quoted, with no assessment or build price", async ({ page }) => {
   await page.goto("sur-mesure/");
-  await expect(page.getByTestId("custom-note")).toContainText("chaque projet est sur soumission");
-  await expect(page.locator("main")).toContainText("Une découverte payée d'abord.");
-  await expect(page.locator("main")).not.toContainText(/\$|1[\s ,]?500/);
+  await expect(page.locator("h1")).toHaveText("Quelle tâche vous prend du temps chaque semaine\u00a0?");
+  await expect(page.getByTestId("custom-note")).toContainText("Diagnostic sur soumission. Implantation chiffrée séparément.");
+  // The only dollar figures on the page are the labelled, fictional pizza numbers of the Monday report.
+  const outsideExample = await page.locator("main > section:not([data-testid=monday-example])").allInnerTexts();
+  expect(outsideExample.join(" ")).not.toMatch(/\$|1[\s ,]?500/);
+  await expect(page.getByTestId("monday-example")).toContainText("Exemple fictif");
   await page.getByRole("link", { name: "Parlons-en" }).last().click();
   await expect(page).toHaveURL(/\/diagnostic\/$/);
 });
@@ -136,8 +139,8 @@ test.describe("when the lead backend fails", () => {
 });
 
 for (const [path, h2, soon, firstLine] of [
-  ["appels-ia/", "Appelez la démo.", "Le numéro de démo arrive bientôt.", /assistant démo de RestoBoom, la pizzeria est inventée/],
-  ["en/ai-calls/", "Call the demo.", "The demo number is coming soon.", /RestoBoom's demo assistant, and the pizzeria is made up/],
+  ["appels-ia/", "Voir un exemple d'appel.", "Le numéro de démo arrive bientôt.", /assistant démo de RestoBoom, la pizzeria est inventée/],
+  ["en/ai-calls/", "See a sample call.", "The demo number is coming soon.", /RestoBoom's demo assistant, and the pizzeria is made up/],
 ] as const) {
   test(`${path}: with no demo number set, the demo section says the number is coming and shows the sample exchange`, async ({ page }) => {
     await page.goto(path);
@@ -155,10 +158,10 @@ for (const [path, h2, soon, firstLine] of [
   });
 }
 
-test("the demo section sits right under the price, before « Pour qui ? »", async ({ page }) => {
+test("the demo section sits right under the price, then the order-taking option, before « Pour qui ? »", async ({ page }) => {
   await page.goto("appels-ia/");
   const order = await page.locator("main section").evaluateAll((els) => els.map((el) => el.getAttribute("aria-labelledby")));
-  expect(order.slice(0, 3)).toEqual(["ai-calls-h1", "ai-calls-demo-h2", "ai-calls-audience-h2"]);
+  expect(order.slice(0, 4)).toEqual(["ai-calls-h1", "ai-calls-demo-h2", "ai-calls-ordering-h2", "ai-calls-audience-h2"]);
 });
 
 test("mock call: plays line by line with a running timer, nothing shown before Play", async ({ page }) => {
@@ -190,5 +193,63 @@ for (const [path, play, ask, answer] of [
     await expect(lines.nth(7)).toHaveAttribute("data-who", "caller");
     await expect(lines.last()).toContainText(answer);
     await expect(call).not.toContainText(FORBIDDEN_CLAIM);
+  });
+}
+
+/** POS brands stay off the page until one is confirmed to work with the order-taking option. */
+const POS_BRAND = /\b(?:Square|Clover|Lightspeed|Toast|Maitre'?D|Veloce|Moneris|Shopify|TouchBistro|Revel)\b/i;
+
+for (const [path, h2, price, destinations, cta] of [
+  ["appels-ia/", "La commande prise au téléphone, envoyée à votre caisse.", "Sur soumission", ["votre caisse", "une tablette en cuisine", "une imprimante en cuisine"], "Demander une soumission"],
+  ["en/ai-calls/", "The order taken over the phone, sent to your POS.", "Quoted", ["your POS", "a kitchen tablet", "a kitchen printer"], "Get a quote"],
+] as const) {
+  test(`${path} sells order-taking as a quoted option that sends the order to the POS or the kitchen`, async ({ page }) => {
+    await page.goto(path);
+    const section = page.getByTestId("ordering");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(h2);
+    await expect(section.getByTestId("ordering-price")).toContainText(price);
+    await expect(section.getByTestId("ordering-price")).not.toContainText(/\d/);
+    await expect(section.getByTestId("ordering-destinations").getByRole("listitem")).toHaveCount(3);
+    for (const d of destinations) await expect(section.getByTestId("ordering-destinations")).toContainText(d);
+    await expect(section.getByTestId("ordering-ticket")).toContainText("Simulation");
+    await expect(page.locator("main")).not.toContainText(POS_BRAND);
+    await expect(page.locator("main")).not.toContainText(FORBIDDEN_CLAIM);
+    await section.getByRole("link", { name: cta }).click();
+    await expect(page).toHaveURL(/#candidature$/);
+    await expect(page.getByTestId("pilot-form")).toBeInViewport();
+  });
+}
+
+test("order-taking keeps allergies with staff and never takes a card number", async ({ page }) => {
+  await page.goto("appels-ia/");
+  const section = page.getByTestId("ordering");
+  await expect(section).toContainText("Une question d'allergie va toujours à votre équipe.");
+  await expect(section).toContainText("Il ne prend aucun numéro de carte");
+  await expect(page.locator("main")).toContainText("Sans l'option Prise de commandes, il n'entre aucune commande dans votre caisse.");
+});
+
+for (const [path, link, url] of [
+  ["./", "Voir l'option", /\/appels-ia\/#commandes$/],
+  ["en/", "See the option", /\/en\/ai-calls\/#commandes$/],
+] as const) {
+  test(`${path} home: the AI calls block names the order-taking option and links to it`, async ({ page }) => {
+    await page.goto(path);
+    const addon = page.locator("[data-service=aiCalls]").getByTestId("service-addon");
+    await expect(addon).toContainText(/Sur soumission|Quoted/);
+    await addon.getByRole("link", { name: link }).click();
+    await expect(page).toHaveURL(url);
+    await expect(page.getByTestId("ordering").getByRole("heading", { level: 2 })).toBeInViewport();
+  });
+}
+
+for (const path of ["appels-ia/#commandes", "en/ai-calls/#commandes", "appels-ia/#candidature"] as const) {
+  test(`opening ${path} lands with the section at the top once the page has settled`, async ({ page }) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(800);
+    const id = path.split("#")[1];
+    const top = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(60);
   });
 }

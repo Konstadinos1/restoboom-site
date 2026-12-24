@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/diagnostic/",
   title: "Parlons de votre resto",
   description:
-    "Un premier appel pour parler de votre resto, de vos objectifs de contenu, du tournage et du forfait qui vous convient. Sans engagement.",
+    "Un premier échange sur votre resto et le service qui vous intéresse : vidéo, appels IA ou une tâche à confier à l'IA. Sans engagement.",
 });
 
 export default function DiagnosticPage() {
@@ -18,8 +18,8 @@ export default function DiagnosticPage() {
           Parlons de votre resto.
         </h1>
         <p className="lede mt-7">
-          Dites-nous qui vous êtes. On vous rappelle pour parler de ce que vous voulez montrer, de vos
-          objectifs, du tournage et du forfait qui vous convient : une fois ou chaque mois.
+          Dites-nous qui vous êtes. On vous rappelle pour parler du service qui vous intéresse : une vidéo de
+          votre plat vedette, un assistant au téléphone, ou une tâche qui vous prend du temps chaque semaine.
         </p>
         <p className="mt-6 inline-block rounded-2xl bg-ketchup px-4 py-3 font-semibold text-white">
           Sans engagement. On vous écrit sous 2 jours ouvrables.

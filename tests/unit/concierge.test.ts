@@ -99,6 +99,8 @@ describe("intents: the three service lines and the guard rails", () => {
     ["What's the price of your AI?", "ai-calls-price"],
     ["C'est quoi vos Appels IA ?", "ai-calls"],
     ["Pouvez-vous répondre au téléphone pour moi ?", "ai-calls"],
+    ["Pouvez-vous prendre les commandes au téléphone et les envoyer dans ma caisse ?", "ai-calls"],
+    ["Can the AI take phone orders and send them to my POS?", "ai-calls"],
     ["Faites-vous du sur mesure ?", "software"],
     ["Pouvez-vous implanter des agents IA ?", "software"],
     ["Do you do AI consulting?", "software"],
@@ -139,7 +141,7 @@ describe("intents: the three service lines and the guard rails", () => {
     expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/Le prix est sur la page Appels IA/);
     expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/démo/);
     expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/The price is on the AI calls page/);
-    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/doesn't enter any order into your POS/);
+    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/order-taking option, quoted after a test with your POS, it takes the order, reads it back/);
   });
 
   it("sends an Appels IA price question to the Appels IA page, with no amount in the chat", () => {
@@ -161,9 +163,9 @@ describe("intents: the three service lines and the guard rails", () => {
     for (const s of Object.values(SERVICE_ANSWERS["svc-ai"])) expect(s.toLowerCase(), s).not.toMatch(/prend (?:vos|les) commandes|takes (?:your )?orders|plus de commandes|more orders|\broi\b|rendement/);
   });
 
-  it("describes Sur mesure as quote only, with a paid discovery first", () => {
+  it("describes Sur mesure as quote only, with a paid assessment of one task first", () => {
     expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/sur soumission/);
-    expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/découverte payée/);
+    expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/diagnostic payé/);
     expect(SERVICE_ANSWERS["svc-software"].en).toMatch(/quote only/);
     expect(SERVICE_ANSWERS["svc-software"].en).toMatch(/AI consulting and implementation of AI agents/);
     expect(SERVICE_ANSWERS["svc-software"].fr).toMatch(/conseil en IA/);

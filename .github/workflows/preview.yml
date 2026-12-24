@@ -33,10 +33,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Appels IA demo: previews show the call box with a made-up 555 number and a short tone in place of the
-      # sample call, so the layout can be reviewed before a phone provider is chosen. Production sets neither.
-      - name: Placeholder sample call for the Appels IA demo
-        run: mkdir -p public/audio && cp tests/fixtures/demo-call-placeholder.mp3 public/audio/demo-call-placeholder.mp3
       - name: Preview build (own base path, noindex)
         run: npm run build
         env:
@@ -44,8 +40,9 @@ jobs:
           NEXT_PUBLIC_NOINDEX: "1"
           # The website concierge (Phase 1) is reviewed in PR previews only; production builds leave it off.
           NEXT_PUBLIC_CONCIERGE: "on"
-          NEXT_PUBLIC_AI_CALLS_DEMO_PHONE: "+15145550100"
-          NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_FR: /audio/demo-call-placeholder.mp3
+          # Terms proposed for the owner's decision show in previews only, in boxes marked as proposals (lib/proposals.ts).
+          # The Appels IA demo number and audio stay unset, as in production, until a real number exists.
+          NEXT_PUBLIC_SHOW_PROPOSALS: "on"
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

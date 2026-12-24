@@ -73,6 +73,8 @@ export function formatCallTime(ms: number): string {
 export type DemoCallContent = {
   h: string;
   p: string;
+  /** Heading and lead when no demo number is set: there is no call to place yet, only the sample. */
+  noNumber: { h: string; p: string };
   call: (display: string) => string;
   callNote: string;
   numberSoon: string;
@@ -84,12 +86,16 @@ export type DemoCallContent = {
 
 const fr: DemoCallContent = {
   h: "Appelez la démo.",
+  noNumber: {
+    h: "Voir un exemple d'appel.",
+    p: "Un appel scénarisé avec la Pizzéria Boom, une pizzeria inventée pour la démo. Regardez comment l'assistant répond, puis posez vos propres questions.",
+  },
   p: "Appelez la Pizzéria Boom, une pizzeria inventée pour la démo, et posez vos questions comme un client : les heures, la livraison, le menu. L'assistant répond en français ou en anglais.",
   call: (display) => `Appeler le ${display}`,
   callNote: `Démo de RestoBoom : la Pizzéria Boom n'existe pas et aucune vraie commande n'est prise. L'appel dure ${DEMO_CALL_MAX_MINUTES}\u00a0minutes au plus.`,
   numberSoon: "Le numéro de démo arrive bientôt. En attendant, essayez l'appel démo.",
   listen: {
-    h: "Un exemple d'appel",
+    h: "L'appel, pas à pas",
     caption: "Exemple d'appel avec la Pizzéria Boom, une pizzeria inventée pour la démo.",
     soon: "L'enregistrement audio arrive bientôt. En attendant, voyez l'appel ici.",
     transcript: "Lire l'échange",
@@ -116,7 +122,7 @@ const fr: DemoCallContent = {
     asks: [
       { q: "Vous êtes ouverts quand?", a: "Du dimanche au mercredi, de 11\u00a0h à 22\u00a0h. Du jeudi au samedi, de 11\u00a0h à 23\u00a0h." },
       { q: "C'est combien, une grande toute garnie?", a: "Une grande toute garnie, c'est 24,99\u00a0$ avant taxes." },
-      { q: "J'aimerais commander.", a: "Dans la démo, je ne prends pas de vraie commande. Dans votre resto, je passerais l'appel à votre équipe pour la commande." },
+      { q: "J'aimerais commander.", a: "Dans la démo, je ne prends pas de vraie commande. Avec l'option Prise de commandes, je prendrais votre commande, je vous la relirais, puis je l'enverrais à la caisse du resto ou en cuisine." },
       { q: "Je veux parler à quelqu'un.", a: "Pas de problème. Dans votre resto, je vous passerais quelqu'un de l'équipe maintenant." },
       { q: "Can you speak English?", a: "Of course! I answer in English or French, whichever you speak. How can I help?" },
     ],
@@ -125,12 +131,16 @@ const fr: DemoCallContent = {
 
 const en: DemoCallContent = {
   h: "Call the demo.",
+  noNumber: {
+    h: "See a sample call.",
+    p: "A scripted call with Pizzéria Boom, a pizzeria made up for the demo. Watch how the assistant answers, then ask your own questions.",
+  },
   p: "Call Pizzéria Boom, a pizzeria made up for the demo, and ask what a customer would ask: the hours, delivery, the menu. The assistant answers in French or English.",
   call: (display) => `Call ${display}`,
   callNote: `A RestoBoom demo: Pizzéria Boom doesn't exist and no real order is taken. Calls last ${DEMO_CALL_MAX_MINUTES} minutes at most.`,
   numberSoon: "The demo number is coming soon. In the meantime, try the demo call.",
   listen: {
-    h: "A sample call",
+    h: "The call, step by step",
     caption: "Sample call with Pizzéria Boom, a pizzeria made up for the demo.",
     soon: "The audio recording is coming soon. In the meantime, watch the call here.",
     transcript: "Read the exchange",
@@ -157,7 +167,7 @@ const en: DemoCallContent = {
     asks: [
       { q: "When are you open?", a: "Sunday to Wednesday, 11 a.m. to 10 p.m. Thursday to Saturday, 11 a.m. to 11 p.m." },
       { q: "How much is a large all-dressed?", a: "A large all-dressed is $24.99 before tax." },
-      { q: "I'd like to order.", a: "In the demo, I don't take real orders. In your restaurant, I'd hand the call to your staff for the order." },
+      { q: "I'd like to order.", a: "In the demo, I don't take real orders. With the order-taking option, I'd take your order, read it back to you, then send it to the restaurant's POS or the kitchen." },
       { q: "I want to talk to someone.", a: "No problem. In your restaurant, I'd get someone from the team for you right now." },
       { q: "Vous parlez français?", a: "Oui, bien sûr! Je réponds en français ou en anglais, selon votre langue. Comment je peux vous aider?" },
     ],
