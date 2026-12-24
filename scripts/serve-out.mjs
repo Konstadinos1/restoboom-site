@@ -13,7 +13,7 @@ const BASE = "/restoboom-site";
 const PORT = Number(process.argv[2] || process.env.PORT || 4173);
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
-  ".png": "image/png", ".woff2": "font/woff2", ".json": "application/json", ".webmanifest": "application/manifest+json",
+  ".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4", ".woff2": "font/woff2", ".json": "application/json", ".webmanifest": "application/manifest+json",
   ".xml": "application/xml", ".txt": "text/plain; charset=utf-8",
 };
 
