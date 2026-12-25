@@ -11,14 +11,43 @@ vars, so the section says the number is coming and shows the written sample call
 | Env var (build time) | Value | With no valid value |
 |---|---|---|
 | `NEXT_PUBLIC_AI_CALLS_DEMO_PHONE` | North American number, e.g. `+15145550100` | « Le numéro de démo arrive bientôt » box, no `tel:` link |
+| `NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT` | LiveKit Cloud agent id, e.g. `CA_9PP9wSPGPDLB` (public, not a key) | No « Parler à l'assistant IA » button |
 | `NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_FR` | `/audio/….mp3` in `public/`, or an `https://` URL | « L'enregistrement arrive bientôt », transcript open |
 | `NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_EN` | same, English call | same, in English |
 
-Logic and copy: `lib/demoCall.ts`. Section: `components/services/DemoCall.tsx`. PR previews set a made-up 555 number and a
+Logic and copy: `lib/demoCall.ts`. Section: `components/services/DemoCall.tsx`. PR previews set the LiveKit test assistant and a
 3-second tone (`tests/fixtures/demo-call-placeholder.mp3`) in place of the FR recording; EN stays empty so both states show.
 
 The written exchange is always on the page: it is the text version of the recording (WCAG 1.2.1), and it must match the
 recording once there is one.
+
+## Talking to the assistant in the browser (LiveKit, Dec 25 2026)
+
+The visitor presses « Parler à l'assistant IA » and talks through the browser: no phone number and no Twilio. The page
+loads LiveKit's hosted widget (`https://cloud.livekit.io/embed-popup.js`) **on that click only**. LiveKit keeps the keys;
+the page carries the public agent id. Code: `lib/voiceDemo.ts`, `components/services/VoiceDemo.tsx`.
+
+| What happens | What the visitor sees |
+|---|---|
+| Widget shows | « La démo est prête. Appuyez sur la bulle… » |
+| Script blocked or offline, site not allowed in LiveKit, or nothing after 15 s | « La démo vocale n'est pas disponible en ce moment. » and the written demo call |
+| No microphone API, or a header blocks the microphone | Same message, and LiveKit is not contacted |
+
+A used-up plan should be refused when the call starts, inside LiveKit's own widget (not seen yet), so the page can't show its own
+message.
+
+Before it can work anywhere, each step on the owner's yes:
+
+1. In LiveKit, deploy the agent, turn on its embed widget and allow the site's origin (`https://konstadinos1.github.io`
+   for previews; `https://restoboom.com` and `https://www.restoboom.com` for the live site).
+2. **`vercel.json` blocks the microphone on every page** (`Permissions-Policy: microphone=()`), so the button says the demo is
+   unavailable on restoboom.com. Change it to `microphone=(self)` and update `tests/unit/vercel-headers.test.ts`. GitHub Pages
+   previews send no such header.
+3. In Vercel (Production), set `NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT`, then redeploy.
+4. Lawyer: the note under the button (voice sent to a U.S. service) and the privacy page.
+
+LiveKit's free plan has a small monthly credit and stops when it is used up. There is no per-visitor limit, so anyone on an
+allowed site can use it.
 
 ## Provider comparison (checked Dec 14 2026, USD, list prices)
 

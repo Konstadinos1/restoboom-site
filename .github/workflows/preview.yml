@@ -33,8 +33,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Appels IA demo: previews show the call box with a made-up 555 number and a short tone in place of the
-      # sample call, so the layout can be reviewed before a phone provider is chosen. Production sets neither.
+      # Appels IA demo: previews offer the LiveKit test assistant and a short tone in place of the sample call.
+      # The agent id is public (LiveKit's own embed snippet shows it), not a key. Production sets neither.
       - name: Placeholder sample call for the Appels IA demo
         run: mkdir -p public/audio && cp tests/fixtures/demo-call-placeholder.mp3 public/audio/demo-call-placeholder.mp3
       - name: Preview build (own base path, noindex)
@@ -44,7 +44,7 @@ jobs:
           NEXT_PUBLIC_NOINDEX: "1"
           # The website concierge (Phase 1) is reviewed in PR previews only; production builds leave it off.
           NEXT_PUBLIC_CONCIERGE: "on"
-          NEXT_PUBLIC_AI_CALLS_DEMO_PHONE: "+15145550100"
+          NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT: "CA_9PP9wSPGPDLB"
           NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_FR: /audio/demo-call-placeholder.mp3
       - uses: peaceiris/actions-gh-pages@v4
         with:

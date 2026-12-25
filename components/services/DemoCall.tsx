@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n";
 import { DEMO_CALL, demoCallConfig, type DemoCallConfig } from "@/lib/demoCall";
 import { assetPath } from "@/lib/site";
 import MockCall from "@/components/services/MockCall";
+import VoiceDemo from "@/components/services/VoiceDemo";
 
 export const DEMO_ANCHOR = "demo";
 
@@ -70,16 +71,21 @@ function SampleCall({ locale, audio }: { locale: Locale; audio: string | null })
   );
 }
 
-/** « Appelez la démo » on the Appels IA page: the demo number (or a "coming soon" note) and the sample call. */
+/**
+ * The demo section of the Appels IA page: the assistant to talk to in the browser and/or the demo number (a "coming
+ * soon" note when the build has neither), and the sample call.
+ */
 export default function DemoCall({ locale, config = demoCallConfig() }: { locale: Locale; config?: DemoCallConfig }) {
   const t = DEMO_CALL[locale];
+  const intro = config.agent ? t.talk : t;
   return (
     <section id={DEMO_ANCHOR} className="wrap grid scroll-mt-6 gap-x-16 gap-y-10 pb-16 md:pb-20 lg:grid-cols-2" aria-labelledby="ai-calls-demo-h2">
       <div className="min-w-0">
-        <h2 id="ai-calls-demo-h2" className="display-lg">{t.h}</h2>
-        <p className="lede mt-7">{t.p}</p>
-        <div className="mt-8">
-          <CallBox locale={locale} config={config} />
+        <h2 id="ai-calls-demo-h2" className="display-lg">{intro.h}</h2>
+        <p className="lede mt-7">{intro.p}</p>
+        <div className="mt-8 space-y-6">
+          {config.agent && <VoiceDemo locale={locale} agentId={config.agent} />}
+          {(config.phone || !config.agent) && <CallBox locale={locale} config={config} />}
         </div>
       </div>
       <SampleCall locale={locale} audio={config.audio[locale]} />

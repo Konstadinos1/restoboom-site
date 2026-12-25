@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEMO_CALL, DEMO_CALL_MAX_MINUTES, demoCallConfig, formatCallTime, mockCallDelays, parseDemoAudio, parseDemoPhone } from "@/lib/demoCall";
+import { DEMO_CALL, DEMO_CALL_MAX_MINUTES, demoCallConfig, formatCallTime, mockCallDelays, parseDemoAgent, parseDemoAudio, parseDemoPhone } from "@/lib/demoCall";
 
 describe("parseDemoPhone", () => {
   it("reads a Montréal number written in E.164 and shows it the Québec way", () => {
@@ -33,9 +33,22 @@ describe("parseDemoAudio", () => {
   });
 });
 
+describe("parseDemoAgent", () => {
+  it("keeps a LiveKit agent id", () => {
+    expect(parseDemoAgent(" CA_9PP9wSPGPDLB ")).toBe("CA_9PP9wSPGPDLB");
+    expect(demoCallConfig({ NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT: "CA_9PP9wSPGPDLB" }).agent).toBe("CA_9PP9wSPGPDLB");
+  });
+
+  it("gives null for anything else, a key or markup above all, so nothing private or broken lands in the page", () => {
+    for (const raw of [undefined, "", "CA_", "APIabc123", "lk_live_secret", 'CA_abc123" onload="x', "https://cloud.livekit.io/CA_abc123"]) {
+      expect(parseDemoAgent(raw)).toBeNull();
+    }
+  });
+});
+
 describe("demoCallConfig", () => {
-  it("has no number and no recording when the build sets nothing (production today)", () => {
-    expect(demoCallConfig({})).toEqual({ phone: null, audio: { fr: null, en: null } });
+  it("has no number, no assistant and no recording when the build sets nothing (production today)", () => {
+    expect(demoCallConfig({})).toEqual({ phone: null, agent: null, audio: { fr: null, en: null } });
   });
 
   it("reads each locale's recording on its own", () => {
@@ -65,6 +78,15 @@ describe("demo copy", () => {
     expect(DEMO_CALL.fr.callNote).toContain("aucune vraie commande");
     expect(DEMO_CALL.en.callNote).toContain("no real order is taken");
     expect(DEMO_CALL.fr.call("(514) 555-0100")).toBe("Appeler le (514) 555-0100");
+  });
+
+  it("says before the visitor talks that it's an AI, a demo, made up, no real order, and that the voice goes through LiveKit", () => {
+    for (const phrase of ["Démo de RestoBoom", "assistant IA", "n'existe pas", "aucune vraie commande", "LiveKit", "renseignement personnel"]) {
+      expect(DEMO_CALL.fr.talk.note.replace(/\u00a0/g, " ")).toContain(phrase);
+    }
+    for (const phrase of ["RestoBoom demo", "AI assistant", "doesn't exist", "no real order", "LiveKit", "personal information"]) {
+      expect(DEMO_CALL.en.talk.note).toContain(phrase);
+    }
   });
 
   it("uses none of the wording the owner ruled out", () => {
