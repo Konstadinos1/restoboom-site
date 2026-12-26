@@ -80,11 +80,11 @@ describe("demo copy", () => {
     expect(DEMO_CALL.fr.call("(514) 555-0100")).toBe("Appeler le (514) 555-0100");
   });
 
-  it("says before the visitor talks that it's an AI, a demo, made up, no real order, and that the voice goes through LiveKit", () => {
-    for (const phrase of ["Démo de RestoBoom", "assistant IA", "n'existe pas", "aucune vraie commande", "LiveKit", "renseignement personnel"]) {
+  it("says before the visitor talks that it's an AI, a demo, made up, no real order, and that LiveKit records the conversation", () => {
+    for (const phrase of ["Démo de RestoBoom", "assistant IA", "n'existe pas", "aucune vraie commande", "enregistrée par LiveKit", "renseignement personnel"]) {
       expect(DEMO_CALL.fr.talk.note.replace(/\u00a0/g, " ")).toContain(phrase);
     }
-    for (const phrase of ["RestoBoom demo", "AI assistant", "doesn't exist", "no real order", "LiveKit", "personal information"]) {
+    for (const phrase of ["RestoBoom demo", "AI assistant", "doesn't exist", "no real order", "recorded by LiveKit", "personal information"]) {
       expect(DEMO_CALL.en.talk.note).toContain(phrase);
     }
   });

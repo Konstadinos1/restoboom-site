@@ -44,7 +44,9 @@ Before it can work anywhere, each step on the owner's yes:
    unavailable on restoboom.com. Change it to `microphone=(self)` and update `tests/unit/vercel-headers.test.ts`. GitHub Pages
    previews send no such header.
 3. In Vercel (Production), set `NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT`, then redeploy.
-4. Lawyer: the note under the button (voice sent to a U.S. service) and the privacy page.
+4. Decide on recording: LiveKit keeps each call's audio and transcript in the U.S. by default (project settings, Observability).
+   The note under the button says so. If it is turned off, change the note.
+5. Lawyer: the note under the button (voice sent to and recorded by a U.S. service) and the privacy page.
 
 LiveKit's free plan has a small monthly credit and stops when it is used up. There is no per-visitor limit, so anyone on an
 allowed site can use it.
