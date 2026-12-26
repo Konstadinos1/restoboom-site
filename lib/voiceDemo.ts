@@ -23,9 +23,17 @@ export function canUseMicrophone(doc: Document, nav: Navigator): boolean {
   return (doc as PolicyDocument).featurePolicy?.allowsFeature("microphone") ?? true;
 }
 
+function widgetRoot(doc: Document): HTMLElement | null {
+  return doc.getElementById(WRAPPER_ID)?.shadowRoot?.querySelector<HTMLElement>(WIDGET_ROOT) ?? null;
+}
+
 export function isWidgetShown(doc: Document): boolean {
-  const root = doc.getElementById(WRAPPER_ID)?.shadowRoot?.querySelector(WIDGET_ROOT);
-  return (root?.childElementCount ?? 0) > 0;
+  return (widgetRoot(doc)?.childElementCount ?? 0) > 0;
+}
+
+/** globals.css stretches the widget's wrapper over the page and lets clicks through it; the widget itself must still get them. */
+function acceptClicks(doc: Document) {
+  widgetRoot(doc)?.style.setProperty("pointer-events", "auto");
 }
 
 function addWidgetScript(doc: Document, { agentId, listeningText, color }: VoiceWidgetOptions): HTMLScriptElement {
@@ -45,7 +53,10 @@ export function loadVoiceWidget(doc: Document, options: VoiceWidgetOptions): Pro
     const deadline = Date.now() + (options.timeoutMs ?? WIDGET_TIMEOUT_MS);
     const settle = (shown: boolean) => {
       clearInterval(poll);
-      if (shown) doc.documentElement.setAttribute(VOICE_DEMO_ATTR, "on");
+      if (shown) {
+        acceptClicks(doc);
+        doc.documentElement.setAttribute(VOICE_DEMO_ATTR, "on");
+      }
       resolve(shown);
     };
     const poll = setInterval(() => {

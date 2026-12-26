@@ -425,6 +425,18 @@ details[open] .faq-icon {
   display: none;
 }
 
+/*
+ * LiveKit's bubble is fixed to the bottom corner, where it would cover the cookie banner's « Refuser » button on phones.
+ * The transform makes this wrapper the box it is fixed to, and the box ends above the banner.
+ */
+#lk-embed-wrapper {
+  position: fixed;
+  inset: 0 0 var(--consent-offset, 0px);
+  z-index: 50;
+  pointer-events: none;
+  transform: translate(0);
+}
+
 @media (hover: hover) {
   .concierge-launcher:hover {
     background: var(--color-ink-hover);

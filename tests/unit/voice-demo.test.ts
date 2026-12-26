@@ -13,9 +13,11 @@ function fakePage() {
   const scripts: { src: string; attrs: Record<string, string>; fail: () => void }[] = [];
   const html: Record<string, string> = {};
   const state = { wrapper: false, buttons: 0 };
+  const widgetStyle: Record<string, string> = {};
+  const root = () => ({ childElementCount: state.buttons, style: { setProperty: (k: string, v: string) => (widgetStyle[k] = v) } });
   const doc = {
     documentElement: { setAttribute: (k: string, v: string) => (html[k] = v) },
-    getElementById: () => (state.wrapper ? { shadowRoot: { querySelector: () => ({ childElementCount: state.buttons }) } } : null),
+    getElementById: () => (state.wrapper ? { shadowRoot: { querySelector: root } } : null),
     createElement: () => {
       const attrs: Record<string, string> = {};
       const script = { src: "", attrs, fail: () => {}, setAttribute: (k: string, v: string) => (attrs[k] = v), addEventListener: (_: string, fn: () => void) => (script.fail = fn) };
@@ -23,7 +25,7 @@ function fakePage() {
     },
     body: { appendChild: (el: (typeof scripts)[number]) => scripts.push(el) },
   };
-  return { doc: doc as unknown as Document, scripts, html, state };
+  return { doc: doc as unknown as Document, scripts, html, state, widgetStyle };
 }
 
 const navigatorWith = (getUserMedia: unknown) => ({ mediaDevices: { getUserMedia } }) as unknown as Navigator;
@@ -56,6 +58,7 @@ describe("loadVoiceWidget", () => {
     await vi.advanceTimersByTimeAsync(300);
     await expect(loaded).resolves.toBe(true);
     expect(page.html[VOICE_DEMO_ATTR]).toBe("on");
+    expect(page.widgetStyle["pointer-events"]).toBe("auto");
   });
 
   it("resolves false when LiveKit refuses the site: its wrapper is there but stays empty", async () => {
