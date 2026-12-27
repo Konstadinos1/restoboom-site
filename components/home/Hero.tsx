@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n";
 import HeroPhone from "./HeroPhone";
 import { CheckIcon, KeepHyphensTogether, ROUTES, SERVICES_ANCHOR } from "./shared";
 
-/** One outcome up top (more orders), with the three services right below as the ways to get there. */
+/** Video first up top (film the signature dish, check what sells), with the three services right below. */
 export default function Hero({ locale }: { locale: Locale }) {
   const t = HOME[locale].hero;
   return (

@@ -14,6 +14,8 @@ export default defineConfig({
   reporter: [["list"]],
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, video: { mode: "on", size: { width: 1440, height: 900 } } } },
-    { name: "mobile", use: { ...devices["Pixel 7"], video: { mode: "on", size: { width: 412, height: 839 } } } },
+    // The launch-kit captures (tests/capture/launch-kit.capture.ts) run at 1440 px and at a 500 px phone width instead.
+    { name: "mobile", use: { ...devices["Pixel 7"], video: { mode: "on", size: { width: 412, height: 839 } } }, grepInvert: /@launch-kit/ },
+    { name: "w500", use: { ...devices["Pixel 7"], viewport: { width: 500, height: 900 }, video: { mode: "on", size: { width: 500, height: 900 } } }, grep: /@launch-kit/ },
   ],
 });

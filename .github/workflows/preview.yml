@@ -33,10 +33,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Appels IA demo: previews offer the LiveKit test assistant and a short tone in place of the sample call.
-      # The agent id is public (LiveKit's own embed snippet shows it), not a key. Production sets neither.
-      - name: Placeholder sample call for the Appels IA demo
-        run: mkdir -p public/audio && cp tests/fixtures/demo-call-placeholder.mp3 public/audio/demo-call-placeholder.mp3
       - name: Preview build (own base path, noindex)
         run: npm run build
         env:
@@ -44,8 +40,11 @@ jobs:
           NEXT_PUBLIC_NOINDEX: "1"
           # The website concierge (Phase 1) is reviewed in PR previews only; production builds leave it off.
           NEXT_PUBLIC_CONCIERGE: "on"
+          # Terms proposed for the owner's decision show in previews only, in boxes marked as proposals (lib/proposals.ts).
+          # The Appels IA demo number and audio stay unset, as in production, until a real number exists.
+          NEXT_PUBLIC_SHOW_PROPOSALS: "on"
+          # Appels IA voice demo: the LiveKit agent id is public (LiveKit's own embed snippet shows it), not a key.
           NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT: "CA_9PP9wSPGPDLB"
-          NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_FR: /audio/demo-call-placeholder.mp3
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

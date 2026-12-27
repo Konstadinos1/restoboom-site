@@ -77,7 +77,7 @@ function SampleCall({ locale, audio }: { locale: Locale; audio: string | null })
  */
 export default function DemoCall({ locale, config = demoCallConfig() }: { locale: Locale; config?: DemoCallConfig }) {
   const t = DEMO_CALL[locale];
-  const intro = config.agent ? t.talk : t;
+  const intro = config.agent ? t.talk : config.phone ? t : t.noNumber;
   return (
     <section id={DEMO_ANCHOR} className="wrap grid scroll-mt-6 gap-x-16 gap-y-10 pb-16 md:pb-20 lg:grid-cols-2" aria-labelledby="ai-calls-demo-h2">
       <div className="min-w-0">

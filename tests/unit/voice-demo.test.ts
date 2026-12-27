@@ -112,7 +112,7 @@ describe("the demo section", () => {
 
   it("with neither (production today): unchanged, the number is coming soon", () => {
     const html = render({});
-    expect(html).toContain("Appelez la démo.");
+    expect(html).toContain("Voir un exemple d&#x27;appel.");
     expect(html).toContain("demo-number-soon");
     expect(html).not.toContain("voice-demo");
   });
