@@ -200,8 +200,8 @@ for (const [path, play, ask, answer] of [
 const POS_BRAND = /\b(?:Square|Clover|Lightspeed|Toast|Maitre'?D|Veloce|Moneris|Shopify|TouchBistro|Revel)\b/i;
 
 for (const [path, h2, price, destinations, cta] of [
-  ["appels-ia/", "La commande prise au téléphone, envoyée à votre caisse.", "Incluse", ["votre caisse", "une tablette en cuisine", "une imprimante en cuisine"], "Demander une démo"],
-  ["en/ai-calls/", "The order taken over the phone, sent to your POS.", "Included", ["your POS", "a kitchen tablet", "a kitchen printer"], "Book a demo"],
+  ["appels-ia/", "La commande prise au téléphone, envoyée à votre caisse.", "Incluse", ["votre caisse", "une tablette en cuisine", "une imprimante en cuisine"], "Essayer avec ma caisse"],
+  ["en/ai-calls/", "The order taken over the phone, sent to your POS.", "Included", ["your POS", "a kitchen tablet", "a kitchen printer"], "Test it with my POS"],
 ] as const) {
   test(`${path} sells order-taking as included in the plan, sending the order to the POS or the kitchen`, async ({ page }) => {
     await page.goto(path);

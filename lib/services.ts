@@ -201,7 +201,7 @@ const aiCallsFr: AiCallsContent = {
       value: "Incluse",
       note: "Dans le forfait Appels IA à 297 $ par mois, par adresse. Mise en service après un essai réussi avec votre caisse.",
     },
-    cta: "Demander une démo",
+    cta: "Essayer avec ma caisse",
   },
   faq: {
     h: "Les questions sur Appels IA.",
@@ -311,7 +311,7 @@ const aiCallsEn: AiCallsContent = {
       value: "Included",
       note: "In the $297-a-month AI calls plan, per location. It goes live after a successful test with your POS.",
     },
-    cta: "Book a demo",
+    cta: "Test it with my POS",
   },
   faq: {
     h: "AI calls questions.",
