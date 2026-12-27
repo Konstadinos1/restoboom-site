@@ -5,7 +5,7 @@
  * Messenger or any other channel is live, no promises of integrations, ROI, availability or dates. Dec 14 2026: the
  * owner sells « Appels IA » as a service with its price on its own page; the assistant points there for the price and
  * the demo request, never claims clients already use it, never promises orders, and sends allergy questions to staff.
- * Dec 16 2026: order-taking into the POS (or a kitchen tablet or printer) is a separate option on Appels IA, on quote and
+ * Dec 27 2026: order-taking into the POS (or a kitchen tablet or printer) is included in the Appels IA plan (owner), live
  * only after a test with the restaurant's own POS; no live integration or payment is claimed and no POS brand is named.
  * « Sur mesure » (AI consulting) is quote-only, with a paid assessment of one task first.
  */
@@ -68,8 +68,8 @@ export const SERVICE_ANSWERS: Record<"svc-growth" | "svc-ai" | "svc-software", B
     en: "Restaurant growth (offered): we define your audience, your signature items and the goal, film at your shop at the time that least disrupts service, then edit captioned vertical clips, Québec French first. Nothing goes out without your OK. Prices are on the Packages page.",
   },
   "svc-ai": {
-    fr: "Appels IA : un assistant répond aux appels de votre resto en français et en anglais, et passe l'appel à votre équipe au besoin. Avec l'option Prise de commandes, sur soumission après un essai avec votre caisse, il prend la commande, la relit au client et l'envoie dans votre caisse ou en cuisine. Le prix est sur la page Appels IA, où vous pouvez demander une démo.",
-    en: "AI calls: an assistant answers your restaurant's calls in French and English and hands the call to your staff when needed. With the order-taking option, quoted after a test with your POS, it takes the order, reads it back to the customer and sends it to your POS or the kitchen. The price is on the AI calls page, where you can book a demo.",
+    fr: "Appels IA : un assistant répond aux appels de votre resto en français et en anglais, et passe l'appel à votre équipe au besoin. La prise de commandes est incluse : après un essai avec votre caisse, il prend la commande, la relit au client et l'envoie dans votre caisse ou en cuisine. Le prix est sur la page Appels IA, où vous pouvez demander une démo.",
+    en: "AI calls: an assistant answers your restaurant's calls in French and English and hands the call to your staff when needed. Order-taking is included: after a test with your POS, it takes the order, reads it back to the customer and sends it to your POS or the kitchen. The price is on the AI calls page, where you can book a demo.",
   },
   "svc-software": {
     fr: "Sur mesure (sur soumission) : conseil en IA et implantation d'agents IA et de modèles de langage (LLM) pour votre resto. On commence par un diagnostic payé d'une seule tâche, chiffré par écrit. L'implantation se fait sur une soumission séparée. On ne promet aucun résultat ni aucune intégration d'avance.",

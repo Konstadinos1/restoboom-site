@@ -123,7 +123,7 @@ describe("frenchNonBreakingSpaces", () => {
   });
 });
 
-describe("Appels IA order-taking option", () => {
+describe("Appels IA order-taking", () => {
   it("mirrors FR and EN, step for step and line for line", () => {
     const { fr, en } = { fr: AI_CALLS.fr.ordering, en: AI_CALLS.en.ordering };
     expect(Object.keys(en)).toEqual(Object.keys(fr));
@@ -133,10 +133,12 @@ describe("Appels IA order-taking option", () => {
     expect(en.ticket.destinations.length).toBe(fr.ticket.destinations.length);
   });
 
-  it("is quote-based: no number in its price, no brand of POS, no promise", () => {
+  it("is included in the $297 plan: no extra price, no brand of POS, no promise", () => {
     for (const locale of ["fr", "en"] as const) {
       const ordering = AI_CALLS[locale].ordering;
-      expect(`${ordering.price.value} ${ordering.price.note}`).not.toMatch(/\d/);
+      expect(ordering.price.value).toBe(locale === "fr" ? "Incluse" : "Included");
+      expect(ordering.price.note).toMatch(/297/);
+      expect(ordering.price.note.replace(/297/g, "")).not.toMatch(/\d/);
       expect(JSON.stringify(ordering)).not.toMatch(/Square|Clover|Lightspeed|Toast|Maitre|Veloce|Moneris|TouchBistro/i);
       expect(JSON.stringify(ordering)).not.toMatch(BANNED);
       expect(JSON.stringify(ordering)).not.toMatch(STAT);
@@ -148,11 +150,11 @@ describe("Appels IA order-taking option", () => {
     const en = HOME.en.services.items.find((s) => s.id === "aiCalls")?.addon;
     expect(fr?.anchor).toBe("commandes");
     expect(en?.anchor).toBe(fr?.anchor);
-    expect(fr?.text).toContain("Sur soumission");
-    expect(en?.text).toContain("Quoted");
+    expect(fr?.text).toMatch(/^Inclus/);
+    expect(en?.text).toMatch(/^Included/);
   });
 
-  it("keeps French typography in the option copy", () => {
+  it("keeps French typography in the order-taking copy", () => {
     expect(JSON.stringify(AI_CALLS.fr.ordering)).not.toMatch(/ [?!:;»]/);
   });
 });

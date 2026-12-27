@@ -141,7 +141,7 @@ describe("intents: the three service lines and the guard rails", () => {
     expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/Le prix est sur la page Appels IA/);
     expect(SERVICE_ANSWERS["svc-ai"].fr).toMatch(/démo/);
     expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/The price is on the AI calls page/);
-    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/order-taking option, quoted after a test with your POS, it takes the order, reads it back/);
+    expect(SERVICE_ANSWERS["svc-ai"].en).toMatch(/Order-taking is included: after a test with your POS, it takes the order, reads it back/);
   });
 
   it("sends an Appels IA price question to the Appels IA page, with no amount in the chat", () => {

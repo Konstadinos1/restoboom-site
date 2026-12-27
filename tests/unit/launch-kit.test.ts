@@ -37,11 +37,11 @@ describe("Appels IA: answering and transfer only, demo first", () => {
     expect(AI_CALLS.en.price.setup).toBe("No setup fee.");
   });
 
-  it("leaves minutes and overages to the written agreement and keeps ordering and payments out of the base plan", () => {
+  it("leaves minutes and overages to the written agreement, includes order-taking after a POS test, and takes no payment", () => {
     expect(AI_CALLS.fr.price.note).toMatch(/minutes incluses, les dépassements/);
-    expect(AI_CALLS.fr.price.note).toMatch(/prise de commandes est une option à part, sur soumission\. L'assistant ne prend aucun paiement/);
+    expect(AI_CALLS.fr.price.note).toMatch(/prise de commandes est incluse, après un essai réussi avec votre caisse\. L'assistant ne prend aucun paiement/);
     expect(AI_CALLS.en.price.note).toMatch(/Included minutes, overages/);
-    expect(AI_CALLS.en.price.note).toMatch(/Order-taking is a separate option, quoted\. The assistant never takes a payment/);
+    expect(AI_CALLS.en.price.note).toMatch(/Order-taking is included, after a successful test with your POS\. The assistant never takes a payment/);
   });
 
   it("checks answers, both languages and transfers in the demo, including nobody picking up", () => {
@@ -50,7 +50,7 @@ describe("Appels IA: answering and transfer only, demo first", () => {
     expect(AI_CALLS.fr.doesNot.items.join(" ")).toContain("transfert a réussi avant qu'une personne soit au bout du fil");
   });
 
-  it("keeps POS order entry inside the quoted option, after a test, with no integration or payment claim", () => {
+  it("keeps POS order entry in the order-taking section, after a test, with no integration or payment claim", () => {
     const posClaim = /envoie (?:la|les) commandes? (?:à|dans) (?:la|votre) caisse|sends? (?:the )?orders? to (?:the|your) POS/i;
     for (const locale of ["fr", "en"] as const) {
       const { ordering, faq, ...base } = AI_CALLS[locale];
@@ -58,13 +58,13 @@ describe("Appels IA: answering and transfer only, demo first", () => {
       expect(JSON.stringify(base)).not.toMatch(posClaim);
       const all = JSON.stringify(AI_CALLS[locale]);
       expect(all).not.toMatch(/intégr[ée] à votre caisse|integrates with your POS|paiement en ligne|online payment/i);
-      // The option says it is quoted and comes after a test with the restaurant's own POS.
-      expect(ordering.price.value).toBe(locale === "fr" ? "Sur soumission" : "Quoted");
+      // Order-taking is included in the plan and goes live after a test with the restaurant's own POS.
+      expect(ordering.price.value).toBe(locale === "fr" ? "Incluse" : "Included");
       expect(JSON.stringify(ordering)).toMatch(locale === "fr" ? /essai (?:réussi )?avec votre caisse/ : /test with your POS/);
       expect(ordering.rules.items.join(" ")).toMatch(locale === "fr" ? /aucun numéro de carte/ : /never takes a card number/);
-      // Any FAQ answer about the POS ties it to the option and the test.
+      // Any FAQ answer about the POS ties it to the test.
       for (const item of faq.items.filter((i) => posClaim.test(i.a) || /caisse|POS/.test(i.q))) {
-        expect(item.a).toMatch(locale === "fr" ? /option Prise de commandes|essai/ : /order-taking option|test/);
+        expect(item.a).toMatch(locale === "fr" ? /essai/ : /test/);
       }
     }
   });
