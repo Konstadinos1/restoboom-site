@@ -11,7 +11,7 @@ A small « Questions ? » button (bottom right) that opens a French-first chat p
    - **Croissance de resto / Restaurant growth** — offered (strategy, on-site filming, short-form video);
    - **Appels IA / AI calls** — offered; price and demo request on `/appels-ia/` (`/en/ai-calls/`), never typed in
      the chat; no claim that clients already use it, no promise of orders or POS order entry (owner, Dec 13 2026);
-   - **Sur mesure / Custom** — quote only, paid discovery first (`/sur-mesure/`, `/en/custom/`);
+   - **Sur mesure / Custom** — quote only, paid assessment of one task first (`/sur-mesure/`, `/en/custom/`);
 2. guides the visitor to a next step with at most three questions (restaurant type, locations, goal);
 3. hands off to the existing inquiry form (`/diagnostic/`, `/en/diagnostic/`);
 4. offers two clearly labelled **fictional** demos (`lib/concierge/demos.ts`, kept apart from the fact sheet):

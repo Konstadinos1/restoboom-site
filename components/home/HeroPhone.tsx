@@ -42,8 +42,9 @@ function useStartWhenSeen() {
 const step = (n: number) => ({ "--step": n }) as CSSProperties;
 
 /**
- * The hero's illustration: an owner's phone with a short message exchange. The owner asks for more orders,
- * RestoBoom answers with the three services as an order ticket, and the owner says OK. The messages arrive
+ * The hero's illustration: an owner's phone with a short message exchange. RestoBoom asks which dish to feature,
+ * the owner names one and asks whether the promo is worth it, RestoBoom answers with a 30-day campaign as an order
+ * ticket, and the owner says OK. The messages arrive
  * once, in order; with reduced motion they are all there from the start. Plain text, so screen readers and
  * search engines get the same list as everyone else.
  */
