@@ -28,22 +28,23 @@ test("the home page offers Appels IA as one of three services, at the same price
   await page.goto("./");
   await expect(page.locator("h1")).toHaveText("On filme votre plat vedette. On vérifie ce qui se vend.");
   const block = page.locator("[data-service=aiCalls]");
-  await expect(block.getByTestId("service-price")).toContainText(/297\s\$/);
+  await expect(block.getByTestId("service-price")).toContainText(/497\s\$/);
   await expect(block.getByTestId("service-price")).toContainText("par mois, par adresse");
 });
 
 for (const [path, price, unit, setup] of [
-  ["appels-ia/", /^297\s\$$/, "par mois, par adresse", "Aucuns frais de mise en place."],
-  ["en/ai-calls/", /^\$297$/, "a month, per location", "No setup fee."],
+  ["appels-ia/", /^497\s\$$/, "par mois, par adresse", /Mise en place\s:\s495\s\$, une fois/],
+  ["en/ai-calls/", /^\$497$/, "a month, per location", "Setup: $495, one time"],
 ] as const) {
-  test(`${path} shows $297 a month with no setup fee and makes no ruled-out claim`, async ({ page }) => {
+  test(`${path} shows $497 a month with a $495 setup and makes no ruled-out claim`, async ({ page }) => {
     await page.goto(path);
     const box = page.getByTestId("ai-calls-price");
     await expect(box.locator(".display-price")).toHaveText(price);
     await expect(box).toContainText(unit);
     await expect(box).toContainText(setup);
     await expect(page.locator("main")).not.toContainText(FORBIDDEN_CLAIM);
-    await expect(page.locator("main")).not.toContainText(/\b(?:497|950)\b/);
+    await expect(page.locator("main")).not.toContainText(/\b(?:297|950)\b/);
+    await expect(page.locator("main")).not.toContainText(/Aucuns frais de mise en place|No setup fee/);
   });
 }
 
@@ -208,7 +209,7 @@ for (const [path, h2, price, destinations, cta] of [
     const section = page.getByTestId("ordering");
     await expect(section.getByRole("heading", { level: 2 })).toHaveText(h2);
     await expect(section.getByTestId("ordering-price")).toContainText(price);
-    await expect(section.getByTestId("ordering-price")).toContainText("297");
+    await expect(section.getByTestId("ordering-price")).toContainText("497");
     await expect(section.getByTestId("ordering-destinations").getByRole("listitem")).toHaveCount(3);
     for (const d of destinations) await expect(section.getByTestId("ordering-destinations")).toContainText(d);
     await expect(section.getByTestId("ordering-ticket")).toContainText("Simulation");

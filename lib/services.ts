@@ -1,15 +1,16 @@
 /**
  * Copy for the two service lines beside video: « Appels IA » and « Sur mesure » (AI consulting, paid assessment first).
- * FR master / EN mirror. Appels IA is sold at the owner's price (Dec 14 2026: $297 a month per location, no setup fee),
+ * FR master / EN mirror. Appels IA price on the preview (owner, Dec 27 2026): $497 a month per location, minutes and
+ * setup in PRICE_CAD / AI_CALLS_MINUTES; the live site keeps $297 until the owner says publish.
  * limited to answering and transfer, and the page leads with a demo request (owner's brief, Dec 16 2026). Never claim
- * clients already use it or quote results, never promise orders, ROI, availability, dates or included minutes, and send
- * allergy questions to staff. Order-taking into the POS (or a kitchen tablet or printer) is included in the $297 plan
+ * clients already use it or quote results, never promise orders, ROI, availability or dates, and send
+ * allergy questions to staff. Order-taking into the POS (or a kitchen tablet or printer) is included in the plan
  * (owner, Dec 27 2026), live only after a test with the restaurant's own POS: no live integration or payment is claimed
  * and no POS brand is named. Sur mesure starts with a paid assessment of one task, quoted in writing; implementation is
  * quoted separately. The Monday report is a fictional worked example (owner's PDF, Dec 16 2026).
  */
 import type { Locale } from "./i18n";
-import { deepMapStrings, formatCad, frenchNonBreakingSpaces, PRICE_CAD } from "./content";
+import { AI_CALLS_MINUTES, deepMapStrings, formatCad, frenchNonBreakingSpaces, PRICE_CAD } from "./content";
 
 type Card = { t: string; d: string };
 type Step = { h: string; p: string };
@@ -76,7 +77,7 @@ export type CustomContent = {
   closer: { h: string; cta: string };
 };
 
-/** Owner's price for Appels IA, CAD before tax, per location, no setup fee (Dec 14 2026). */
+/** Owner's price for Appels IA, CAD before tax, per location; setup and minutes in PRICE_CAD / AI_CALLS_MINUTES. */
 export const AI_CALLS_MONTHLY_CAD = PRICE_CAD.aiCalls;
 
 /**
@@ -116,7 +117,7 @@ const aiCallsFr: AiCallsContent = {
   meta: {
     title: "Appels IA : qui répond au téléphone en plein rush ?",
     description:
-      "Un assistant répond en français ou en anglais quand l'équipe est au comptoir, et passe l'appel à une personne au besoin. Démo sur demande. 297 $ par mois par adresse.",
+      `Un assistant répond en français ou en anglais quand l'équipe est au comptoir, et passe l'appel à une personne au besoin. Démo sur demande. ${formatCad(AI_CALLS_MONTHLY_CAD, "fr")} par mois par adresse.`,
   },
   eyebrow: "Appels IA · démo sur demande",
   h1: "Vendredi, 18\u00a0h. Qui répond au téléphone ?",
@@ -125,8 +126,8 @@ const aiCallsFr: AiCallsContent = {
   price: {
     monthly: formatCad(AI_CALLS_MONTHLY_CAD, "fr"),
     monthlyUnit: "par mois, par adresse",
-    setup: "Aucuns frais de mise en place.",
-    note: "Taxes en sus. Les minutes incluses, les dépassements, la durée et la résiliation sont écrits dans l'entente avant la mise en service. La prise de commandes est incluse, après un essai réussi avec votre caisse. L'assistant ne prend aucun paiement.",
+    setup: `Mise en place : ${formatCad(PRICE_CAD.aiCallsSetup, "fr")}, une fois, pour les nouveaux clients.`,
+    note: `Taxes en sus. ${AI_CALLS_MINUTES.includedFr} minutes incluses par mois. Ensuite, ${AI_CALLS_MINUTES.extraFr} la minute, jusqu'au budget que vous fixez : une fois le budget atteint, les appels vont à votre équipe. La prise de commandes est incluse, après un essai réussi avec votre caisse. L'assistant ne prend aucun paiement. La durée et la résiliation sont écrites dans l'entente avant la mise en service.`,
   },
   cta: "Demander une démo",
   ctaNote: "Sans engagement. Trois questions sur votre resto.",
@@ -167,7 +168,7 @@ const aiCallsFr: AiCallsContent = {
   ordering: {
     eyebrow: "Prise de commandes IA · incluse dans le forfait",
     h: "La commande prise au téléphone, envoyée à votre caisse.",
-    p: "L'assistant prend la commande au complet, la relit au client, puis l'envoie là où l'essai a fonctionné chez vous : votre caisse, ou une tablette ou une imprimante en cuisine. C'est inclus dans le forfait à 297 $. On teste votre menu et votre caisse avant la mise en service.",
+    p: `L'assistant prend la commande au complet, la relit au client, puis l'envoie là où l'essai a fonctionné chez vous : votre caisse, ou une tablette ou une imprimante en cuisine. C'est inclus dans le forfait à ${formatCad(AI_CALLS_MONTHLY_CAD, "fr")}. On teste votre menu et votre caisse avant la mise en service.`,
     steps: [
       { h: "Le client commande.", p: "L'assistant prend les plats, les formats et les extras, puis demande si c'est pour emporter ou pour livrer." },
       { h: "Il relit la commande.", p: "Le client confirme chaque item avant que la commande parte. Au moindre doute, l'appel passe à votre équipe." },
@@ -199,17 +200,17 @@ const aiCallsFr: AiCallsContent = {
     price: {
       tag: "Prix",
       value: "Incluse",
-      note: "Dans le forfait Appels IA à 297 $ par mois, par adresse. Mise en service après un essai réussi avec votre caisse.",
+      note: `Dans le forfait Appels IA à ${formatCad(AI_CALLS_MONTHLY_CAD, "fr")} par mois, par adresse. Mise en service après un essai réussi avec votre caisse.`,
     },
     cta: "Essayer avec ma caisse",
   },
   faq: {
     h: "Les questions sur Appels IA.",
     items: [
-      { q: "Combien ça coûte ?", a: "297 $ par mois, par adresse, taxes en sus. Aucuns frais de mise en place." },
-      { q: "Combien de minutes sont incluses ?", a: "Les minutes incluses et le prix des dépassements sont écrits dans votre entente avant la mise en service." },
+      { q: "Combien ça coûte ?", a: `${formatCad(AI_CALLS_MONTHLY_CAD, "fr")} par mois, par adresse, taxes en sus, avec ${AI_CALLS_MINUTES.includedFr} minutes incluses. La mise en place coûte ${formatCad(PRICE_CAD.aiCallsSetup, "fr")}, une fois.` },
+      { q: "Combien de minutes sont incluses ?", a: `${AI_CALLS_MINUTES.includedFr} minutes par mois, par adresse. Ensuite, ${AI_CALLS_MINUTES.extraFr} la minute, jusqu'au budget que vous fixez. Une fois le budget atteint, l'assistant ne prend plus d'appels et votre équipe répond. On vous avise avant.` },
       { q: "Est-ce que ça fonctionne avec ma caisse ?", a: "L'assistant envoie la commande dans votre caisse si elle peut la recevoir, sinon sur une tablette ou une imprimante en cuisine. On le vérifie par un essai avec votre caisse avant la mise en service. Dites-nous quel système vous utilisez dans la demande." },
-      { q: "Combien coûte la prise de commandes ?", a: "Elle est incluse dans le forfait à 297 $ par mois, par adresse. On la met en service après un essai réussi avec votre caisse." },
+      { q: "Combien coûte la prise de commandes ?", a: `Elle est incluse dans le forfait à ${formatCad(AI_CALLS_MONTHLY_CAD, "fr")} par mois, par adresse. On la met en service après un essai réussi avec votre caisse.` },
       { q: "Et si un client a une allergie ?", a: "L'assistant passe l'appel à votre équipe. Il ne confirme jamais qu'un plat est sans danger." },
       { q: "Et si personne ne répond au transfert ?", a: "L'assistant le dit au client en français ou en anglais et l'oriente vers votre boîte vocale ou votre façon habituelle de rappeler. On vérifie ce cas pendant la démo." },
       { q: "Je peux arrêter quand ?", a: "La durée de l'entente et la résiliation sont écrites avant la mise en service." },
@@ -226,7 +227,7 @@ const aiCallsEn: AiCallsContent = {
   meta: {
     title: "AI calls: who picks up the phone during the rush?",
     description:
-      "An assistant answers in French or English when the team is at the counter, and passes the call to a person when needed. Demo on request. $297 a month per location.",
+      `An assistant answers in French or English when the team is at the counter, and passes the call to a person when needed. Demo on request. ${formatCad(AI_CALLS_MONTHLY_CAD, "en")} a month per location.`,
   },
   eyebrow: "AI calls · demo on request",
   h1: "Friday at 6 p.m. Who picks up the phone?",
@@ -235,8 +236,8 @@ const aiCallsEn: AiCallsContent = {
   price: {
     monthly: formatCad(AI_CALLS_MONTHLY_CAD, "en"),
     monthlyUnit: "a month, per location",
-    setup: "No setup fee.",
-    note: "Plus tax. Included minutes, overages, the term and cancellation are written into the agreement before it goes live. Order-taking is included, after a successful test with your POS. The assistant never takes a payment.",
+    setup: `Setup: ${formatCad(PRICE_CAD.aiCallsSetup, "en")}, one time, for new clients.`,
+    note: `Plus tax. ${AI_CALLS_MINUTES.includedEn} minutes included each month. After that, ${AI_CALLS_MINUTES.extraEn} a minute, up to the budget you set: once the budget is reached, calls go to your staff. Order-taking is included, after a successful test with your POS. The assistant never takes a payment. The term and cancellation are written into the agreement before it goes live.`,
   },
   cta: "Book a demo",
   ctaNote: "No commitment. Three questions about your restaurant.",
@@ -277,7 +278,7 @@ const aiCallsEn: AiCallsContent = {
   ordering: {
     eyebrow: "AI order-taking · included in the plan",
     h: "The order taken over the phone, sent to your POS.",
-    p: "The assistant takes the whole order, reads it back to the customer, then sends it wherever the test worked for you: your POS, or a tablet or a printer in the kitchen. It's included in the $297 plan. We test your menu and your POS before it goes live.",
+    p: `The assistant takes the whole order, reads it back to the customer, then sends it wherever the test worked for you: your POS, or a tablet or a printer in the kitchen. It's included in the ${formatCad(AI_CALLS_MONTHLY_CAD, "en")} plan. We test your menu and your POS before it goes live.`,
     steps: [
       { h: "The customer orders.", p: "The assistant takes the items, sizes and extras, then asks whether it's for pickup or delivery." },
       { h: "It reads the order back.", p: "The customer confirms every item before the order goes out. At the slightest doubt, the call goes to your staff." },
@@ -309,17 +310,17 @@ const aiCallsEn: AiCallsContent = {
     price: {
       tag: "Price",
       value: "Included",
-      note: "In the $297-a-month AI calls plan, per location. It goes live after a successful test with your POS.",
+      note: `In the ${formatCad(AI_CALLS_MONTHLY_CAD, "en")}-a-month AI calls plan, per location. It goes live after a successful test with your POS.`,
     },
     cta: "Test it with my POS",
   },
   faq: {
     h: "AI calls questions.",
     items: [
-      { q: "How much does it cost?", a: "$297 a month, per location, plus tax. No setup fee." },
-      { q: "How many minutes are included?", a: "Included minutes and the overage rate are written into your agreement before it goes live." },
+      { q: "How much does it cost?", a: `${formatCad(AI_CALLS_MONTHLY_CAD, "en")} a month, per location, plus tax, with ${AI_CALLS_MINUTES.includedEn} minutes included. Setup costs ${formatCad(PRICE_CAD.aiCallsSetup, "en")}, one time.` },
+      { q: "How many minutes are included?", a: `${AI_CALLS_MINUTES.includedEn} minutes a month, per location. After that, ${AI_CALLS_MINUTES.extraEn} a minute, up to the budget you set. Once the budget is reached, the assistant stops taking calls and your staff answer. We let you know before.` },
       { q: "Does it work with my POS?", a: "The assistant sends the order to your POS if it can receive it, or else to a tablet or a printer in the kitchen. We check it with a test on your POS before it goes live. Tell us which system you use in the request." },
-      { q: "How much does order-taking cost?", a: "It's included in the $297-a-month plan, per location. It goes live after a successful test with your POS." },
+      { q: "How much does order-taking cost?", a: `It's included in the ${formatCad(AI_CALLS_MONTHLY_CAD, "en")}-a-month plan, per location. It goes live after a successful test with your POS.` },
       { q: "What if a customer has an allergy?", a: "The assistant hands the call to your staff. It never confirms that a dish is safe." },
       { q: "What if nobody picks up the transfer?", a: "The assistant tells the caller in French or English and points them to your voicemail or your usual callback. We check this case in the demo." },
       { q: "Can I stop anytime?", a: "The agreement's term and cancellation are written down before it goes live." },

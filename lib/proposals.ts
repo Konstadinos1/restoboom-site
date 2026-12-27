@@ -1,5 +1,6 @@
 /**
- * Terms proposed for Konsta's decision (Dec 16 2026, second opinion by email), not approved. They render only in PR
+ * Terms proposed for Konsta's decision (Dec 16 2026, second opinion by email), not approved. The Appels IA minutes
+ * proposal left this list on Dec 27 2026, when the owner set the minutes and price. They render only in PR
  * previews (NEXT_PUBLIC_SHOW_PROPOSALS=on), inside a box labelled as a proposal, never in a production build.
  */
 import type { Locale } from "./i18n";
@@ -7,14 +8,10 @@ import { deepMapStrings, frenchNonBreakingSpaces } from "./content";
 
 export const SHOW_PROPOSALS = process.env.NEXT_PUBLIC_SHOW_PROPOSALS === "on";
 
-export type ProposalKey = "aiCallsMinutes" | "customFee" | "videoReview";
+export type ProposalKey = "customFee" | "videoReview";
 type Proposal = { label: string; text: string };
 
 const fr: Record<ProposalKey, Proposal> = {
-  aiCallsMinutes: {
-    label: "Proposition à approuver",
-    text: "500 minutes incluses par adresse et par mois, puis 0,49\u00a0$ la minute. Un avis avant d'atteindre la limite. La facturation s'arrête quand l'appel passe à l'équipe. À valider avec les coûts réels avant de publier.",
-  },
   customFee: {
     label: "Proposition à approuver",
     text: "Diagnostic à prix fixe, convenu par écrit : 795\u00a0$ pour une tâche simple, jusqu'à 1\u00a0495\u00a0$ pour une tâche plus complexe. Vous recevez la carte de la tâche, les coûts estimés et une recommandation.",
@@ -26,10 +23,6 @@ const fr: Record<ProposalKey, Proposal> = {
 };
 
 const en: Record<ProposalKey, Proposal> = {
-  aiCallsMinutes: {
-    label: "Proposal for approval",
-    text: "500 minutes included per location per month, then $0.49 a minute. A notice before the limit. Billing stops when the call goes to your staff. To be checked against real costs before publishing.",
-  },
   customFee: {
     label: "Proposal for approval",
     text: "A fixed-fee assessment agreed in writing: $795 for a simple task, up to $1,495 for a more involved one. You get a map of the task, estimated costs and a recommendation.",

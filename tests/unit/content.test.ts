@@ -133,12 +133,12 @@ describe("Appels IA order-taking", () => {
     expect(en.ticket.destinations.length).toBe(fr.ticket.destinations.length);
   });
 
-  it("is included in the $297 plan: no extra price, no brand of POS, no promise", () => {
+  it("is included in the $497 plan: no extra price, no brand of POS, no promise", () => {
     for (const locale of ["fr", "en"] as const) {
       const ordering = AI_CALLS[locale].ordering;
       expect(ordering.price.value).toBe(locale === "fr" ? "Incluse" : "Included");
-      expect(ordering.price.note).toMatch(/297/);
-      expect(ordering.price.note.replace(/297/g, "")).not.toMatch(/\d/);
+      expect(ordering.price.note).toMatch(/497/);
+      expect(ordering.price.note.replace(/497/g, "")).not.toMatch(/\d/);
       expect(JSON.stringify(ordering)).not.toMatch(/Square|Clover|Lightspeed|Toast|Maitre|Veloce|Moneris|TouchBistro/i);
       expect(JSON.stringify(ordering)).not.toMatch(BANNED);
       expect(JSON.stringify(ordering)).not.toMatch(STAT);

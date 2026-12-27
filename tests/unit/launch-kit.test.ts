@@ -31,16 +31,20 @@ describe("Sur mesure: the Monday report (fictional figures from the owner's PDF,
 });
 
 describe("Appels IA: answering and transfer only, demo first", () => {
-  it("keeps $297 a month per location with no setup fee", () => {
-    expect(PRICE_CAD.aiCalls).toBe(297);
-    expect(AI_CALLS.fr.price.monthly).toBe(formatCad(297, "fr"));
-    expect(AI_CALLS.en.price.setup).toBe("No setup fee.");
+  it("shows the owner's Dec 27 preview price: $497 a month per location, a $495 setup, 1,000 minutes, $0.49 after", () => {
+    expect(PRICE_CAD.aiCalls).toBe(497);
+    expect(PRICE_CAD.aiCallsSetup).toBe(495);
+    expect(AI_CALLS.fr.price.monthly).toBe(formatCad(497, "fr"));
+    expect(AI_CALLS.en.price.setup).toBe("Setup: $495, one time, for new clients.");
+    expect(AI_CALLS.fr.price.setup).toMatch(/^Mise en place\s:\s495\s\$, une fois, pour les nouveaux clients\.$/);
+    expect(JSON.stringify(AI_CALLS)).not.toMatch(/Aucuns frais de mise en place|No setup fee/);
+    expect(JSON.stringify(HOME)).not.toMatch(/Aucuns frais de mise en place|sans frais de mise en place|No setup fee|no setup fee/);
   });
 
-  it("leaves minutes and overages to the written agreement, includes order-taking after a POS test, and takes no payment", () => {
-    expect(AI_CALLS.fr.price.note).toMatch(/minutes incluses, les dépassements/);
+  it("states the minute limit and the budget stop, includes order-taking after a POS test, and takes no payment", () => {
+    expect(AI_CALLS.fr.price.note).toMatch(/1\u00a0000 minutes incluses par mois\. Ensuite, 0,49\u00a0\$ la minute, jusqu'au budget que vous fixez/);
+    expect(AI_CALLS.en.price.note).toMatch(/1,000 minutes included each month\. After that, \$0\.49 a minute, up to the budget you set/);
     expect(AI_CALLS.fr.price.note).toMatch(/prise de commandes est incluse, après un essai réussi avec votre caisse\. L'assistant ne prend aucun paiement/);
-    expect(AI_CALLS.en.price.note).toMatch(/Included minutes, overages/);
     expect(AI_CALLS.en.price.note).toMatch(/Order-taking is included, after a successful test with your POS\. The assistant never takes a payment/);
   });
 
@@ -85,7 +89,6 @@ describe("second-opinion changes (Dec 16 2026)", () => {
     for (const locale of ["fr", "en"] as const) {
       for (const p of Object.values(PROPOSALS[locale])) expect(p.label).toMatch(locale === "fr" ? /Proposition à approuver/ : /Proposal for approval/);
     }
-    expect(PROPOSALS.fr.aiCallsMinutes.text).toContain("0,49 $");
     expect(PROPOSALS.fr.customFee.text).toContain("1 495 $");
   });
 

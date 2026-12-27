@@ -67,12 +67,12 @@ test.describe("home page", () => {
 const SERVICE_LINKS = {
   fr: [
     ["Vidéo", /1\s195\s\$/, "Voir les forfaits vidéo", /\/tarifs\/$/],
-    ["Appels IA", /297\s\$/, "Voir Appels IA", /\/appels-ia\/$/],
+    ["Appels IA", /497\s\$/, "Voir Appels IA", /\/appels-ia\/$/],
     ["Sur mesure", /Sur soumission/, "Voir Sur mesure", /\/sur-mesure\/$/],
   ],
   en: [
     ["Video", /\$1,195/, "See the video packages", /\/en\/pricing\/$/],
-    ["AI calls", /\$297/, "See AI calls", /\/en\/ai-calls\/$/],
+    ["AI calls", /\$497/, "See AI calls", /\/en\/ai-calls\/$/],
     ["Custom", /Quoted/, "See Custom", /\/en\/custom\/$/],
   ],
 } as const;
