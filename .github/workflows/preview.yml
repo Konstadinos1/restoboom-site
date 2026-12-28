@@ -43,6 +43,8 @@ jobs:
           # Terms proposed for the owner's decision show in previews only, in boxes marked as proposals (lib/proposals.ts).
           # The Appels IA demo number and audio stay unset, as in production, until a real number exists.
           NEXT_PUBLIC_SHOW_PROPOSALS: "on"
+          # Appels IA voice demo: the LiveKit agent id is public (LiveKit's own embed snippet shows it), not a key.
+          NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT: "CA_9PP9wSPGPDLB"
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

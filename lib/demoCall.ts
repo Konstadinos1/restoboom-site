@@ -39,16 +39,24 @@ export function parseDemoAudio(raw: string | undefined): string | null {
   }
 }
 
-export type DemoCallConfig = { phone: DemoPhone | null; audio: Record<Locale, string | null> };
+/** A LiveKit Cloud agent id ("CA_9PP9wSPGPDLB"). It is public (it ends up in the page), not a key; anything else gives null. */
+export function parseDemoAgent(raw: string | undefined): string | null {
+  const trimmed = raw?.trim() ?? "";
+  return /^CA_[A-Za-z0-9]{6,40}$/.test(trimmed) ? trimmed : null;
+}
+
+export type DemoCallConfig = { phone: DemoPhone | null; agent: string | null; audio: Record<Locale, string | null> };
 
 /** Reads the build's env. Next inlines NEXT_PUBLIC_* at build time, so each name is written out in full. */
 export function demoCallConfig(env: Record<string, string | undefined> = {
   NEXT_PUBLIC_AI_CALLS_DEMO_PHONE: process.env.NEXT_PUBLIC_AI_CALLS_DEMO_PHONE,
+  NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT: process.env.NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT,
   NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_FR: process.env.NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_FR,
   NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_EN: process.env.NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_EN,
 }): DemoCallConfig {
   return {
     phone: parseDemoPhone(env.NEXT_PUBLIC_AI_CALLS_DEMO_PHONE),
+    agent: parseDemoAgent(env.NEXT_PUBLIC_AI_CALLS_DEMO_LIVEKIT_AGENT),
     audio: { fr: parseDemoAudio(env.NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_FR), en: parseDemoAudio(env.NEXT_PUBLIC_AI_CALLS_DEMO_AUDIO_EN) },
   };
 }
@@ -78,6 +86,8 @@ export type DemoCallContent = {
   call: (display: string) => string;
   callNote: string;
   numberSoon: string;
+  /** Talking to the assistant in the browser, shown when the build has a LiveKit agent. */
+  talk: { h: string; p: string; button: string; note: string; loading: string; ready: string; unavailable: string; listening: string };
   listen: { h: string; caption: string; soon: string; transcript: string };
   speakers: { assistant: string; caller: string };
   lines: readonly Line[];
@@ -94,6 +104,16 @@ const fr: DemoCallContent = {
   call: (display) => `Appeler le ${display}`,
   callNote: `Démo de RestoBoom : la Pizzéria Boom n'existe pas et aucune vraie commande n'est prise. L'appel dure ${DEMO_CALL_MAX_MINUTES}\u00a0minutes au plus.`,
   numberSoon: "Le numéro de démo arrive bientôt. En attendant, essayez l'appel démo.",
+  talk: {
+    h: "Parlez à la démo.",
+    p: "Parlez à l'assistant de la Pizzéria Boom, une pizzeria inventée pour la démo. Demandez les heures, la livraison ou le menu, ou passez une commande fictive. L'assistant répond en français ou en anglais.",
+    button: "Parler à l'assistant IA",
+    note: "Démo de RestoBoom : vous parlez à un assistant IA, la Pizzéria Boom n'existe pas et aucune vraie commande n'est prise. La conversation est enregistrée par LiveKit, un service américain qui fait fonctionner la démo. Ne donnez aucun renseignement personnel.",
+    loading: "On prépare la démo…",
+    ready: "La démo est prête. Appuyez sur la bulle au bas de l'écran, puis permettez l'accès au micro. L'assistant peut prendre jusqu'à 20 secondes à répondre la première fois.",
+    unavailable: "La démo vocale n'est pas disponible en ce moment. En attendant, essayez l'appel démo.",
+    listening: "On vous écoute…",
+  },
   listen: {
     h: "L'appel, pas à pas",
     caption: "Exemple d'appel avec la Pizzéria Boom, une pizzeria inventée pour la démo.",
@@ -139,6 +159,16 @@ const en: DemoCallContent = {
   call: (display) => `Call ${display}`,
   callNote: `A RestoBoom demo: Pizzéria Boom doesn't exist and no real order is taken. Calls last ${DEMO_CALL_MAX_MINUTES} minutes at most.`,
   numberSoon: "The demo number is coming soon. In the meantime, try the demo call.",
+  talk: {
+    h: "Talk to the demo.",
+    p: "Talk to the assistant at Pizzéria Boom, a pizzeria made up for the demo. Ask about the hours, delivery or the menu, or place a pretend order. The assistant answers in French or English.",
+    button: "Talk to the AI assistant",
+    note: "A RestoBoom demo: you're talking to an AI assistant, Pizzéria Boom doesn't exist and no real order is taken. The conversation is recorded by LiveKit, a U.S. service that runs the demo. Don't share any personal information.",
+    loading: "Getting the demo ready…",
+    ready: "The demo is ready. Press the bubble at the bottom of the screen, then allow the microphone. The assistant can take up to 20 seconds to answer the first time.",
+    unavailable: "The voice demo isn't available right now. In the meantime, try the demo call.",
+    listening: "Listening…",
+  },
   listen: {
     h: "The call, step by step",
     caption: "Sample call with Pizzéria Boom, a pizzeria made up for the demo.",

@@ -419,8 +419,22 @@ details[open] .faq-icon {
   box-shadow: 0 10px 30px -12px rgb(31 20 17 / 0.55);
 }
 
-.concierge-launcher[hidden] {
+/* The Appels IA voice demo's own bubble sits in the same corner (lib/voiceDemo.ts sets the attribute). */
+.concierge-launcher[hidden],
+[data-voice-demo="on"] .concierge-launcher {
   display: none;
+}
+
+/*
+ * LiveKit's bubble is fixed to the bottom corner, where it would cover the cookie banner's « Refuser » button on phones.
+ * The transform makes this wrapper the box it is fixed to, and the box ends above the banner.
+ */
+#lk-embed-wrapper {
+  position: fixed;
+  inset: 0 0 var(--consent-offset, 0px);
+  z-index: 50;
+  pointer-events: none;
+  transform: translate(0);
 }
 
 @media (hover: hover) {

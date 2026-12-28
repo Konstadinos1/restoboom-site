@@ -21,8 +21,10 @@ describe("security headers on restoboom.com (Vercel)", () => {
     for (const directive of ["default-src", "script-src", "connect-src", "style-src", "img-src"]) expect(csp).not.toContain(directive);
   });
 
-  it("denies device APIs the site never uses", () => {
+  it("denies device APIs the site never uses, and allows the microphone only for the site and LiveKit's voice demo", () => {
     const policy = siteWide.get("permissions-policy") ?? "";
-    for (const feature of ["camera=()", "microphone=()", "geolocation=()"]) expect(policy).toContain(feature);
+    for (const feature of ["camera=()", "geolocation=()"]) expect(policy).toContain(feature);
+    expect(policy).toContain('microphone=(self "https://cloud.livekit.io")');
+    expect(policy).not.toMatch(/microphone=\(\*|microphone=\([^)]*\*/);
   });
 });

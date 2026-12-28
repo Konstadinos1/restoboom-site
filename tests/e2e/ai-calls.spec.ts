@@ -149,6 +149,7 @@ for (const [path, h2, soon, firstLine] of [
     await expect(demo.getByRole("heading", { level: 2 })).toHaveText(h2);
     await expect(demo.getByTestId("demo-number-soon")).toContainText(soon);
     await expect(demo.locator('a[href^="tel:"]')).toHaveCount(0);
+    await expect(demo.getByTestId("voice-demo")).toHaveCount(0);
     await expect(demo.getByTestId("demo-audio")).toHaveCount(0);
     await expect(demo.getByTestId("demo-audio-soon")).toBeVisible();
     const transcript = demo.getByTestId("demo-transcript");
